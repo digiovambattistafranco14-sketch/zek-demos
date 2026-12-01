@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Autorización · ZEK Publicador</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_estilo.css"></head><body><main><div class="marca">ZEK · ESTUDIO WEB</div>
+<h1>Autorización recibida</h1><p id="msg">Leyendo la respuesta de TikTok…</p><div class="codigo" id="cod" hidden></div>
+<script>
+const q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error');
+const m=document.getElementById('msg'),d=document.getElementById('cod');
+if(c){m.textContent='Listo. Ya podés cerrar esta pestaña: el código de abajo lo usa el bot.';d.hidden=false;d.textContent=c;}
+else if(e){m.textContent='TikTok devolvió un error: '+e+' '+(q.get('error_description')||'');}
+else{m.textContent='No llegó ningún código. Volvé a intentar la autorización.';}
+</script>
+<nav><a href="index.html">Inicio</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://www.instagram.com/zek.webs/">Instagram @zek.webs</a></nav></main></body></html>
