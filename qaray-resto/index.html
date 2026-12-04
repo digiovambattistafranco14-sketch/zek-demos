@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qaray Restó | Cocina del mundo en Salta</title>
+<meta name="description" content="Qaray Restó: cocina del mundo en Juramento 364, Salta. De miércoles a sábado, de 20 a 00 h. Mirá la carta y reservá tu mesa por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#33261b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Qaray Restó">
+<meta property="og:title" content="Qaray Restó | El mundo en una mesa">
+<meta property="og:description" content="Cocina del mundo en Juramento 364, Salta. Mirá la carta y reservá tu mesa por WhatsApp.">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/qaray-resto/">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/qaray-resto/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+/* Paleta sacada del logo de Qaray: marrón cacao y crema.
+   Radios: fotos y paneles 14px, botones en píldora, campos 10px. */
+:root{
+  --bg:#33261b;
+  --bg-2:#3d2e21;
+  --cacao:#584532;
+  --crema:#f6e0aa;
+  --crema-80:rgba(246,224,170,.80);
+  --crema-60:rgba(246,224,170,.64);
+  --linea:rgba(246,224,170,.16);
+  --tinta:#2a1f15;
+  --head:72px;
+  --r:14px;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --texto:"Familjen Grotesk", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--crema);font-family:var(--texto);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--crema);outline-offset:3px;border-radius:6px}
+section[id], [id="inicio"]{scroll-margin-top:calc(var(--head) + 12px)}
+.wrap{width:min(1240px, 100% - 48px);margin-inline:auto}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(46px, 7vw, 92px);text-transform:uppercase}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* grano suave, fijo, para que el cacao no quede plano */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+  font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;white-space:nowrap;
+  transition:transform .16s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-crema{background:var(--crema);color:var(--tinta)}
+.btn-linea{border-color:rgba(246,224,170,.5);color:var(--crema);background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-crema:hover{background:#fff0c9}
+  .btn-linea:hover{border-color:var(--crema);background:rgba(246,224,170,.08)}
+}
+.wa-ico{width:20px;height:20px;flex:none;fill:currentColor}
+
+/* ---------- encabezado ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;height:var(--head);display:flex;align-items:center;
+  transition:background-color .25s ease, box-shadow .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease}
+.top.solida{background:rgba(51,38,27,.78);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 1px 0 var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(246,224,170,.35)}
+.brand b{display:block;font-family:var(--display);font-weight:800;font-size:24px;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.brand small{display:block;font-size:13px;color:var(--crema-60);line-height:1.3}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--crema-80);transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--crema)}}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(246,224,170,.4);background:transparent;
+  place-items:center;padding:0}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--crema);position:relative;transition:background-color .2s ease}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--crema);
+  transition:transform .25s var(--ease-out)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-movil{position:fixed;inset:var(--head) 0 auto;z-index:49;background:rgba(51,38,27,.97);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea);
+  padding:8px 16px 22px;opacity:0;transform:translateY(-8px);visibility:hidden;
+  transition:opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s linear .2s}
+.menu-movil.abierto{opacity:1;transform:none;visibility:visible;transition:opacity .2s var(--ease-out), transform .2s var(--ease-out)}
+.menu-movil a{display:block;padding:14px 4px;font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase;
+  text-decoration:none;border-bottom:1px solid var(--linea)}
+.menu-movil .btn{display:flex;margin-top:18px;width:100%;padding:0 26px;font-family:var(--texto);font-weight:600;font-size:16px;text-transform:none;border-bottom:0}
+@media (max-width:900px){
+  .nav{display:none}
+  .top .btn-head{display:none}
+  .menu-btn{display:grid}
+}
+@media (max-width:420px){.brand small{display:none}}
+
+/* ---------- portada ---------- */
+.hero{position:relative;padding:calc(var(--head) + 28px) 0 64px;min-height:100dvh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(68px, 9.6vw, 148px);text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.hero h1 span{display:block}
+.hero .lead{margin-top:26px;font-size:19px;color:var(--crema-80);max-width:34ch}
+.hero .ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-foto{position:relative;justify-self:end;width:100%;max-width:560px}
+.hero-foto .marco{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;height:min(76dvh, 700px);width:auto;max-width:100%;margin-left:auto;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.hero-foto .marco img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+
+/* sellos de pasaporte: cada plato viene de un lugar del mundo */
+.sello{--rot:-6deg;position:absolute;z-index:2;display:inline-grid;place-items:center;text-align:center;
+  padding:9px 16px 8px;border:2px solid currentColor;border-radius:10px;color:var(--crema);background:rgba(51,38,27,.84);
+  font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.08em;
+  box-shadow:inset 0 0 0 3px rgba(51,38,27,.84), inset 0 0 0 4.5px currentColor;
+  transform:rotate(var(--rot))}
+.sello b{font-size:22px;font-weight:800}
+.sello small{display:block;margin-top:4px;font-family:var(--texto);font-size:11px;font-weight:600;letter-spacing:.14em}
+.sello.redondo{width:112px;height:112px;border-radius:50%;padding:0}
+.sello.redondo b{font-size:26px}
+.hero .sello:nth-of-type(1){top:7%;left:-54px;--rot:-8deg}
+.hero .sello:nth-of-type(2){top:31%;right:-22px;--rot:7deg}
+.hero .sello:nth-of-type(3){top:55%;left:-38px;--rot:5deg}
+.hero .sello:nth-of-type(4){bottom:9%;right:-16px;--rot:-5deg}
+.hero .sello:nth-of-type(5){bottom:-30px;left:24%;--rot:-12deg}
+
+/* el único momento fuerte: los sellos caen sobre la mesa, uno por uno, y el último es Salta */
+@media (prefers-reduced-motion: no-preference){
+  .js .hero h1 span{opacity:0;transform:translateY(18px);animation:subir .8s var(--ease-out) forwards}
+  .js .hero h1 span:nth-child(2){animation-delay:.08s}
+  .js .hero h1 span:nth-child(3){animation-delay:.16s}
+  .js .hero .lead,.js .hero .ctas{opacity:0;transform:translateY(12px);animation:subir .7s var(--ease-out) .3s forwards}
+  .js .hero-foto .marco{opacity:0;transform:scale(.97);animation:aparecer .9s var(--ease-out) .15s forwards}
+  .js .hero .sello{opacity:0;animation:sellar .42s cubic-bezier(0.2, 0.9, 0.25, 1.15) forwards}
+  .js .hero .sello:nth-of-type(1){animation-delay:.9s}
+  .js .hero .sello:nth-of-type(2){animation-delay:1.12s}
+  .js .hero .sello:nth-of-type(3){animation-delay:1.34s}
+  .js .hero .sello:nth-of-type(4){animation-delay:1.56s}
+  .js .hero .sello:nth-of-type(5){animation-delay:1.95s}
+}
+@keyframes subir{to{opacity:1;transform:none}}
+@keyframes aparecer{to{opacity:1;transform:none}}
+@keyframes sellar{
+  0%{opacity:0;transform:rotate(var(--rot)) scale(1.5)}
+  55%{opacity:1;transform:rotate(var(--rot)) scale(.94)}
+  100%{opacity:1;transform:rotate(var(--rot)) scale(1)}
+}
+
+@media (max-width:900px){
+  .hero{min-height:auto;padding-top:calc(var(--head) + 16px);padding-bottom:56px}
+  .hero .wrap{grid-template-columns:1fr;gap:38px}
+  .hero-foto{order:-1;justify-self:center;max-width:none;padding:0 22px}
+  .hero-foto .marco{height:auto;width:100%;aspect-ratio:4/4.3}
+  .hero h1{font-size:clamp(60px, 17vw, 104px)}
+  .hero .lead{font-size:18px}
+  .sello b{font-size:17px}
+  .sello small{font-size:10px}
+  .sello{padding:7px 11px 6px}
+  .sello.redondo{width:88px;height:88px}
+  .sello.redondo b{font-size:21px}
+  .hero .sello:nth-of-type(1){left:0}
+  .hero .sello:nth-of-type(2){right:2px}
+  .hero .sello:nth-of-type(3){left:4px}
+  .hero .sello:nth-of-type(4){right:0}
+  .hero .sello:nth-of-type(5){bottom:-26px;left:auto;right:30%}
+}
+@media (max-width:520px){
+  .hero .ctas .btn{flex:1 1 100%}
+}
+
+/* ---------- la carta ---------- */
+.carta{padding:110px 0 40px}
+.carta-intro{max-width:640px}
+.carta-intro p{margin-top:20px;font-size:18px;color:var(--crema-80)}
+.platos{margin-top:56px;display:grid;grid-template-columns:repeat(12, 1fr);gap:22px}
+.plato{position:relative;display:flex;flex-direction:column;gap:14px}
+.plato .foto{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg-2)}
+.plato .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.plato:hover .foto img{transform:scale(1.03)}}
+.plato .sello{top:14px;left:14px;--rot:-5deg}
+.plato .sello b{font-size:18px}
+.plato:nth-child(even) .sello{--rot:4deg}
+.plato h3{font-size:clamp(30px, 3vw, 40px);text-transform:uppercase}
+.plato p{color:var(--crema-80);font-size:16px;max-width:46ch}
+.plato .pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:4px}
+.p-1{grid-column:1 / span 7}
+.p-1 .foto{aspect-ratio:4/3}
+.p-2{grid-column:8 / span 5}
+.p-2 .foto{aspect-ratio:15/16}
+.p-3{grid-column:1 / span 5}
+.p-3 .foto{aspect-ratio:15/16}
+.p-4{grid-column:6 / span 7}
+.p-4 .foto{aspect-ratio:4/3}
+.p-5{grid-column:1 / -1;display:grid;grid-template-columns:7fr 5fr;grid-template-rows:1fr auto auto auto 1fr;gap:0 40px}
+.p-5 .foto{aspect-ratio:16/10;grid-column:1;grid-row:1 / -1}
+.p-5 h3,.p-5 p,.p-5 .pie{grid-column:2}
+.p-5 h3{grid-row:2}.p-5 p{grid-row:3;margin-top:14px}.p-5 .pie{grid-row:4;margin-top:22px}
+.platos{row-gap:56px}
+.p-1 h3{font-size:clamp(36px, 4vw, 54px)}
+@media (max-width:900px){
+  .platos{grid-template-columns:1fr;gap:44px}
+  .p-1,.p-2,.p-3,.p-4,.p-5{grid-column:auto;grid-row:auto}
+  .plato .foto{aspect-ratio:5/4 !important}
+  .p-5{display:flex;gap:14px}
+  .p-5 p,.p-5 .pie{margin-top:0}
+}
+
+/* agregar / cantidad */
+.agregar{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(246,224,170,.5);background:transparent;font-weight:600;font-size:15px;
+  transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s var(--ease-out)}
+.agregar:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.agregar:hover{background:var(--crema);color:var(--tinta);border-color:var(--crema)}}
+.cant{display:inline-flex;align-items:center;border-radius:999px;background:var(--crema);color:var(--tinta);height:46px}
+.cant button{width:46px;height:46px;border:0;background:transparent;color:var(--tinta);font-size:22px;line-height:1;border-radius:999px;
+  transition:background-color .15s ease}
+.cant button:active{background:rgba(42,31,21,.12)}
+.cant output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* el resto de la carta, sin foto */
+.mas{padding:70px 0 30px}
+.mas-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:34px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:start;padding:22px 0;border-top:1px solid var(--linea)}
+.item h4{margin:0;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
+.item .origen{display:inline-block;margin-left:10px;padding:2px 8px 1px;border:1.5px solid rgba(246,224,170,.55);border-radius:6px;
+  font-family:var(--display);font-size:14px;letter-spacing:.08em;vertical-align:4px;color:var(--crema-80);transform:rotate(-3deg)}
+.item p{grid-column:1;color:var(--crema-80);font-size:15.5px;max-width:48ch}
+.item .accion{grid-column:2;grid-row:1 / span 2;align-self:center}
+.mas h3{font-size:clamp(34px, 4vw, 52px);text-transform:uppercase}
+@media (max-width:900px){.mas-grid{grid-template-columns:1fr}}
+@media (max-width:520px){
+  .item{grid-template-columns:1fr}
+  .item .accion{grid-column:1;grid-row:auto;margin-top:8px}
+  .item h4{font-size:26px}
+}
+
+/* postres */
+.postres{padding:60px 0 110px}
+.postres .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.postres .foto{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.postres .foto img{width:100%;height:100%;object-fit:cover}
+.postres .lista{margin-top:22px}
+.nota{margin-top:30px;padding:18px 20px;border-radius:var(--r);background:var(--bg-2);color:var(--crema-80);font-size:15.5px;max-width:58ch}
+.nota a{font-weight:600;color:var(--crema)}
+@media (max-width:900px){.postres .wrap{grid-template-columns:1fr;gap:36px}.postres .foto{aspect-ratio:5/4}}
+
+/* ---------- el chef ---------- */
+.chef{position:relative;background:var(--cacao);padding:110px 0;overflow:hidden}
+.chef .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.chef h2{font-size:clamp(52px, 8vw, 112px)}
+.chef p{margin-top:24px;font-size:19px;color:var(--crema-80);max-width:40ch}
+.chef .firma{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(246,224,170,.45);padding-bottom:2px}
+@media (hover:hover) and (pointer:fine){.chef .firma:hover{border-color:var(--crema)}}
+.chef .foto{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px -30px rgba(20,12,6,.7)}
+.chef .foto img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+@media (max-width:900px){.chef{padding:84px 0}.chef .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- reseñas ---------- */
+.resenas{padding:110px 0}
+.resenas .nota-g{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.resenas .nota-g strong{font-family:var(--display);font-weight:900;font-size:clamp(90px, 14vw, 180px);line-height:.8}
+.resenas .nota-g span{font-size:18px;color:var(--crema-80);max-width:22ch}
+.quotes{margin-top:56px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+blockquote{margin:0;padding-top:22px;border-top:2px solid var(--crema)}
+blockquote p{font-size:21px;line-height:1.4}
+.quotes blockquote:first-child p{font-family:var(--display);font-weight:800;font-size:clamp(34px, 3.4vw, 46px);line-height:1;text-transform:uppercase}
+blockquote footer{margin-top:16px;font-size:14.5px;color:var(--crema-60)}
+@media (max-width:900px){.quotes{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- noches ---------- */
+.noches{padding:20px 0 110px}
+.noches .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.noches .foto{border-radius:var(--r);overflow:hidden;align-self:start}
+.noches .foto img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 8%}
+.noche{padding:30px 0;border-top:1px solid var(--linea)}
+.noche:first-of-type{border-top:0;padding-top:0}
+.noche h3{font-size:clamp(34px, 3.6vw, 48px);text-transform:uppercase}
+.noche p{margin-top:12px;color:var(--crema-80);max-width:46ch}
+.noche a{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(246,224,170,.45)}
+@media (hover:hover) and (pointer:fine){.noche a:hover{border-color:var(--crema)}}
+.noches h2{margin-bottom:40px}
+@media (max-width:900px){
+  .noches .wrap{grid-template-columns:1fr}
+  .noches .foto{position:static;grid-row:auto;margin-bottom:34px}
+  .noches .foto img{aspect-ratio:4/3}
+}
+
+/* ---------- dónde ---------- */
+.donde{padding:0 0 120px}
+.donde .caja{display:grid;grid-template-columns:1fr 1.1fr;border-radius:var(--r);overflow:hidden;background:var(--bg-2)}
+.donde .datos{padding:52px 48px;display:flex;flex-direction:column;gap:28px}
+.dato span{display:block;font-size:14px;color:var(--crema-60)}
+.dato strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px, 3.2vw, 42px);line-height:1;text-transform:uppercase;margin-top:4px}
+.donde .botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.donde iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:sepia(.35) saturate(.8) brightness(.92)}
+@media (max-width:900px){
+  .donde .caja{grid-template-columns:1fr}
+  .donde .datos{padding:36px 24px}
+  .donde iframe{min-height:320px}
+}
+@media (max-width:520px){.donde .botones .btn{flex:1 1 100%}}
+
+footer.pie{padding:44px 0 130px;border-top:1px solid var(--linea);color:var(--crema-60);font-size:14.5px}
+footer.pie .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer.pie .brand{margin-right:0}
+footer.pie a{color:var(--crema);font-weight:600}
+
+/* ---------- botón de WhatsApp: solo el ícono, con vida ---------- */
+.wa{position:fixed;right:max(20px, env(safe-area-inset-right));bottom:max(20px, env(safe-area-inset-bottom));z-index:60;
+  width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 3px 6px rgba(7,94,84,.25), 0 16px 34px -10px rgba(7,94,84,.6);
+  transition:transform .2s var(--ease-out), box-shadow .2s ease, bottom .25s var(--ease-out);
+  animation:wa-entra .7s cubic-bezier(0.34, 1.4, 0.64, 1) 2.4s both}
+.wa svg{width:34px;height:34px;fill:currentColor;position:relative;z-index:1}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:0;opacity:0;
+  animation:wa-onda 5s var(--ease-out) 3.4s infinite}
+.wa::after{animation-delay:3.8s}
+.wa .tip{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;background:#fff8e6;color:var(--tinta);font-weight:600;font-size:15px;
+  padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);pointer-events:none;line-height:1.35;
+  opacity:0;transform:translate(8px, -50%) scale(.97);transform-origin:right center;transition:opacity .18s var(--ease-out), transform .18s var(--ease-out)}
+.wa .tip::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#fff8e6;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.wa .tip small{display:block;font-weight:500;font-size:13px;color:#6b5a48}
+.wa:active{transform:scale(.94)}
+.wa:focus-visible .tip{opacity:1;transform:translate(0, -50%)}
+@media (hover:hover) and (pointer:fine){
+  .wa:hover{transform:scale(1.07);box-shadow:0 4px 8px rgba(7,94,84,.25), 0 22px 44px -10px rgba(7,94,84,.7)}
+  .wa:hover svg{animation:wa-suena .6s var(--ease-out)}
+  .wa:hover .tip{opacity:1;transform:translate(0, -50%)}
+  .wa:hover::before,.wa:hover::after{animation-play-state:paused}
+}
+@keyframes wa-entra{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-onda{0%{opacity:.45;transform:scale(1)}36%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes wa-suena{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@media (max-width:520px){.wa{width:58px;height:58px}.wa svg{width:31px;height:31px}}
+
+/* ---------- tu mesa: botón flotante y panel ---------- */
+.mesa-btn{position:fixed;z-index:59;right:calc(max(20px, env(safe-area-inset-right)) + 80px);bottom:calc(max(20px, env(safe-area-inset-bottom)) + 6px);
+  display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;border:0;
+  background:var(--crema);color:var(--tinta);font-weight:700;font-size:15.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s var(--ease-out), transform .25s var(--ease-out)}
+.mesa-btn.visible{opacity:1;transform:none;pointer-events:auto}
+.mesa-btn .n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--tinta);color:var(--crema);
+  font-size:13.5px;font-variant-numeric:tabular-nums}
+.mesa-btn.salta .n{animation:pulso .3s var(--ease-out)}
+@keyframes pulso{50%{transform:scale(1.25)}}
+@media (max-width:640px){
+  .mesa-btn{left:16px;right:88px;bottom:max(16px, env(safe-area-inset-bottom));justify-content:center;height:56px}
+  .wa{right:16px;bottom:max(16px, env(safe-area-inset-bottom))}
+}
+
+.velo{position:fixed;inset:0;z-index:70;background:rgba(20,13,8,.6);opacity:0;visibility:hidden;
+  transition:opacity .3s ease, visibility 0s linear .3s}
+.velo.abierto{opacity:1;visibility:visible;transition:opacity .3s ease}
+.panel{position:fixed;z-index:71;top:0;right:0;bottom:0;width:min(460px, 100%);background:var(--bg);border-left:1px solid var(--linea);
+  display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;
+  transition:transform .42s var(--ease-drawer), visibility 0s linear .42s}
+.panel.abierto{transform:none;visibility:visible;transition:transform .42s var(--ease-drawer)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--linea)}
+.panel-head h2{font-size:40px}
+.cerrar{width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(246,224,170,.4);background:transparent;font-size:24px;line-height:1}
+.panel-body{flex:1;overflow-y:auto;padding:22px 24px 30px;overscroll-behavior:contain}
+.elegidos{display:grid;gap:12px}
+.elegido{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.elegido img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.elegido .sinfoto{width:56px;height:56px;border-radius:10px;border:1.5px solid var(--linea);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;color:var(--crema-60)}
+.elegido b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
+.elegido .cant{height:40px}
+.elegido .cant button{width:38px;height:40px;font-size:20px}
+.vacio{padding:18px;border:1.5px dashed var(--linea);border-radius:var(--r);color:var(--crema-80);font-size:15.5px}
+.vacio a{font-weight:600}
+.form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:grid;gap:7px}
+.campo.ancho{grid-column:1 / -1}
+.campo label{font-size:14px;font-weight:600;color:var(--crema-80)}
+.campo input,.campo select,.campo textarea{width:100%;min-height:48px;padding:11px 13px;border-radius:10px;border:1.5px solid rgba(246,224,170,.3);
+  background:var(--bg-2);color:var(--crema);font:inherit;font-size:16px;transition:border-color .2s ease}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:rgba(246,224,170,.5)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--crema)}
+.campo .error{display:none;font-size:13.5px;color:#ffb38a}
+.campo.mal input{border-color:#ffb38a}
+.campo.mal .error{display:block}
+.panel-foot{padding:18px 24px max(18px, env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
+.panel-foot .btn{width:100%;background:#25D366;color:#06301f;font-weight:700}
+.panel-foot .btn:active{transform:scale(.98)}
+.panel-foot small{display:block;margin-top:10px;text-align:center;color:var(--crema-60);font-size:13px}
+@media (max-width:640px){
+  .panel{top:auto;width:100%;height:92dvh;border-left:0;border-top:1px solid var(--linea);border-radius:18px 18px 0 0;transform:translateY(100%)}
+  .panel-head h2{font-size:34px}
+  .form{grid-template-columns:1fr}
+}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+@media (prefers-reduced-motion: reduce){
+  .wa{animation:none}
+  .wa::before,.wa::after{animation:none}
+  .wa:hover svg{animation:none}
+  .plato .foto img{transition:none}
+  .panel,.panel.abierto{transition:visibility 0s, opacity .2s ease}
+  .mesa-btn{transition:opacity .2s ease;transform:none}
+  .mesa-btn.salta .n{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></symbol></svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Qaray Restó, ir al inicio">
+      <img src="img/logo.jpg" alt="" width="44" height="44">
+      <span><b>Qaray Restó</b><small>Cocina del mundo en Salta</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#carta">La carta</a>
+      <a href="#chef">El chef</a>
+      <a href="#noches">Noches</a>
+      <a href="#donde">Dónde estamos</a>
+    </nav>
+    <a class="btn btn-crema btn-head" href="https://wa.me/5493872219904?text=Hola%20Qaray!" target="_blank" rel="noopener">
+      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir menú"><span></span></button>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil" data-lenis-prevent>
+  <a href="#carta">La carta</a>
+  <a href="#chef">El chef</a>
+  <a href="#noches">Noches</a>
+  <a href="#donde">Dónde estamos</a>
+  <a class="btn btn-crema" href="https://wa.me/5493872219904?text=Hola%20Qaray!" target="_blank" rel="noopener">
+    <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos
+  </a>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-txt">
+        <h1><span>El mundo</span><span>en una</span><span>mesa</span></h1>
+        <p class="lead">Cocina del mundo en Juramento 364, Salta. De miércoles a sábado, de 20 a 00 h.</p>
+        <div class="ctas">
+          <button class="btn btn-crema" type="button" data-abrir-mesa>Reservá tu mesa</button>
+          <a class="btn btn-linea" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+      <div class="hero-foto">
+        <div class="marco"><img src="img/hero.jpg" alt="Una mesa de Qaray con dumplings, rösti, burrata, risotto y copas de vino tinto" width="1200" height="1600" fetchpriority="high"></div>
+        <span class="sello" aria-hidden="true"><b>Tailandia</b><small>Phad thai</small></span>
+        <span class="sello" aria-hidden="true"><b>Suiza</b><small>Rösti</small></span>
+        <span class="sello" aria-hidden="true"><b>Perú</b><small>Lomo saltado</small></span>
+        <span class="sello" aria-hidden="true"><b>Italia</b><small>Risotto</small></span>
+        <span class="sello redondo" aria-hidden="true"><span><b>Salta</b><small>Argentina</small></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="cartaT">
+    <div class="wrap">
+      <div class="carta-intro">
+        <h2 id="cartaT">La carta</h2>
+        <p>Un plato de cada lado del mundo. Elegí los que querés probar y sumalos a tu mesa: te los anotamos con la reserva.</p>
+      </div>
+
+      <div class="platos">
+        <article class="plato p-1" data-id="risotto-mar" data-nombre="Risotto de mar y tierra" data-foto="img/p-risotto.jpg">
+          <div class="foto"><img src="img/p-risotto.jpg" alt="Risotto de mar y tierra con langostinos, mollejas y una teja crocante" loading="lazy" width="1057" height="1057"></div>
+          <span class="sello" aria-hidden="true"><b>Italia</b></span>
+          <h3>Risotto de mar y tierra</h3>
+          <p>Langostinos y mollejas ahumadas.</p>
+          <div class="pie" data-accion></div>
+        </article>
+        <article class="plato p-2" data-id="rosti" data-nombre="Rösti mit Kalbfleisch" data-foto="img/p-rosti.jpg">
+          <div class="foto"><img src="img/p-rosti.jpg" alt="Rösti de papa andina con láminas de ternera en salsa de hongos" loading="lazy" width="1200" height="1020"></div>
+          <span class="sello" aria-hidden="true"><b>Suiza</b></span>
+          <h3>Rösti mit Kalbfleisch</h3>
+          <p>Láminas de ternera con salsa de hongos y papa andina rallada, horneada con manteca de hierbas.</p>
+          <div class="pie" data-accion></div>
+        </article>
+        <article class="plato p-3" data-id="phad-thai" data-nombre="Phad thai" data-foto="img/p-phadthai.jpg">
+          <div class="foto"><img src="img/p-phadthai.jpg" alt="Phad thai con fideos de arroz, langostinos y maní" loading="lazy" width="900" height="1030"></div>
+          <span class="sello" aria-hidden="true"><b>Tailandia</b></span>
+          <h3>Phad thai</h3>
+          <p>Fideos de arroz, langostinos, tofu, huevo, maní, brotes de soja, salsa de pescado y verdeo.</p>
+          <div class="pie" data-accion></div>
+        </article>
+        <article class="plato p-4" data-id="burrata" data-nombre="Burrata con peras caramelizadas" data-foto="img/p-burrata.jpg">
+          <div class="foto"><img src="img/p-burrata.jpg" alt="Burrata sobre rúcula con tomates cherry, peras caramelizadas y flores" loading="lazy" width="900" height="1030"></div>
+          <span class="sello" aria-hidden="true"><b>Puglia</b></span>
+          <h3>Burrata</h3>
+          <p>Rúcula, albahaca, tomates cherry, peras caramelizadas, reducción de aceto, aceite de oliva y semillas tostadas.</p>
+          <div class="pie" data-accion></div>
+        </article>
+        <article class="plato p-5" data-id="dumplings" data-nombre="Dumplings de cerdo" data-foto="img/p-dumplings.jpg">
+          <div class="foto"><img src="img/p-dumplings.jpg" alt="Dumplings de cerdo con salsa de soja y teriyaki" loading="lazy" width="1200" height="960"></div>
+          <span class="sello" aria-hidden="true"><b>Asia</b></span>
+          <h3>Dumplings de cerdo</h3>
+          <p>Rellenos de cerdo, cebolla, ajo y jengibre, salteados y terminados al vapor. Con salsa agridulce, de soja y teriyaki.</p>
+          <div class="pie" data-accion></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mas" aria-labelledby="masT">
+    <div class="wrap">
+      <h3 id="masT">También en la carta</h3>
+      <div class="mas-grid">
+        <div>
+          <div class="item" data-id="summer-rolls" data-nombre="Summer rolls de langostinos">
+            <h4>Summer rolls<span class="origen" aria-hidden="true">Vietnam</span></h4>
+            <p>Papel de arroz, lechuga, zanahoria, pepino, apio y langostinos, con salsa de maní.</p>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="salpicon" data-nombre="Salpicón de pollo braseado">
+            <h4>Salpicón de pollo<span class="origen" aria-hidden="true">Andes</span></h4>
+            <p>Pollo braseado, papines andinos y alioli de ajos ahumados.</p>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="pastel-choclo" data-nombre="Pastel de choclo morado">
+            <h4>Pastel de choclo morado<span class="origen" aria-hidden="true">Andes</span></h4>
+            <p>Con miel picante y costras de queso.</p>
+            <div class="accion" data-accion></div>
+          </div>
+        </div>
+        <div>
+          <div class="item" data-id="risotto-azul" data-nombre="Risotto de queso azul y nueces">
+            <h4>Risotto de queso azul<span class="origen" aria-hidden="true">Italia</span></h4>
+            <p>Con nueces, acompañado de croquetas de morcilla.</p>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="lomo-saltado" data-nombre="Lomo saltado">
+            <h4>Lomo saltado<span class="origen" aria-hidden="true">Perú</span></h4>
+            <p>Salteado peruano con carne de res, cebolla morada, tomate y papa.</p>
+            <div class="accion" data-accion></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="postres" aria-labelledby="postresT">
+    <div class="wrap">
+      <div class="foto"><img src="img/postre.jpg" alt="Postre de Qaray con helado, crumble de chocolate y una teja de chocolate" loading="lazy" width="1080" height="1350"></div>
+      <div>
+        <h3 class="mas-h" id="postresT" style="font-size:clamp(46px,6vw,80px);text-transform:uppercase">Postres</h3>
+        <div class="lista">
+          <div class="item" data-id="mousse" data-nombre="Mousse de cítricos y chocolates en texturas">
+            <h4>Mousse de cítricos</h4>
+            <p>Con chocolates en texturas.</p>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="peras" data-nombre="Peras al Malbec y crema montada">
+            <h4>Peras al Malbec<span class="origen" aria-hidden="true">Cuyo</span></h4>
+            <p>Con crema montada.</p>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="tiramisu" data-nombre="Tiramisú">
+            <h4>Tiramisú<span class="origen" aria-hidden="true">Italia</span></h4>
+            <div class="accion" data-accion></div>
+          </div>
+          <div class="item" data-id="helado-humita" data-nombre="Helado de humita">
+            <h4>Helado de humita<span class="origen" aria-hidden="true">Salta</span></h4>
+            <p>El viaje termina en casa.</p>
+            <div class="accion" data-accion></div>
+          </div>
+        </div>
+        <p class="nota">La carta va cambiando y hay opciones vegetarianas. Para saber qué hay esta semana y los precios, <a href="https://wa.me/5493872219904?text=Hola%20Qaray!%20%C2%BFQu%C3%A9%20hay%20en%20la%20carta%20esta%20semana%3F" target="_blank" rel="noopener">preguntanos por WhatsApp</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chef" id="chef" aria-labelledby="chefT">
+    <div class="wrap">
+      <div>
+        <h2 id="chefT">Cocina Martín Alegre</h2>
+        <p>Qaray es la cocina de Martín Alegre: recetas de Tailandia, Perú, Suiza o Italia que se cruzan con papines andinos, choclo morado y humita.</p>
+        <a class="firma" href="https://instagram.com/martin_alegre_chef" target="_blank" rel="noopener">Seguilo en @martin_alegre_chef</a>
+      </div>
+      <div class="foto"><img src="img/chef.jpg" alt="Martín Alegre cocinando en las hornallas de Qaray junto a dos clientas" loading="lazy" width="1100" height="1950"></div>
+    </div>
+  </section>
+
+  <section class="resenas" aria-labelledby="resT">
+    <div class="wrap">
+      <div class="nota-g">
+        <strong id="resT">4,9</strong>
+        <span>de 5 en Google, con 47 reseñas de quienes ya se sentaron a la mesa.</span>
+      </div>
+      <div class="quotes">
+        <blockquote>
+          <p>“El mejor risotto que he probado en Argentina.”</p>
+          <footer>Angel J., reseña en Google</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Probé el pastel de choclo morado con miel picante y estuvo delicioso.”</p>
+          <footer>Francisco O., reseña en Google</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Los platos están muy interesantes, los que pudimos probar estaban riquísimos. En especial los dumplings y el pad thai.”</p>
+          <footer>Gianina P., reseña en Google</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="noches" id="noches" aria-labelledby="nochesT">
+    <div class="wrap">
+      <div class="foto"><img src="img/salon.jpg" alt="El salón de Qaray: mesas de madera, la cava de vinos y un micrófono al fondo" loading="lazy" width="1200" height="1600"></div>
+      <div>
+        <h2 id="nochesT">Noches en Qaray</h2>
+        <div class="noche">
+          <h3>Qaray Sessions</h3>
+          <p>Música y sabores: algunas noches hay show acústico en vivo, con la cena a la carta. Las fechas salen en nuestro Instagram.</p>
+          <a href="https://instagram.com/qaray.resto" target="_blank" rel="noopener">Ver las próximas fechas</a>
+        </div>
+        <div class="noche">
+          <h3>Escenario abierto</h3>
+          <p>Un espacio para compartir tu arte: música, stand up, ideas, cultura y más. ¿Querés presentar algo? Nos gustaría conocerte.</p>
+          <a href="https://wa.me/5493872219904?text=Hola%20Qaray!%20Quiero%20presentar%20algo%20en%20el%20Escenario%20abierto." target="_blank" rel="noopener">Contanos tu idea</a>
+        </div>
+        <div class="noche">
+          <h3>Eventos</h3>
+          <p>Un cumpleaños, una cena con amigos o con tu equipo de trabajo. Contanos qué tenés en mente y lo armamos juntos.</p>
+          <a href="https://wa.me/5493872219904?text=Hola%20Qaray!%20Quiero%20consultar%20por%20un%20evento." target="_blank" rel="noopener">Consultar por un evento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="donde" id="donde" aria-labelledby="dondeT">
+    <div class="wrap">
+      <h2 id="dondeT" style="margin-bottom:36px">Dónde estamos</h2>
+      <div class="caja">
+        <div class="datos">
+          <div class="dato"><span>Dirección</span><strong>Juramento 364, Salta</strong></div>
+          <div class="dato"><span>Horario</span><strong>Mié a sáb, 20 a 00 h</strong></div>
+          <div class="dato"><span>Reservas por WhatsApp</span><strong>0387 221-9904</strong></div>
+          <div class="botones">
+            <button class="btn btn-crema" type="button" data-abrir-mesa>Reservá tu mesa</button>
+            <a class="btn btn-linea" href="https://www.google.com/maps/dir/?api=1&destination=Qaray+resto,+Juramento+364,+Salta" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+        <iframe title="Mapa de Qaray Restó, Juramento 364, Salta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Qaray+resto,+Juramento+364,+Salta&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Qaray Restó, volver arriba">
+      <img src="img/logo.jpg" alt="" width="44" height="44">
+      <span><b>Qaray Restó</b><small>El mundo en una mesa</small></span>
+    </a>
+    <span>Juramento 364, Salta · <a href="https://instagram.com/qaray.resto" target="_blank" rel="noopener">@qaray.resto</a></span>
+  </div>
+</footer>
+
+<button class="mesa-btn" id="mesaBtn" type="button" aria-label="Ver tu mesa">Ver tu mesa <span class="n" id="mesaN">0</span></button>
+
+<a class="wa" href="https://wa.me/5493872219904?text=Hola%20Qaray!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al 0387 221-9904">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+  <span class="tip" aria-hidden="true">¿Te ayudamos? Escribinos<small>0387 221-9904</small></span>
+</a>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" data-lenis-prevent>
+  <div class="panel-head">
+    <h2 id="panelT">Tu mesa</h2>
+    <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button>
+  </div>
+  <div class="panel-body">
+    <div class="elegidos" id="elegidos"></div>
+    <form class="form" id="form" novalidate>
+      <div class="campo ancho" id="cNombre">
+        <label for="fNombre">Nombre</label>
+        <input id="fNombre" name="nombre" autocomplete="name" required>
+        <span class="error">Poné tu nombre para la reserva.</span>
+      </div>
+      <div class="campo ancho" id="cTel">
+        <label for="fTel">Teléfono</label>
+        <input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="387 ...">
+        <span class="error">Poné un teléfono para confirmarte la mesa.</span>
+      </div>
+      <div class="campo">
+        <label for="fDia">Día</label>
+        <select id="fDia" name="dia"></select>
+      </div>
+      <div class="campo">
+        <label for="fHora">Hora</label>
+        <select id="fHora" name="hora">
+          <option>20:00</option><option>20:30</option><option selected>21:00</option><option>21:30</option>
+          <option>22:00</option><option>22:30</option><option>23:00</option>
+        </select>
+      </div>
+      <div class="campo ancho">
+        <label for="fPers">¿Cuántos son?</label>
+        <select id="fPers" name="personas">
+          <option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option>
+          <option>5 personas</option><option>6 personas</option><option>7 personas</option><option>8 personas</option><option>Más de 8</option>
+        </select>
+      </div>
+      <div class="campo ancho">
+        <label for="fNota">Algo más</label>
+        <textarea id="fNota" name="nota" placeholder="Un cumpleaños, alguien vegetariano..."></textarea>
+      </div>
+    </form>
+  </div>
+  <div class="panel-foot">
+    <button class="btn" type="submit" form="form">
+      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar reserva por WhatsApp
+    </button>
+    <small>Se abre WhatsApp con tu reserva escrita. Te confirmamos por ahí.</small>
+  </div>
+</aside>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var WA = '5493872219904';
+  var root = document.documentElement;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- encabezado translúcido al bajar ----------
+  var head = document.getElementById('top');
+  var centinela = document.createElement('div');
+  centinela.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none';
+  document.body.prepend(centinela);
+  new IntersectionObserver(function (e) {
+    if (!menu.classList.contains('abierto')) head.classList.toggle('solida', !e[0].isIntersecting);
+  }).observe(centinela);
+
+  // ---------- menú del celular ----------
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('menuMovil');
+  function menuToggle(abrirlo) {
+    menu.classList.toggle('abierto', abrirlo);
+    menuBtn.setAttribute('aria-expanded', abrirlo ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', abrirlo ? 'Cerrar menú' : 'Abrir menú');
+    if (abrirlo) head.classList.add('solida');
+    else if (window.scrollY < 40) head.classList.remove('solida');
+  }
+  menuBtn.addEventListener('click', function () { menuToggle(!menu.classList.contains('abierto')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menuToggle(false); });
+
+  // ---------- tu mesa (se guarda en el navegador) ----------
+  var mesa = {};
+  try { mesa = JSON.parse(localStorage.getItem('qaray-mesa') || '{}') || {}; } catch (e) { mesa = {}; }
+  function guardar() { try { localStorage.setItem('qaray-mesa', JSON.stringify(mesa)); } catch (e) {} }
+
+  var platos = {};
+  document.querySelectorAll('[data-id]').forEach(function (el) {
+    platos[el.dataset.id] = { nombre: el.dataset.nombre, foto: el.dataset.foto || '' };
+  });
+  Object.keys(mesa).forEach(function (id) { if (!platos[id] || !(mesa[id] > 0)) delete mesa[id]; });
+
+  function control(id, n) {
+    if (!n) return '<button class="agregar" type="button" data-mas="' + id + '" aria-label="Agregar ' + platos[id].nombre + ' a tu mesa">Agregar</button>';
+    return '<span class="cant" role="group" aria-label="' + platos[id].nombre + '">' +
+      '<button type="button" data-menos="' + id + '" aria-label="Uno menos">−</button>' +
+      '<output aria-live="polite">' + n + '</output>' +
+      '<button type="button" data-mas="' + id + '" aria-label="Uno más">+</button></span>';
+  }
+  function total() { return Object.keys(mesa).reduce(function (s, k) { return s + mesa[k]; }, 0); }
+
+  var mesaBtn = document.getElementById('mesaBtn');
+  var mesaN = document.getElementById('mesaN');
+  var elegidos = document.getElementById('elegidos');
+
+  function pintar(salto) {
+    document.querySelectorAll('[data-id]').forEach(function (el) {
+      var slot = el.querySelector('[data-accion]');
+      if (slot) slot.innerHTML = control(el.dataset.id, mesa[el.dataset.id] || 0);
+    });
+    var t = total();
+    mesaN.textContent = t;
+    mesaBtn.classList.toggle('visible', t > 0);
+    mesaBtn.setAttribute('aria-label', 'Ver tu mesa, ' + t + (t === 1 ? ' plato' : ' platos'));
+    if (salto) { mesaBtn.classList.remove('salta'); void mesaBtn.offsetWidth; mesaBtn.classList.add('salta'); }
+    var ids = Object.keys(mesa);
+    if (!ids.length) {
+      elegidos.innerHTML = '<p class="vacio">Todavía no sumaste platos. Podés reservar igual, o <a href="#carta" data-cerrar>mirar la carta</a> y elegir los que querés probar.</p>';
+    } else {
+      elegidos.innerHTML = ids.map(function (id) {
+        var p = platos[id];
+        var img = p.foto ? '<img src="' + p.foto + '" alt="">' : '<span class="sinfoto" aria-hidden="true">' + p.nombre.charAt(0) + '</span>';
+        return '<div class="elegido">' + img + '<b>' + p.nombre + '</b>' + control(id, mesa[id]) + '</div>';
+      }).join('');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var mas = e.target.closest('[data-mas]');
+    var menos = e.target.closest('[data-menos]');
+    if (mas) {
+      var id = mas.dataset.mas; mesa[id] = (mesa[id] || 0) + 1; guardar(); pintar(true);
+      var nuevo = document.querySelector('[data-id="' + id + '"] [data-mas="' + id + '"]');
+      if (nuevo && !panel.contains(mas)) nuevo.focus({ preventScroll: true });
+    } else if (menos) {
+      var idm = menos.dataset.menos; mesa[idm] = (mesa[idm] || 0) - 1;
+      if (mesa[idm] <= 0) delete mesa[idm];
+      guardar(); pintar(false);
+    }
+  });
+
+  // ---------- panel ----------
+  var panel = document.getElementById('panel');
+  var velo = document.getElementById('velo');
+  var ultimoFoco = null;
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    panel.classList.add('abierto'); velo.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+    if (window.lenisInst) window.lenisInst.stop();
+    setTimeout(function () { document.getElementById('cerrar').focus(); }, 60);
+  }
+  function cerrar() {
+    panel.classList.remove('abierto'); velo.classList.remove('abierto');
+    document.body.style.overflow = '';
+    if (window.lenisInst) window.lenisInst.start();
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-abrir-mesa]').forEach(function (b) { b.addEventListener('click', abrir); });
+  mesaBtn.addEventListener('click', abrir);
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  velo.addEventListener('click', cerrar);
+  panel.addEventListener('click', function (e) { if (e.target.closest('[data-cerrar]')) cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (panel.classList.contains('abierto')) cerrar(); else menuToggle(false); }
+    if (e.key === 'Tab' && panel.classList.contains('abierto')) {
+      var f = panel.querySelectorAll('button, a[href], input, select, textarea');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // días que abre: miércoles a sábado
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var selDia = document.getElementById('fDia');
+  var d = new Date(); d.setHours(12, 0, 0, 0);
+  var opciones = [];
+  for (var i = 0; opciones.length < 8 && i < 40; i++) {
+    var x = new Date(d.getTime() + i * 86400000);
+    var w = x.getDay();
+    if (w >= 3 && w <= 6) {
+      var txt = (i === 0 ? 'Hoy, ' : i === 1 ? 'Mañana, ' : '') + DIAS[w] + ' ' + x.getDate() + '/' + (x.getMonth() + 1);
+      opciones.push('<option>' + txt.charAt(0).toUpperCase() + txt.slice(1) + '</option>');
+    }
+  }
+  selDia.innerHTML = opciones.join('');
+
+  // ---------- enviar por WhatsApp ----------
+  var form = document.getElementById('form');
+  function marcar(campo, ok) { document.getElementById(campo).classList.toggle('mal', !ok); return ok; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nombre = form.nombre.value.trim();
+    var tel = form.tel.value.trim();
+    var ok1 = marcar('cNombre', nombre.length > 1);
+    var ok2 = marcar('cTel', tel.replace(/\D/g, '').length >= 7);
+    if (!ok1) { form.nombre.focus(); return; }
+    if (!ok2) { form.tel.focus(); return; }
+    var lineas = ['Hola Qaray! Quiero reservar una mesa.', '',
+      'Nombre: ' + nombre, 'Teléfono: ' + tel,
+      'Día: ' + form.dia.value + ' a las ' + form.hora.value, 'Somos: ' + form.personas.value];
+    var ids = Object.keys(mesa);
+    if (ids.length) {
+      lineas.push('', 'Queremos probar:');
+      ids.forEach(function (id) { lineas.push('- ' + mesa[id] + ' x ' + platos[id].nombre); });
+    }
+    if (form.nota.value.trim()) lineas.push('', 'Aclaraciones: ' + form.nota.value.trim());
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+  });
+  ['nombre', 'tel'].forEach(function (n) {
+    form[n].addEventListener('input', function () { document.getElementById(n === 'nombre' ? 'cNombre' : 'cTel').classList.remove('mal'); });
+  });
+
+  pintar(false);
+
+  // ---------- scroll suave: Lenis 1.3.26, lerp 0.09, autoRaf ----------
+  if (!quieto) {
+    var sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js'; sc.async = true;
+    sc.onload = function () {
+      if (!window.Lenis) return;
+      var lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
+      window.lenisInst = lenis;
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+        var id = a.getAttribute('href'); if (id.length < 2) return;
+        var el = document.getElementById(id.slice(1)); if (!el) return;
+        e.preventDefault();
+        if (panel.classList.contains('abierto')) cerrar();
+        lenis.scrollTo(el, { offset: id === '#inicio' ? -999 : -(72 + 8), duration: 1.1 });
+        history.pushState(null, '', id);
+      });
+    };
+    document.head.appendChild(sc);
+  }
+})();
+</script>
+</body>
+</html>
