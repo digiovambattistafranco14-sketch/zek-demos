@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armando | Muebles en hierro y madera en La Plata</title>
+<meta name="description" content="Muebles de hierro y madera fabricados en La Plata. Stock disponible, proyectos a medida y envíos a todo el país. Showroom en Av. 25 N° 10, Tolosa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e3e2de">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Armando Muebles Industriales">
+<meta property="og:title" content="Armando | Muebles en hierro y madera">
+<meta property="og:description" content="Fabricamos en La Plata. Stock disponible, muebles a medida y envíos a todo el país. Mirá el catálogo y pedí tu presupuesto.">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/armando-muebles/">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/armando-muebles/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+/* Armando, el showroom: cemento alisado, hierro casi negro y el cobre del aro de su logo.
+   Concepto: "a medida" como un plano de taller. En la portada se dibujan las cotas sobre el rack;
+   el cotizador repite ese plano con las medidas que escribe el cliente.
+   Formas: 6px en botones, campos, tarjetas y fotos. El botón de WhatsApp es un círculo (estándar). */
+:root{
+  --cemento:#e3e2de;
+  --cemento-2:#d6d5d0;
+  --papel:#efeeeb;
+  --hierro:#1c1d20;
+  --hierro-2:#2b2d31;
+  --gris:#55575b;
+  --cobre:#a8592a;
+  --cobre-hover:#934b20;
+  --cota:#c06a33;
+  --linea:rgba(28,29,32,.14);
+  --r:6px;
+  --ease:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io:cubic-bezier(0.77, 0, 0.175, 1);
+  --drawer:cubic-bezier(0.32, 0.72, 0, 1);
+  --head:72px;
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --texto:"Archivo", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cemento);color:var(--hierro);font-family:var(--texto);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
+section[id]{scroll-margin-top:calc(var(--head) + 8px)}
+.envoltura{width:min(1320px, 100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h2{font-size:clamp(44px, 6vw, 80px)}
+p{margin:0}
+.lead{font-size:19px;color:var(--gris);max-width:52ch;text-wrap:pretty}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);
+  border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-cobre{background:var(--cobre);color:#fff}
+.btn-hierro{background:var(--hierro);color:#f3f2ef}
+.btn-linea{border-color:rgba(28,29,32,.35);color:var(--hierro);background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-cobre:hover{background:var(--cobre-hover)}
+  .btn-hierro:hover{background:var(--hierro-2)}
+  .btn-linea:hover{border-color:var(--hierro);background:rgba(28,29,32,.04)}
+}
+
+/* ---------- encabezado ---------- */
+.cabecera{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--head);
+  transition:background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease}
+.cabecera.solida{background:rgba(227,226,222,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 1px 0 var(--linea)}
+.cabecera .envoltura{height:100%;display:flex;align-items:center;gap:28px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.marca img{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(28,29,32,.12)}
+.marca b{display:block;font-family:var(--display);font-weight:800;font-size:24px;line-height:1;letter-spacing:.01em}
+.marca span{display:block;font-size:13px;color:var(--gris);line-height:1.2;margin-top:3px;white-space:nowrap}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-weight:500;font-size:15.5px;color:var(--hierro);padding:6px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--cobre);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.nav a:hover::after{transform:scaleX(1)}}
+.cabecera .btn{min-height:44px;padding:0 18px;font-size:15px}
+.hamburguesa{display:none;width:46px;height:46px;border-radius:var(--r);border:1.5px solid rgba(28,29,32,.25);background:transparent;cursor:pointer;place-items:center}
+.hamburguesa i{display:block;width:20px;height:1.8px;background:var(--hierro);position:relative;transition:transform .25s var(--ease), background-color .2s}
+.hamburguesa i::before,.hamburguesa i::after{content:"";position:absolute;left:0;width:20px;height:1.8px;background:var(--hierro);transition:transform .25s var(--ease)}
+.hamburguesa i::before{top:-6px}.hamburguesa i::after{top:6px}
+.menu-abierto .hamburguesa i{background:transparent}
+.menu-abierto .hamburguesa i::before{transform:translateY(6px) rotate(45deg)}
+.menu-abierto .hamburguesa i::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-movil{position:fixed;inset:var(--head) 0 auto 0;z-index:39;background:var(--cemento);border-bottom:1px solid var(--linea);
+  padding:12px 24px 28px;display:grid;gap:4px;transform:translateY(-12px);opacity:0;visibility:hidden;
+  transition:opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s}
+.menu-abierto .menu-movil{opacity:1;transform:none;visibility:visible;transition:opacity .22s var(--ease), transform .22s var(--ease)}
+.menu-movil a:not(.btn){font-family:var(--display);font-weight:800;font-size:34px;text-decoration:none;padding:6px 0}
+.menu-movil .btn{margin-top:14px}
+.menu-abierto .cabecera{background:var(--cemento);box-shadow:0 1px 0 var(--linea)}
+
+/* ---------- portada: el plano ---------- */
+.portada{padding:calc(var(--head) + 36px) 0 56px;min-height:100dvh;display:flex;align-items:center}
+.portada .envoltura{display:grid;grid-template-columns:minmax(0, 5.4fr) minmax(0, 6.6fr);gap:56px;align-items:center}
+.portada h1{font-size:clamp(54px, 5.9vw, 90px);line-height:.93}
+.portada .lead{margin-top:24px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.plano{position:relative;margin:0}
+.plano .foto{position:relative;aspect-ratio:1197/1024;border-radius:var(--r);overflow:hidden;background:var(--cemento-2)}
+.plano .foto img{width:100%;height:100%;object-fit:cover}
+.plano svg.cotas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cotas .l{fill:none;stroke:var(--cota);stroke-width:3.2;stroke-linecap:round}
+.cotas .ext{fill:none;stroke:var(--cota);stroke-width:2;stroke-dasharray:7 7;opacity:.85}
+.etiqueta{position:absolute;transform:translate(var(--tx,-50%),-50%);background:var(--hierro);color:#f3f2ef;font-weight:600;font-size:14px;
+  line-height:1;padding:9px 12px;border-radius:var(--r);white-space:nowrap;box-shadow:0 8px 22px -10px rgba(28,29,32,.55)}
+.etiqueta small{font-weight:500;color:#e7a679;margin-left:6px;font-size:14px}
+.etiqueta.ancho{left:50.5%;top:86%}
+.etiqueta.alto{left:2.5%;top:46%;--tx:-12px}
+
+/* entrada: la foto se descubre de abajo hacia arriba y después se trazan las cotas */
+@media (prefers-reduced-motion:no-preference){
+  .js .plano .foto{clip-path:inset(100% 0 0 0 round var(--r));animation:descubre 1.05s var(--ease-io) .15s forwards}
+  .js .plano .foto img{transform:scale(1.08);animation:asienta 1.6s var(--ease) .15s forwards}
+  .js .cotas .l,.js .cotas .ext{stroke-dasharray:var(--largo);stroke-dashoffset:var(--largo);animation:traza .8s var(--ease) forwards}
+  .js .cotas .ext{animation-duration:.45s}
+  .js .cotas .g-ancho .ext{animation-delay:1.05s}
+  .js .cotas .g-ancho .l{animation-delay:1.25s}
+  .js .cotas .g-alto .ext{animation-delay:1.45s}
+  .js .cotas .g-alto .l{animation-delay:1.6s}
+  .js .etiqueta{opacity:0;transform:translate(var(--tx,-50%),-50%) scale(.94);animation:etiqueta .4s var(--ease) forwards}
+  .js .etiqueta.ancho{animation-delay:1.85s}
+  .js .etiqueta.alto{animation-delay:2.1s}
+  .js .portada h1,.js .portada .lead,.js .portada .acciones{opacity:0;transform:translateY(14px);animation:sube .7s var(--ease) forwards}
+  .js .portada .lead{animation-delay:.12s}
+  .js .portada .acciones{animation-delay:.22s}
+}
+@keyframes descubre{to{clip-path:inset(0 0 0 0 round var(--r))}}
+@keyframes asienta{to{transform:scale(1)}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes etiqueta{to{opacity:1;transform:translate(var(--tx,-50%),-50%) scale(1)}}
+@keyframes sube{to{opacity:1;transform:none}}
+/* al terminar la entrada, las cotas pasan a líneas punteadas fijas */
+.listo .cotas .ext{stroke-dasharray:7 7 !important;stroke-dashoffset:0 !important;animation:none !important}
+
+/* ---------- datos firmes ---------- */
+.datos{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.datos .envoltura{display:grid;grid-template-columns:repeat(4, 1fr)}
+.datos div{padding:26px 24px 26px 0}
+.datos div + div{padding-left:24px;border-left:1px solid var(--linea)}
+.datos b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05}
+.datos span{display:block;color:var(--gris);font-size:15px;margin-top:6px}
+
+/* ---------- catálogo ---------- */
+.catalogo{padding:120px 0 110px}
+.catalogo .cab{display:grid;gap:18px;max-width:760px}
+.filtros{display:flex;gap:8px;margin:40px 0 34px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;min-height:44px;padding:0 18px;border-radius:var(--r);border:1.5px solid rgba(28,29,32,.22);background:transparent;cursor:pointer;
+  font-weight:500;font-size:15.5px;transition:background-color .2s ease, color .2s ease, border-color .2s ease}
+.filtros button[aria-pressed="true"]{background:var(--hierro);border-color:var(--hierro);color:#f3f2ef}
+@media (hover:hover) and (pointer:fine){.filtros button[aria-pressed="false"]:hover{border-color:var(--hierro)}}
+.filtros span{opacity:.6;margin-left:6px;font-size:14px}
+.grilla{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:40px 28px}
+.producto{display:flex;flex-direction:column;transition:opacity .2s ease}
+.producto[hidden]{display:none}
+.producto .img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--cemento-2)}
+.producto .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover) and (pointer:fine){.producto:hover .img img{transform:scale(1.03)}}
+.producto h3{font-size:30px;margin-top:18px;line-height:1}
+.producto p{color:var(--gris);font-size:15.5px;margin-top:8px;max-width:40ch}
+.producto .pie-prod{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px}
+.consultar{font-weight:600;font-size:15px;text-decoration:none;color:var(--cobre);display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.consultar svg{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){.consultar:hover{text-decoration:underline;text-underline-offset:4px}}
+.agregar{min-height:44px;padding:0 18px;font-size:15px}
+.cantidad{display:inline-flex;align-items:center;border:1.5px solid var(--hierro);border-radius:var(--r);min-height:44px}
+.cantidad button{width:42px;height:41px;border:0;background:transparent;cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.cantidad output{min-width:26px;text-align:center;font-weight:600}
+.cantidad button:active{transform:scale(.9)}
+.producto.ancho{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);grid-template-rows:1fr auto auto auto 1fr;gap:0 48px}
+.producto.ancho .img{aspect-ratio:4/3;grid-column:1;grid-row:1 / -1}
+.producto.ancho h3{grid-column:2;grid-row:2}
+.producto.ancho p{grid-column:2;grid-row:3}
+.producto.ancho .pie-prod{grid-column:2;grid-row:4}
+.producto.ancho h3{font-size:clamp(34px, 3.6vw, 52px);margin-top:0}
+.producto.ancho p{font-size:17px}
+.producto.ancho .pie-prod{margin-top:22px;justify-content:flex-start;gap:24px;flex-direction:row}
+.producto.ancho .pie-prod .accion{order:-1}
+.producto.ancho .agregar,.producto.ancho .cantidad{width:auto}
+.pedi-medida{display:none;background:var(--hierro);color:#f3f2ef;border-radius:var(--r);padding:22px;flex-direction:column;justify-content:flex-end;gap:14px}
+.pedi-medida b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
+.pedi-medida p{color:#c9c8c3;font-size:15px}
+.pedi-medida .btn{min-height:46px;padding:0 16px;font-size:15px;align-self:flex-start}
+.nota-cat{margin-top:56px;color:var(--gris);font-size:16px;max-width:62ch}
+.nota-cat a{color:var(--hierro);font-weight:600}
+
+/* ---------- a medida ---------- */
+.medida{background:var(--hierro);color:#ecebe7;padding:120px 0}
+.medida .envoltura{display:grid;grid-template-columns:minmax(0, 5fr) minmax(0, 7fr);gap:64px;align-items:start}
+.medida .lead{color:#b9b8b3;margin-top:22px}
+.medida .resena{margin-top:44px;padding-top:26px;border-top:1px solid rgba(236,235,231,.16);max-width:46ch}
+.medida .resena p{font-size:18px;line-height:1.5}
+.medida .resena span{display:block;color:#a4a39e;font-size:14.5px;margin-top:10px}
+.hoja{background:#25272b;border:1px solid rgba(236,235,231,.1);border-radius:var(--r);padding:32px}
+.dibujo{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center;margin-bottom:28px}
+.dibujo svg{grid-column:2;grid-row:1;width:100%;height:auto;max-height:230px}
+.dibujo .mueble{fill:none;stroke:#ecebe7;stroke-width:2.4;stroke-linejoin:round}
+.dibujo .madera{fill:rgba(192,106,51,.22);stroke:#ecebe7;stroke-width:2.4}
+.dibujo .c{fill:none;stroke:var(--cota);stroke-width:2}
+.campo-alto{grid-column:1;grid-row:1}
+.campo-ancho{grid-column:2;grid-row:2;justify-self:center;width:min(180px, 100%)}
+.campo label,.campo .rotulo{display:block;font-size:14px;font-weight:500;color:#c9c8c3;margin-bottom:7px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--r);border:1.5px solid rgba(236,235,231,.22);
+  background:#1c1d20;color:#f3f2ef;transition:border-color .2s ease}
+.campo textarea{min-height:96px;resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:#8f8e8a}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:#e08a52}
+.campo .cm{position:relative}
+.campo .cm input{padding-right:44px}
+.campo .cm::after{content:"cm";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8f8e8a;font-size:14px;pointer-events:none}
+.filas{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.filas .entera{grid-column:1/-1}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones label{margin:0;position:relative}
+.opciones input{position:absolute;opacity:0;pointer-events:none}
+.opciones span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r);border:1.5px solid rgba(236,235,231,.22);cursor:pointer;
+  font-size:15px;color:#ecebe7;transition:background-color .2s ease, border-color .2s ease, color .2s ease}
+.opciones input:checked + span{background:#ecebe7;border-color:#ecebe7;color:var(--hierro)}
+.opciones input:focus-visible + span{outline:2px solid #e08a52;outline-offset:2px}
+.error{display:none;color:#f0a37a;font-size:14px;margin-top:6px}
+.mal .error{display:block}
+.mal input{border-color:#f0a37a}
+.hoja .btn{width:100%;margin-top:22px}
+.hoja .ayuda{color:#a4a39e;font-size:14px;margin-top:12px;text-align:center}
+
+/* ---------- showroom ---------- */
+.showroom{padding:120px 0}
+.showroom .envoltura{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:28px}
+.showroom .grande{grid-column:1 / span 7;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--cemento-2)}
+.showroom .grande img{width:100%;height:100%;object-fit:cover}
+.showroom .info{grid-column:8 / span 5;align-self:center}
+.showroom .info h2{font-size:clamp(44px, 5vw, 68px)}
+.ficha{display:grid;gap:22px;margin-top:30px}
+.ficha b{display:block;font-weight:600;font-size:15px;color:var(--gris)}
+.ficha p{font-size:18px;line-height:1.45;margin-top:4px}
+.ficha a{text-decoration:none;border-bottom:1.5px solid rgba(28,29,32,.3)}
+.showroom .acciones{margin-top:30px}
+.showroom .chicas{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);gap:28px}
+.showroom .chicas img{width:100%;height:clamp(240px, 30vw, 440px);object-fit:cover;border-radius:var(--r)}
+.showroom .chicas img + img{object-position:50% 70%}
+
+/* ---------- opiniones ---------- */
+.opiniones{padding:0 0 120px}
+.opiniones .envoltura{display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 8fr);gap:56px;border-top:1px solid var(--linea);padding-top:72px}
+.nota{font-family:var(--display);font-weight:800;font-size:132px;line-height:.85}
+.estrellas{display:flex;gap:4px;margin-top:14px;color:var(--cobre)}
+.estrellas svg{width:22px;height:22px}
+.opiniones .fuente{color:var(--gris);font-size:15.5px;margin-top:10px}
+.citas{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.citas blockquote{margin:0}
+.citas blockquote:first-child{grid-column:1/-1}
+.citas blockquote:first-child p{font-family:var(--display);font-weight:700;font-size:clamp(30px, 3.2vw, 44px);line-height:1.08;max-width:30ch}
+.citas p{font-size:20px;line-height:1.45}
+.citas footer{color:var(--gris);font-size:15px;margin-top:12px}
+
+/* ---------- cierre ---------- */
+.cierre{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#f3f2ef;overflow:hidden}
+.cierre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cierre::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(20,21,23,0) 25%, rgba(20,21,23,.82) 92%)}
+.cierre .envoltura{position:relative;z-index:2;padding:0 0 76px}
+.cierre h2{max-width:14ch}
+.cierre p{color:#d6d5d0;font-size:19px;margin-top:16px;max-width:44ch}
+.cierre .acciones .btn-linea{color:#f3f2ef;border-color:rgba(243,242,239,.5)}
+@media (hover:hover) and (pointer:fine){.cierre .acciones .btn-linea:hover{background:rgba(243,242,239,.08);border-color:#f3f2ef}}
+
+/* ---------- pie ---------- */
+.pie{background:var(--hierro);color:#c9c8c3;padding:64px 0 calc(40px + env(safe-area-inset-bottom))}
+.pie .envoltura{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.pie .marca b{color:#f3f2ef}
+.pie .marca span{color:#a4a39e}
+.pie h3{font-family:var(--texto);font-weight:600;font-size:15px;color:#f3f2ef;line-height:1.3;margin-bottom:10px}
+.pie p,.pie a{font-size:15.5px;line-height:1.6}
+.pie a{text-decoration:none}
+@media (hover:hover) and (pointer:fine){.pie a:hover{color:#f3f2ef}}
+.pie .legal{grid-column:1/-1;border-top:1px solid rgba(236,235,231,.12);padding-top:22px;margin-top:12px;font-size:14px;color:#8f8e8a}
+
+/* ---------- WhatsApp flotante (estándar aprobado) ---------- */
+.wa{position:fixed;right:max(20px, env(safe-area-inset-right));bottom:max(20px, env(safe-area-inset-bottom));z-index:30;
+  width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 3px 6px rgba(7,94,84,.25), 0 16px 34px -10px rgba(7,94,84,.6);
+  transition:transform .2s var(--ease), box-shadow .2s ease;
+  animation:wa-entra .7s cubic-bezier(0.34, 1.4, 0.64, 1) 2.4s both}
+.wa svg{width:34px;height:34px;fill:currentColor;position:relative;z-index:1}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:0;opacity:0;
+  animation:wa-onda 5s var(--ease) 3.4s infinite}
+.wa::after{animation-delay:3.8s}
+.wa .tip{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;background:var(--hierro);color:#f3f2ef;font-weight:500;font-size:15px;
+  padding:10px 14px;border-radius:var(--r);opacity:0;transform:translate(8px,-50%);transition:opacity .2s var(--ease), transform .2s var(--ease);pointer-events:none;line-height:1.3}
+.wa .tip::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:var(--hierro);transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.wa .tip small{display:block;font-size:13px;color:#bdbcb7}
+.wa:active{transform:scale(.94)}
+.menu-abierto .wa,.panel-abierto .wa{visibility:hidden}
+.wa:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+@media (hover:hover) and (pointer:fine){
+  .wa:hover{transform:scale(1.07)}
+  .wa:hover svg{animation:wa-suena .6s var(--ease)}
+  .wa:hover .tip{opacity:1;transform:translate(0,-50%)}
+  .wa:hover::before,.wa:hover::after{animation-play-state:paused}
+}
+@keyframes wa-entra{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-onda{0%{opacity:.45;transform:scale(1)}36%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes wa-suena{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+
+/* ---------- pedido ---------- */
+.ver-pedido{position:fixed;z-index:30;right:calc(max(20px, env(safe-area-inset-right)) + 80px);bottom:calc(max(20px, env(safe-area-inset-bottom)) + 6px);
+  min-height:52px;padding:0 20px 0 16px;border-radius:var(--r);border:0;background:var(--hierro);color:#f3f2ef;font-weight:600;font-size:15.5px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(28,29,32,.6);
+  opacity:0;transform:translateY(12px) scale(.96);visibility:hidden;
+  transition:opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s}
+.ver-pedido.visible{opacity:1;transform:none;visibility:visible;transition:opacity .22s var(--ease), transform .22s var(--ease)}
+.ver-pedido svg{width:22px;height:22px}
+.ver-pedido b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--cobre);color:#fff;font-size:14px}
+.ver-pedido.pulso b{animation:pulso .32s var(--ease)}
+@keyframes pulso{50%{transform:scale(1.18)}}
+.panel-abierto .ver-pedido{visibility:hidden}
+.velo{position:fixed;inset:0;z-index:50;background:rgba(20,21,23,.45);opacity:0;visibility:hidden;transition:opacity .3s ease, visibility 0s linear .3s}
+.panel-abierto .velo{opacity:1;visibility:visible;transition:opacity .3s ease}
+.panel{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(440px, 100%);background:var(--cemento);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .42s var(--drawer);box-shadow:-20px 0 50px -20px rgba(20,21,23,.4);visibility:hidden}
+.panel-abierto .panel{transform:none;visibility:visible}
+.panel .cab-panel{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--linea)}
+.panel h2{font-size:38px}
+.cerrar{width:44px;height:44px;border-radius:var(--r);border:1.5px solid rgba(28,29,32,.22);background:transparent;cursor:pointer;font-size:22px;line-height:1}
+.panel .cuerpo{flex:1;overflow-y:auto;padding:18px 24px 28px;overscroll-behavior:contain}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.items li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.items img{width:64px;height:64px;object-fit:cover;border-radius:var(--r)}
+.items b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
+.items .quitar{background:none;border:0;padding:0;margin-top:3px;color:var(--gris);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.items .cantidad{min-height:40px}
+.items .cantidad button{width:36px;height:37px}
+.vacio{text-align:left;padding:10px 0 6px}
+.vacio p{color:var(--gris);margin:8px 0 18px}
+.vacio b{font-family:var(--display);font-weight:800;font-size:28px}
+.form-pedido{margin-top:24px;padding-top:22px;border-top:1px solid var(--linea);display:grid;gap:16px}
+.form-pedido .campo label,.form-pedido .rotulo{color:var(--hierro)}
+.form-pedido .campo input,.form-pedido .campo textarea{background:var(--papel);color:var(--hierro);border-color:rgba(28,29,32,.25)}
+.form-pedido .campo input::placeholder,.form-pedido .campo textarea::placeholder{color:#76787c}
+.form-pedido .campo input:focus,.form-pedido .campo textarea:focus{border-color:var(--cobre)}
+.form-pedido .opciones span{border-color:rgba(28,29,32,.25);color:var(--hierro)}
+.form-pedido .opciones input:checked + span{background:var(--hierro);border-color:var(--hierro);color:#f3f2ef}
+.form-pedido .error{color:#a3361a}
+.form-pedido .mal input{border-color:#a3361a}
+.form-pedido .btn{width:100%}
+.form-pedido .ayuda{color:var(--gris);font-size:14px;text-align:center}
+[data-solo-envio][hidden]{display:none}
+
+/* ---------- Lenis ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .grilla{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .grilla[data-cat="todo"] .pedi-medida{display:flex}
+  .nav{gap:20px}
+  .medida .envoltura{grid-template-columns:1fr;gap:48px}
+  .showroom .grande{grid-column:1 / -1}
+  .showroom .info{grid-column:1 / -1}
+}
+@media (max-width:920px){
+  :root{--head:66px}
+  .nav,.cabecera .btn{display:none}
+  .hamburguesa{display:grid}
+  .portada{min-height:0;padding-top:calc(var(--head) + 28px)}
+  .portada .envoltura{grid-template-columns:1fr;gap:36px}
+  .datos .envoltura{grid-template-columns:1fr 1fr}
+  .datos div{padding:22px 16px 22px 0}
+  .datos div + div{padding-left:0;border-left:0}
+  .datos div:nth-child(even){padding-left:18px;border-left:1px solid var(--linea)}
+  .datos div:nth-child(n+3){border-top:1px solid var(--linea)}
+  .opiniones .envoltura{grid-template-columns:1fr;gap:36px}
+  .pie .envoltura{grid-template-columns:1fr 1fr}
+  .pie .envoltura > :first-child{grid-column:1/-1}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  .envoltura{width:calc(100% - 36px)}
+  .portada h1{font-size:clamp(50px, 15vw, 72px)}
+  .lead{font-size:17.5px}
+  .acciones .btn{flex:1 1 auto}
+  .etiqueta{font-size:12px;padding:7px 9px}
+  .etiqueta small{font-size:12px;margin-left:4px}
+  .catalogo,.medida,.showroom{padding:84px 0}
+  .grilla{grid-template-columns:repeat(2, minmax(0, 1fr));gap:30px 14px}
+  .producto h3{font-size:23px;margin-top:12px}
+  .producto p{font-size:14.5px}
+  .producto .pie-prod{flex-direction:column-reverse;align-items:stretch;gap:2px;padding-top:12px}
+  .producto.ancho{grid-template-columns:1fr;grid-template-rows:none}
+  .producto.ancho .img,.producto.ancho h3,.producto.ancho p,.producto.ancho .pie-prod{grid-column:1;grid-row:auto}
+  .producto.ancho h3{margin-top:14px;font-size:30px}
+  .producto.ancho .pie-prod{flex-direction:column-reverse;gap:2px}
+  .producto.ancho .agregar,.producto.ancho .cantidad{width:100%}
+  .pedi-medida{padding:16px}
+  .pedi-medida b{font-size:24px}
+  .pedi-medida p{font-size:14px}
+  .pedi-medida .btn{align-self:stretch;white-space:normal;text-align:center;line-height:1.2;padding:8px 10px;font-size:14.5px}
+  .producto .agregar,.producto .cantidad{width:100%}
+  .producto .cantidad{justify-content:space-between}
+  .consultar{justify-content:center;font-size:14.5px}
+  .hoja{padding:22px 18px}
+  .dibujo{grid-template-columns:78px 1fr}
+  .filas{grid-template-columns:1fr}
+  .showroom .chicas{gap:12px}
+  .showroom .chicas img{height:200px}
+  .opiniones{padding-bottom:84px}
+  .opiniones .envoltura{padding-top:56px}
+  .nota{font-size:104px}
+  .citas{grid-template-columns:1fr;gap:28px}
+  .cierre{min-height:72vh}
+  .cierre img{object-position:40% 60%}
+  .cierre::before{background:linear-gradient(180deg, rgba(20,21,23,.1) 0%, rgba(20,21,23,.55) 38%, rgba(20,21,23,.9) 70%)}
+  .cierre .envoltura{padding-bottom:96px}
+  .pie .envoltura{grid-template-columns:1fr}
+  .ver-pedido{left:max(14px, env(safe-area-inset-left));right:calc(max(20px, env(safe-area-inset-right)) + 74px);bottom:calc(max(20px, env(safe-area-inset-bottom)) + 4px);justify-content:center}
+  .wa{width:58px;height:58px}.wa svg{width:31px;height:31px}
+  .panel{top:auto;width:100%;max-height:90dvh;border-radius:14px 14px 0 0;transform:translateY(100%)}
+  .panel .cab-panel{padding:16px 18px}
+  .panel .cuerpo{padding:16px 18px calc(24px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .grilla{grid-template-columns:1fr}
+  .grilla[data-cat="todo"] .pedi-medida{display:none}
+  .marca span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wa{animation:none}
+  .wa::before,.wa::after{animation:none}
+  .panel{transition:opacity .2s ease, visibility 0s;transform:none;opacity:0}
+  .panel-abierto .panel{opacity:1}
+  .producto .img img{transition:none}
+  .ver-pedido{transform:none !important}
+  .ver-pedido.pulso b{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></symbol>
+  <symbol id="bolsa" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="estrella" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="cabecera" id="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Armando, ir al inicio">
+      <img src="img/logo.jpg" alt="" width="46" height="46">
+      <div><b>Armando</b><span>Muebles en hierro y madera</span></div>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#a-medida">A medida</a>
+      <a href="#showroom">Showroom</a>
+      <a href="#opiniones">Opiniones</a>
+    </nav>
+    <a class="btn btn-hierro" href="https://wa.me/5492213602994?text=Hola%20Armando!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+    <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuMovil"><i></i></button>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil" data-lenis-prevent>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#a-medida">A medida</a>
+  <a href="#showroom">Showroom</a>
+  <a href="#opiniones">Opiniones</a>
+  <a class="btn btn-hierro" href="https://wa.me/5492213602994?text=Hola%20Armando!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+</div>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="envoltura">
+    <div>
+      <h1>Muebles de hierro y madera, a&nbsp;tu&nbsp;medida.</h1>
+      <p class="lead">Los fabricamos en La Plata. Tenemos stock, hacemos proyectos a medida y enviamos a todo el país.</p>
+      <div class="acciones">
+        <a class="btn btn-cobre" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-linea" href="#a-medida">Pedir presupuesto</a>
+      </div>
+    </div>
+    <figure class="plano">
+      <div class="foto"><img src="img/hero.jpg" alt="Rack de madera con tres cajones, estructura de hierro negro y ruedas, en el showroom de Armando" width="1197" height="1024" fetchpriority="high"></div>
+      <svg class="cotas" viewBox="0 0 1197 1024" preserveAspectRatio="none" aria-hidden="true">
+        <g class="g-ancho">
+          <path class="ext" d="M57 668V912"/>
+          <path class="ext" d="M1166 760V912"/>
+          <path class="l" d="M57 884H1166M57 870v28M1166 870v28M45 896l24-24M1154 896l24-24"/>
+        </g>
+        <g class="g-alto">
+          <path class="ext" d="M57 224H14"/>
+          <path class="ext" d="M110 718H14"/>
+          <path class="l" d="M30 224V718M16 224h28M16 718h28M18 236l24-24M18 730l24-24"/>
+        </g>
+      </svg>
+      <span class="etiqueta ancho">Ancho <small>el que necesites</small></span>
+      <span class="etiqueta alto">Alto <small>a medida</small></span>
+    </figure>
+  </div>
+</section>
+
+<section class="datos" aria-label="Lo que hacemos">
+  <div class="envoltura">
+    <div><b>Hierro y madera</b><span>Hechos por nosotros en La Plata</span></div>
+    <div><b>Stock y a medida</b><span>Llevás uno del local o lo hacemos para tu espacio</span></div>
+    <div><b>Envíos al país</b><span>Te lo mandamos a donde estés</span></div>
+    <div><b>Showroom en Tolosa</b><span>Av. 25 N° 10, entre 531 y 532</span></div>
+  </div>
+</section>
+
+<section class="catalogo" id="catalogo">
+  <div class="envoltura">
+    <div class="cab">
+      <h2>Catálogo</h2>
+      <p class="lead">Elegí los muebles que te gustan y armá tu pedido. Te pasamos precio, medidas y disponibilidad por WhatsApp.</p>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="grilla" id="grilla"></div>
+    <p class="nota-cat">¿Buscás algo que no está acá? Lo fabricamos con tus medidas: <a href="#a-medida">pedí tu presupuesto</a>.</p>
+  </div>
+</section>
+
+<section class="medida" id="a-medida">
+  <div class="envoltura">
+    <div>
+      <h2>Contanos qué mueble necesitás.</h2>
+      <p class="lead">Poné las medidas aproximadas y cómo lo imaginás. Te respondemos por WhatsApp con el presupuesto.</p>
+      <div class="resena">
+        <p>“Compré una mesa ratona y una de apoyo, hechas a medida porque las quería en hierro pintadas de blanco y por el tono de la madera.”</p>
+        <span>Silvina T., reseña en Google</span>
+      </div>
+    </div>
+    <form class="hoja" id="formMedida" novalidate>
+      <div class="dibujo">
+        <div class="campo campo-alto">
+          <label for="mAlto">Alto</label>
+          <div class="cm"><input id="mAlto" name="alto" inputmode="numeric" placeholder="75" autocomplete="off"></div>
+        </div>
+        <svg viewBox="0 0 400 230" aria-hidden="true">
+          <rect class="madera" x="40" y="30" width="330" height="22" rx="2"/>
+          <path class="mueble" d="M58 52v150h20V52M332 52v150h20V52M78 170h254"/>
+          <path class="c" d="M40 218h330M40 210v16M370 210v16M14 30v172M6 30h16M6 202h16"/>
+          <path class="c" d="M370 30l18-14M388 16v22" opacity=".7"/>
+        </svg>
+        <div class="campo campo-ancho">
+          <label for="mAncho">Ancho</label>
+          <div class="cm"><input id="mAncho" name="ancho" inputmode="numeric" placeholder="160" autocomplete="off"></div>
+        </div>
+      </div>
+      <div class="filas">
+        <div class="campo">
+          <label for="mProf">Profundidad</label>
+          <div class="cm"><input id="mProf" name="prof" inputmode="numeric" placeholder="45" autocomplete="off"></div>
+        </div>
+        <div class="campo">
+          <label for="mTipo">Mueble</label>
+          <select id="mTipo" name="tipo">
+            <option>Mesa</option>
+            <option>Mesa ratona o de apoyo</option>
+            <option>Rack</option>
+            <option>Biblioteca o estantería</option>
+            <option>Vanitory</option>
+            <option>Banco</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="campo entera">
+          <span class="rotulo" id="rColor">Color del hierro</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="rColor">
+            <label><input type="radio" name="color" value="Negro" checked><span>Negro</span></label>
+            <label><input type="radio" name="color" value="Blanco"><span>Blanco</span></label>
+            <label><input type="radio" name="color" value="A definir"><span>Lo charlamos</span></label>
+          </div>
+        </div>
+        <div class="campo entera">
+          <label for="mDetalle">Cómo lo imaginás</label>
+          <textarea id="mDetalle" name="detalle" placeholder="Para qué lo vas a usar, tono de la madera, cajones, estantes…"></textarea>
+        </div>
+        <div class="campo" id="cmNombre">
+          <label for="mNombre">Tu nombre</label>
+          <input id="mNombre" name="nombre" autocomplete="name" required>
+          <span class="error">Poné tu nombre.</span>
+        </div>
+        <div class="campo">
+          <label for="mLocalidad">Localidad</label>
+          <input id="mLocalidad" name="localidad" autocomplete="address-level2" placeholder="La Plata">
+        </div>
+      </div>
+      <button class="btn btn-cobre" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir presupuesto</button>
+      <p class="ayuda">Si tenés una foto o una referencia, mandala en el mismo chat.</p>
+    </form>
+  </div>
+</section>
+
+<section class="showroom" id="showroom">
+  <div class="envoltura">
+    <div class="grande"><img src="img/local-noche.jpg" alt="Frente del local de Armando Muebles Industriales de noche, con el cartel encendido" loading="lazy" width="1800" height="1200"></div>
+    <div class="info">
+      <h2>Vení a verlos en el showroom.</h2>
+      <div class="ficha">
+        <div><b>Dirección</b><p>Av. 25 N° 10, entre 531 y 532<br>Tolosa, La Plata. A metros del Estadio Único.</p></div>
+        <div><b>Horarios</b><p>Lunes a viernes de 10 a 18 h<br>Sábados de 10 a 14 h</p></div>
+        <div><b>Teléfono</b><p><a href="tel:+542213602994">0221 360-2994</a></p></div>
+      </div>
+      <div class="acciones">
+        <a class="btn btn-hierro" href="https://www.google.com/maps/search/?api=1&amp;query=ARMANDO%20Muebles%20Industriales%20La%20Plata&amp;query_place_id=ChIJd0wF0DHnopURQ7tIHMjBv2s" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="chicas">
+      <img src="img/local-adentro.jpg" alt="Interior del showroom con mesas altas, bancos, estanterías y un rack con ruedas" loading="lazy" width="1600" height="1197">
+      <img src="img/local-dia.jpg" alt="Frente del local de día, con bancos de madera en la vereda" loading="lazy" width="1047" height="1400">
+    </div>
+  </div>
+</section>
+
+<section class="opiniones" id="opiniones">
+  <div class="envoltura">
+    <div>
+      <div class="nota">5,0</div>
+      <div class="estrellas" aria-label="5 de 5 estrellas">
+        <svg aria-hidden="true"><use href="#estrella"/></svg><svg aria-hidden="true"><use href="#estrella"/></svg><svg aria-hidden="true"><use href="#estrella"/></svg><svg aria-hidden="true"><use href="#estrella"/></svg><svg aria-hidden="true"><use href="#estrella"/></svg>
+      </div>
+      <p class="fuente">Las reseñas de nuestros clientes en Google.</p>
+    </div>
+    <div class="citas">
+      <blockquote>
+        <p>“Nos hicieron unos muebles a medida, hermosos y muy prolijos! Un 10!”</p>
+        <footer>Analía T., reseña en Google</footer>
+      </blockquote>
+      <blockquote>
+        <p>“Excelente la atención, el plazo que fue más corto de lo que me habían dicho y los productos. Muy conforme, los recomiendo!”</p>
+        <footer>Silvina T., reseña en Google</footer>
+      </blockquote>
+      <blockquote>
+        <p>“Gran variedad y muy buenos precios.”</p>
+        <footer>Oswaldo V., reseña en Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-label="Escribinos">
+  <img src="img/living.jpg" alt="Living con sillón, mesa ratona de tablones, espejo con marco de madera y sillón de hierro" loading="lazy" width="1600" height="1067">
+  <div class="envoltura">
+    <h2>Armemos juntos tu espacio.</h2>
+    <p>Mandanos una foto del lugar y lo que tenés en mente, y lo vemos juntos.</p>
+    <div class="acciones">
+      <a class="btn btn-cobre" href="https://wa.me/5492213602994?text=Hola%20Armando!%20Quer%C3%ADa%20consultar%20por%20un%20mueble." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+      <a class="btn btn-linea" href="#catalogo">Ver catálogo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div>
+      <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="46" height="46"><div><b>Armando</b><span>Muebles en hierro y madera</span></div></a>
+    </div>
+    <div><h3>Showroom</h3><p>Av. 25 N° 10, entre 531 y 532<br>Tolosa, La Plata</p></div>
+    <div><h3>Horarios</h3><p>Lun. a vie. de 10 a 18 h<br>Sáb. de 10 a 14 h</p></div>
+    <div><h3>Contacto</h3><p><a href="tel:+542213602994">0221 360-2994</a><br><a href="https://instagram.com/armando.mueblesind" target="_blank" rel="noopener">Instagram @armando.mueblesind</a></p></div>
+    <p class="legal">© 2026 Armando Muebles Industriales. La Plata, Buenos Aires.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5492213602994?text=Hola%20Armando!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al 0221 360-2994">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+  <span class="tip" aria-hidden="true">¿Te ayudamos? Escribinos<small>0221 360-2994</small></span>
+</a>
+
+<button class="ver-pedido" id="verPedido" type="button" aria-controls="panel"><svg aria-hidden="true"><use href="#bolsa"/></svg>Ver pedido <b id="contador">0</b></button>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" data-lenis-prevent>
+  <div class="cab-panel">
+    <h2 id="panelT">Tu pedido</h2>
+    <button class="cerrar" id="cerrarPanel" type="button" aria-label="Cerrar pedido">×</button>
+  </div>
+  <div class="cuerpo">
+    <ul class="items" id="items"></ul>
+    <div class="vacio" id="vacio" hidden>
+      <b>Todavía no sumaste muebles.</b>
+      <p>Mirá el catálogo y tocá “Agregar” en los que te interesan.</p>
+      <a class="btn btn-hierro" href="#catalogo" id="irCatalogo">Ver catálogo</a>
+    </div>
+    <form class="form-pedido" id="formPedido" novalidate>
+      <div class="campo" id="cNombre">
+        <label for="pNombre">Tu nombre</label>
+        <input id="pNombre" name="nombre" autocomplete="name" required>
+        <span class="error">Poné tu nombre.</span>
+      </div>
+      <div class="campo" id="cTel">
+        <label for="pTel">Teléfono</label>
+        <input id="pTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required>
+        <span class="error">Poné un teléfono para que te respondan.</span>
+      </div>
+      <div class="campo">
+        <span class="rotulo" id="rEntrega">Entrega</span>
+        <div class="opciones" role="radiogroup" aria-labelledby="rEntrega">
+          <label><input type="radio" name="entrega" value="retiro" checked><span>Retiro en el showroom</span></label>
+          <label><input type="radio" name="entrega" value="envio"><span>Envío</span></label>
+        </div>
+      </div>
+      <div class="campo" data-solo-envio hidden>
+        <label for="pLocalidad">Localidad</label>
+        <input id="pLocalidad" name="localidad" autocomplete="address-level2">
+      </div>
+      <div class="campo">
+        <label for="pNota">Aclaraciones</label>
+        <textarea id="pNota" name="nota" placeholder="Medidas, color del hierro, tono de la madera…"></textarea>
+      </div>
+      <button class="btn btn-cobre" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
+      <p class="ayuda">Se abre WhatsApp con el pedido escrito. Te confirmamos precio y disponibilidad.</p>
+    </form>
+  </div>
+</aside>
+
+<script>
+(function () {
+  var WA = '5492213602994';
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  var raiz = document.documentElement;
+
+  var CATS = [
+    { id: 'todo', nombre: 'Todo' },
+    { id: 'living', nombre: 'Living y comedor' },
+    { id: 'guardado', nombre: 'Estanterías' },
+    { id: 'bano', nombre: 'Baño y dormitorio' },
+    { id: 'clubes', nombre: 'Clubes y proyectos' }
+  ];
+  var PRODUCTOS = [
+    { id: 'rack', cat: 'living', nombre: 'Rack con cajones y ruedas', txt: 'Tres cajones de madera, estructura de hierro y ruedas industriales.', img: 'p-rack.jpg', pos: '50% 50%' },
+    { id: 'ratona', cat: 'living', nombre: 'Mesa ratona de tablones', txt: 'Tablones de madera con herrajes a la vista sobre base de hierro.', img: 'p-ratona.jpg', pos: '50% 50%' },
+    { id: 'comedor', cat: 'living', nombre: 'Mesa y bancos de comedor', txt: 'Tapa de madera con patas de hierro y bancos al tono.', img: 'p-comedor.jpg', pos: '50% 50%' },
+    { id: 'biblioteca', cat: 'guardado', nombre: 'Biblioteca con paneles calados', txt: 'Estantes de madera y fondo de chapa calada sobre estructura de hierro.', img: 'p-biblioteca.jpg', pos: '50% 50%' },
+    { id: 'sillon', cat: 'living', nombre: 'Sillón de hierro y madera', txt: 'Estructura de hierro, apoyabrazos de madera y almohadones.', img: 'p-sillon.jpg', pos: '50% 50%' },
+    { id: 'vanitory', cat: 'bano', nombre: 'Vanitory de madera', txt: 'Madera natural, estante de listones y medidas a pedido.', img: 'p-vanitory.jpg', pos: '50% 50%' },
+    { id: 'escalera', cat: 'guardado', nombre: 'Estantería con cruces', txt: 'Laterales de hierro en cruz y estantes de madera.', img: 'p-escalera.jpg', pos: '50% 50%' },
+    { id: 'apoyo', cat: 'living', nombre: 'Mesa de apoyo', txt: 'Tapa de madera sobre base de hierro, para el sillón o la cama.', img: 'p-apoyo.jpg', pos: '50% 50%' },
+    { id: 'espejo', cat: 'bano', nombre: 'Espejo con marco de madera', txt: 'Marco ancho de madera natural.', img: 'p-espejo.jpg', pos: '50% 50%' },
+    { id: 'tribunas', cat: 'clubes', nombre: 'Tribunas a medida', txt: 'Para clubes y complejos deportivos: estructura robusta, techo protector y gran capacidad. Las hacemos a la medida del lugar.', img: 'p-tribunas.jpg', pos: '50% 50%', ancho: true }
+  ];
+  var porId = {};
+  PRODUCTOS.forEach(function (p) { porId[p.id] = p; });
+
+  /* ---------- carrito (localStorage con try/catch) ---------- */
+  var CLAVE = 'armando-pedido';
+  var carrito = {};
+  try { carrito = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { carrito = {}; }
+  Object.keys(carrito).forEach(function (k) { if (!porId[k] || !(carrito[k] > 0)) delete carrito[k]; });
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch (e) {} }
+  function total() { return Object.keys(carrito).reduce(function (s, k) { return s + carrito[k]; }, 0); }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function waLink(texto) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(texto); }
+
+  /* ---------- filtros y grilla ---------- */
+  var filtros = document.getElementById('filtros');
+  var grilla = document.getElementById('grilla');
+  filtros.innerHTML = CATS.map(function (c, i) {
+    var n = c.id === 'todo' ? PRODUCTOS.length : PRODUCTOS.filter(function (p) { return p.cat === c.id; }).length;
+    return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (i === 0) + '">' + esc(c.nombre) + '<span>' + n + '</span></button>';
+  }).join('');
+  grilla.innerHTML = PRODUCTOS.map(function (p) {
+    var art = /^(Mesa|Biblioteca|Estantería)/.test(p.nombre) ? 'la ' : (/^Tribunas/.test(p.nombre) ? 'las ' : 'el ');
+    return (p.ancho ? '<aside class="pedi-medida" aria-label="Muebles a medida"><b>¿No está el que buscás?</b><p>Lo fabricamos con tus medidas.</p><a class="btn btn-cobre" href="#a-medida">Pedir presupuesto</a></aside>' : '') +
+      '<article class="producto' + (p.ancho ? ' ancho' : '') + '" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
+      '<div class="img"><img src="img/' + p.img + '" alt="' + esc(p.nombre) + ' de Armando" loading="lazy" style="object-position:' + p.pos + '"></div>' +
+      '<h3>' + esc(p.nombre) + '</h3><p>' + esc(p.txt) + '</p>' +
+      '<div class="pie-prod">' +
+        '<a class="consultar" href="' + waLink('Hola Armando! Quería consultar precio y medidas de ' + art + p.nombre.toLowerCase() + '.') + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar</a>' +
+        '<span class="accion"></span>' +
+      '</div></article>';
+  }).join('');
+  grilla.setAttribute('data-cat', 'todo');
+
+  function pintarAccion(id) {
+    var cont = grilla.querySelector('.producto[data-id="' + id + '"] .accion');
+    if (!cont) return;
+    var n = carrito[id] || 0;
+    var p = porId[id];
+    cont.innerHTML = n > 0
+      ? '<span class="cantidad" role="group" aria-label="Cantidad de ' + esc(p.nombre) + '"><button type="button" data-menos="' + id + '" aria-label="Quitar uno">−</button><output aria-live="polite">' + n + '</output><button type="button" data-mas="' + id + '" aria-label="Sumar uno">+</button></span>'
+      : '<button class="btn btn-hierro agregar" type="button" data-mas="' + id + '">Agregar</button>';
+  }
+  PRODUCTOS.forEach(function (p) { pintarAccion(p.id); });
+
+  filtros.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cat]'); if (!b) return;
+    var cat = b.getAttribute('data-cat');
+    filtros.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    grilla.setAttribute('data-cat', cat);
+    grilla.querySelectorAll('.producto').forEach(function (el) {
+      el.hidden = !(cat === 'todo' || el.getAttribute('data-cat') === cat);
+    });
+  });
+
+  /* ---------- botón y panel del pedido ---------- */
+  var verPedido = document.getElementById('verPedido');
+  var contador = document.getElementById('contador');
+  var items = document.getElementById('items');
+  var vacio = document.getElementById('vacio');
+  var formPedido = document.getElementById('formPedido');
+  var ultimoFoco = null;
+
+  function pintarPedido(animar) {
+    var n = total();
+    contador.textContent = n;
+    verPedido.classList.toggle('visible', n > 0);
+    verPedido.setAttribute('aria-label', 'Ver pedido, ' + n + (n === 1 ? ' mueble' : ' muebles'));
+    if (animar && !quieto) { verPedido.classList.remove('pulso'); void verPedido.offsetWidth; verPedido.classList.add('pulso'); }
+    var ids = Object.keys(carrito);
+    items.innerHTML = ids.map(function (id) {
+      var p = porId[id];
+      return '<li><img src="img/' + p.img + '" alt="" style="object-position:' + p.pos + '"><div><b>' + esc(p.nombre) + '</b><button class="quitar" type="button" data-quitar="' + id + '">Quitar</button></div>' +
+        '<span class="cantidad" role="group" aria-label="Cantidad de ' + esc(p.nombre) + '"><button type="button" data-menos="' + id + '" aria-label="Quitar uno">−</button><output>' + carrito[id] + '</output><button type="button" data-mas="' + id + '" aria-label="Sumar uno">+</button></span></li>';
+    }).join('');
+    vacio.hidden = ids.length > 0;
+    formPedido.hidden = ids.length === 0;
+  }
+
+  function cambiar(id, d) {
+    var n = (carrito[id] || 0) + d;
+    if (n <= 0) delete carrito[id]; else carrito[id] = Math.min(n, 20);
+    guardar(); pintarAccion(id); pintarPedido(d > 0);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mas],[data-menos],[data-quitar]'); if (!b) return;
+    if (b.hasAttribute('data-mas')) {
+      var id = b.getAttribute('data-mas');
+      var eraBoton = b.classList.contains('agregar');
+      cambiar(id, 1);
+      if (eraBoton) { var nb = grilla.querySelector('.producto[data-id="' + id + '"] [data-mas]'); if (nb) nb.focus(); }
+    } else if (b.hasAttribute('data-menos')) {
+      var idm = b.getAttribute('data-menos');
+      var quedaba = carrito[idm] === 1;
+      cambiar(idm, -1);
+      if (quedaba && grilla.contains(e.target)) { var ag = grilla.querySelector('.producto[data-id="' + idm + '"] .agregar'); if (ag) ag.focus(); }
+    } else {
+      var idq = b.getAttribute('data-quitar');
+      delete carrito[idq]; guardar(); pintarAccion(idq); pintarPedido(false);
+    }
+  });
+
+  var panel = document.getElementById('panel');
+  function panelAbierto() { return raiz.classList.contains('panel-abierto'); }
+  function abrirPanel() {
+    ultimoFoco = document.activeElement;
+    raiz.classList.add('panel-abierto');
+    if (window.lenisInst) window.lenisInst.stop();
+    setTimeout(function () { document.getElementById('cerrarPanel').focus(); }, 60);
+  }
+  function cerrarPanel() {
+    raiz.classList.remove('panel-abierto');
+    if (window.lenisInst) window.lenisInst.start();
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  verPedido.addEventListener('click', abrirPanel);
+  document.getElementById('cerrarPanel').addEventListener('click', cerrarPanel);
+  document.getElementById('velo').addEventListener('click', cerrarPanel);
+  document.getElementById('irCatalogo').addEventListener('click', function () { cerrarPanel(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (panelAbierto()) cerrarPanel(); if (raiz.classList.contains('menu-abierto')) menu(false); }
+    if (e.key === 'Tab' && panelAbierto()) {
+      var f = panel.querySelectorAll('button:not([hidden]), input:not([type=radio]), input[type=radio]:checked, textarea, a[href]');
+      f = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  formPedido.addEventListener('change', function (e) {
+    if (e.target.name === 'entrega') panel.querySelector('[data-solo-envio]').hidden = e.target.value !== 'envio';
+  });
+  formPedido.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = formPedido;
+    var nombre = f.nombre.value.trim(), tel = f.tel.value.trim();
+    document.getElementById('cNombre').classList.toggle('mal', !nombre);
+    document.getElementById('cTel').classList.toggle('mal', tel.replace(/\D/g, '').length < 6);
+    if (!nombre) { f.nombre.focus(); return; }
+    if (tel.replace(/\D/g, '').length < 6) { f.tel.focus(); return; }
+    var l = ['Hola Armando! Quiero consultar por estos muebles:'];
+    Object.keys(carrito).forEach(function (id) { l.push('• ' + carrito[id] + ' x ' + porId[id].nombre); });
+    l.push('', 'Nombre: ' + nombre, 'Teléfono: ' + tel);
+    var envio = f.entrega.value === 'envio';
+    l.push('Entrega: ' + (envio ? 'envío' + (f.localidad.value.trim() ? ' a ' + f.localidad.value.trim() : '') : 'retiro en el showroom'));
+    if (f.nota.value.trim()) l.push('Aclaraciones: ' + f.nota.value.trim());
+    window.open(waLink(l.join('\n')), '_blank', 'noopener');
+  });
+  ['nombre', 'tel'].forEach(function (k) {
+    formPedido[k].addEventListener('input', function () { document.getElementById(k === 'nombre' ? 'cNombre' : 'cTel').classList.remove('mal'); });
+  });
+
+  /* ---------- presupuesto a medida ---------- */
+  var formMedida = document.getElementById('formMedida');
+  ['alto', 'ancho', 'prof'].forEach(function (k) {
+    formMedida[k].addEventListener('input', function () { this.value = this.value.replace(/[^\d.,]/g, '').slice(0, 5); });
+  });
+  formMedida.nombre.addEventListener('input', function () { document.getElementById('cmNombre').classList.remove('mal'); });
+  formMedida.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = formMedida, nombre = f.nombre.value.trim();
+    document.getElementById('cmNombre').classList.toggle('mal', !nombre);
+    if (!nombre) { f.nombre.focus(); return; }
+    var med = [];
+    if (f.ancho.value) med.push(f.ancho.value + ' cm de ancho');
+    if (f.alto.value) med.push(f.alto.value + ' cm de alto');
+    if (f.prof.value) med.push(f.prof.value + ' cm de profundidad');
+    var l = ['Hola Armando! Soy ' + nombre + '. Quiero pedir presupuesto para un mueble a medida.', '', 'Mueble: ' + f.tipo.value];
+    l.push('Medidas: ' + (med.length ? med.join(', ') : 'a definir'));
+    l.push('Hierro: ' + f.color.value);
+    if (f.detalle.value.trim()) l.push('Cómo lo imagino: ' + f.detalle.value.trim());
+    if (f.localidad.value.trim()) l.push('Localidad: ' + f.localidad.value.trim());
+    window.open(waLink(l.join('\n')), '_blank', 'noopener');
+  });
+
+  /* ---------- menú del celular ---------- */
+  var hamb = document.getElementById('hamburguesa');
+  function menu(abrir) {
+    raiz.classList.toggle('menu-abierto', abrir);
+    hamb.setAttribute('aria-expanded', String(abrir));
+    hamb.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    if (window.lenisInst) abrir ? window.lenisInst.stop() : window.lenisInst.start();
+  }
+  hamb.addEventListener('click', function () { menu(!raiz.classList.contains('menu-abierto')); });
+  document.getElementById('menuMovil').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+
+  /* ---------- encabezado translúcido al bajar (sin escuchar el scroll) ---------- */
+  var cab = document.getElementById('cabecera');
+  var marca = document.createElement('div');
+  marca.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none';
+  document.body.prepend(marca);
+  new IntersectionObserver(function (en) { cab.classList.toggle('solida', !en[0].isIntersecting); }).observe(marca);
+
+  /* ---------- largo de cada trazo para dibujar las cotas ---------- */
+  document.querySelectorAll('.cotas path').forEach(function (p) {
+    try { p.style.setProperty('--largo', Math.ceil(p.getTotalLength()) + 1); } catch (e) {}
+  });
+  setTimeout(function () { raiz.classList.add('listo'); }, quieto ? 0 : 2600);
+
+  pintarPedido(false);
+
+  /* ---------- scroll suave: Lenis 1.3.26, lerp 0.09, autoRaf ---------- */
+  if (!quieto) {
+    var sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js'; sc.async = true;
+    sc.onload = function () {
+      if (!window.Lenis) return;
+      var lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
+      window.lenisInst = lenis;
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+        var id = a.getAttribute('href'); if (id.length < 2) return;
+        var el = document.getElementById(id.slice(1)); if (!el) return;
+        e.preventDefault();
+        menu(false);
+        if (panelAbierto()) cerrarPanel();
+        lenis.scrollTo(el, { offset: id === '#inicio' ? -999 : -(cab.offsetHeight + 8), duration: 1.2 });
+        history.replaceState(null, '', id);
+      });
+    };
+    document.head.appendChild(sc);
+  }
+})();
+</script>
+</body>
+</html>
