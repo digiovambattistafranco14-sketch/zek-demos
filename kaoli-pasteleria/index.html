@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kaoli Pastelería | Pastelería artesanal para llevar en Caballito</title>
+<meta name="description" content="Macarons, tabletas de chocolate, tortas, budines y cookies. Pastelería artesanal para llevar, minorista y mayorista. Ambrosetti 361, Caballito.">
+<link rel="icon" href="img/perfil-hd.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaoli Pastelería | Pastelería artesanal para llevar">
+<meta property="og:description" content="Armá tu caja con macarons, tabletas, tortas y budines, y pedila por WhatsApp. Ambrosetti 361, Caballito.">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/kaoli-pasteleria/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/kaoli-pasteleria/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFCFD4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/p-macarons-hd.jpg">
+<style>
+/* Concepto: la caja de Kaoli. Es pastelería "para llevar", así que todo pasa adentro de una caja.
+   En la portada la caja rosa se desata y se abre, y adentro están sus productos en compartimentos.
+   El catálogo es el interior de la caja: cada producto en su compartimento, separados por el cartón.
+   El pedido se arma en "tu caja", atada con la cinta verde, y sale por WhatsApp.
+   Colores: el rosa y el verde de su logo. Letra a mano como la de sus publicaciones. */
+:root{
+  --rosa:#EFCFD4;        /* el rosa del logo */
+  --rosa-claro:#FBF1F2;  /* fondo de la página */
+  --carton:#E2B5BD;      /* los separadores de la caja */
+  --carton-hondo:#C98F9A;
+  --verde:#344D3D;       /* el verde del logo: acciones y títulos */
+  --verde-hondo:#263A2D;
+  --tinta:#22342A;
+  --muted:#56675C;
+  --salvia:#80946F;
+  --hand:'Gochi Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --body:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --header:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--rosa-claro);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hand);font-weight:400;margin:0;line-height:1.02;color:var(--verde);text-wrap:balance}
+p{margin:0}
+::selection{background:var(--verde);color:var(--rosa-claro)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:8px}
+section[id]{scroll-margin-top:calc(var(--header) + 12px)}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1180px, 100% - 40px);margin-inline:auto}
+.wa-ico{width:20px;height:20px;flex:none;fill:currentColor}
+svg{flex:none}
+
+/* ---------- botones: siempre píldora ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:transform .16s var(--ease-out), background-color .2s ease, box-shadow .2s ease, color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.btn-main{background:var(--verde);color:var(--rosa-claro);box-shadow:0 12px 26px -14px rgba(38,58,45,.9)}
+.btn-ghost{color:var(--verde);box-shadow:inset 0 0 0 2px rgba(52,77,61,.28)}
+@media (hover:hover) and (pointer:fine){
+  .btn-main:hover{background:var(--verde-hondo)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--verde)}
+}
+
+/* ---------- encabezado ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header);display:flex;align-items:center;transition:background-color .25s ease, box-shadow .25s ease}
+.top.scrolled{background:rgba(251,241,242,.84);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 1px 0 rgba(52,77,61,.08), 0 10px 30px -20px rgba(120,60,72,.45)}
+.top .wrap{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--rosa-claro), 0 4px 12px -4px rgba(120,60,72,.45)}
+.brand span{font-family:var(--hand);font-size:24px;line-height:1;color:var(--verde);min-width:0}
+.brand small{display:block;margin-top:3px;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 13px;border-radius:999px;transition:background-color .2s ease}
+@media (hover:hover) and (pointer:fine){.links a:hover{background:rgba(52,77,61,.07)}}
+.top .btn{height:44px;padding:0 18px;font-size:15px}
+.cart-top{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 14px;border:0;border-radius:999px;background:transparent;color:var(--verde);font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+  box-shadow:inset 0 0 0 2px rgba(52,77,61,.22);transition:box-shadow .2s ease, background-color .2s ease}
+.cart-top svg{width:20px;height:20px}
+@media (hover:hover) and (pointer:fine){.cart-top:hover{box-shadow:inset 0 0 0 2px var(--verde)}}
+.cuenta{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--verde);color:var(--rosa-claro);font-size:12.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cuenta.cero{background:rgba(52,77,61,.1);color:var(--muted)}
+.menu-btn{display:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(52,77,61,.08);cursor:pointer;place-items:center;flex:none}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--verde);border-radius:2px;transition:transform .2s var(--ease-out)}
+.menu-btn i + i{margin-top:5px}
+.menu-btn[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.sheet-menu{position:fixed;top:calc(var(--header) - 6px);right:16px;left:16px;z-index:49;background:#fff;border-radius:20px;padding:10px;box-shadow:0 24px 60px -20px rgba(120,60,72,.5);
+  transform-origin:top right;opacity:0;transform:scale(.97) translateY(-6px);pointer-events:none;transition:opacity .2s var(--ease-out), transform .2s var(--ease-out)}
+.sheet-menu.open{opacity:1;transform:none;pointer-events:auto}
+.sheet-menu a{display:block;padding:12px 16px;border-radius:12px;font-family:var(--hand);font-size:25px;color:var(--verde);text-decoration:none}
+.sheet-menu a:active{background:var(--rosa-claro)}
+.sheet-menu .btn{display:flex;margin-top:6px;font-family:var(--body);font-size:16px;color:var(--rosa-claro)}
+@media (max-width:1040px){
+  .links,.top .btn{display:none}
+  .menu-btn{display:grid}
+  .top .wrap{gap:10px}
+  .cart-top{margin-left:auto;width:44px;padding:0;justify-content:center;border-radius:12px;background:rgba(52,77,61,.08);box-shadow:none}
+  .cart-top .ct-label{display:none}
+  .cart-top .cuenta{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;font-size:11.5px;box-shadow:0 0 0 2px var(--rosa-claro)}
+  .cart-top .cuenta.cero{display:none}
+}
+@media (max-width:380px){.brand small{display:none}.brand img{width:40px;height:40px}}
+
+/* ---------- portada: la caja que se abre ---------- */
+.hero{padding:calc(var(--header) + 40px) 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.1rem, 6.6vw, 5.9rem);line-height:.95}
+.hero .lead{margin-top:22px;font-size:clamp(17px, 1.6vw, 19.5px);color:var(--muted);max-width:40ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.where{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15.5px;font-weight:500;color:var(--muted)}
+.where svg{width:19px;height:19px;color:var(--verde)}
+
+.caja{--abre:.75s;position:relative;justify-self:center;width:min(500px, 100%);aspect-ratio:1;perspective:1400px}
+.caja-fondo{position:absolute;inset:0;padding:12px;border-radius:22px;background:var(--carton);display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:10px;
+  box-shadow:inset 0 0 0 1px rgba(150,80,95,.18), 0 2px 3px rgba(120,60,72,.14), 0 46px 80px -40px rgba(120,60,72,.75)}
+.caja-fondo figure{margin:0;border-radius:12px;overflow:hidden;background:var(--rosa);box-shadow:inset 0 6px 14px -8px rgba(90,40,50,.45)}
+.caja-fondo figure:first-child{grid-row:span 2}
+.caja-fondo img{width:100%;height:100%;object-fit:cover}
+/* la tapa: rosa, con el logo y la cinta verde */
+.tapa{position:absolute;inset:-8px;border-radius:24px;background:var(--rosa);transform-origin:50% 0;z-index:2;display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px rgba(150,80,95,.16), inset 0 -10px 24px -14px rgba(150,80,95,.35), 0 30px 60px -30px rgba(120,60,72,.6)}
+.tapa > img{width:52%;height:auto;aspect-ratio:1;border-radius:50%}
+.cinta{position:absolute;background:var(--verde);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cinta.v{top:0;bottom:0;left:76%;width:30px}
+.cinta.h{left:0;right:0;top:74%;height:30px}
+.mono{position:absolute;left:calc(76% + 15px);top:calc(74% + 15px);width:0;height:0}
+.mono i{position:absolute;width:62px;height:40px;border:10px solid var(--verde);border-radius:50%;top:-34px}
+.mono i:first-child{right:2px;transform:rotate(28deg)}
+.mono i:nth-child(2){left:2px;transform:rotate(-28deg)}
+.mono b{position:absolute;width:26px;height:26px;border-radius:9px;background:var(--verde-hondo);left:-13px;top:-13px}
+/* el momento de la página: la cinta se desata y la tapa se abre */
+.caja .cinta,.caja .mono{animation:desatar .38s var(--ease-out) var(--abre) both}
+.caja .tapa{animation:abrir 1.05s var(--ease-in-out) calc(var(--abre) + .3s) both}
+.caja-fondo img{animation:asomar 1.3s var(--ease-out) calc(var(--abre) + .55s) both}
+@keyframes desatar{to{opacity:0;transform:scale(.94)}}
+@keyframes abrir{
+  0%{transform:none;opacity:1}
+  70%{opacity:1}
+  100%{transform:translateY(-6%) rotateX(88deg);opacity:0;visibility:hidden}
+}
+@keyframes asomar{from{transform:scale(1.08)}to{transform:none}}
+/* la notita escrita a mano pegada en la caja */
+.nota{position:absolute;z-index:3;left:-26px;bottom:34px;background:#fff;padding:10px 16px 12px;border-radius:4px;font-family:var(--hand);font-size:22px;line-height:1.1;color:var(--verde);transform:rotate(-5deg);
+  box-shadow:0 1px 2px rgba(120,60,72,.2), 0 16px 30px -16px rgba(120,60,72,.7)}
+
+/* ---------- títulos de sección ---------- */
+.head h2{font-size:clamp(2.6rem, 5vw, 4.2rem)}
+.head p{margin-top:12px;max-width:52ch;color:var(--muted);font-size:18px}
+
+/* ---------- el catálogo: el interior de la caja ---------- */
+.productos{padding:40px 0 104px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
+.filtros button{height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--verde);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px rgba(52,77,61,.16);transition:background-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s var(--ease-out)}
+.filtros button:active{transform:scale(.97)}
+.filtros button[aria-pressed="true"]{background:var(--verde);color:var(--rosa-claro);box-shadow:none}
+@media (hover:hover) and (pointer:fine){.filtros button[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 1.5px var(--verde)}}
+.interior{display:grid;grid-template-columns:repeat(12, 1fr);gap:12px;padding:12px;border-radius:24px;background:var(--carton);
+  box-shadow:inset 0 0 0 1px rgba(150,80,95,.18), 0 40px 80px -50px rgba(120,60,72,.7)}
+.comp{grid-column:span 4;display:flex;flex-direction:column;background:var(--rosa-claro);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(150,80,95,.1)}
+.comp.w8{grid-column:span 8}
+.comp.w6{grid-column:span 6}
+.interior.filtrado .comp{grid-column:span var(--span, 4)}
+.comp > img,.comp .dibujo{width:100%;height:clamp(220px, 24vw, 310px);object-fit:cover;background:var(--rosa);transition:transform .3s var(--ease-out)}
+.comp .dibujo{display:grid;place-items:center;height:clamp(150px, 15vw, 190px);font-family:var(--hand);font-size:clamp(3rem, 5vw, 4.4rem);color:var(--verde);
+  background:var(--rosa) radial-gradient(circle at 20% 30%, rgba(255,255,255,.5) 0 2px, transparent 3px) 0 0/26px 26px}
+.comp-txt{flex:1;display:flex;flex-direction:column;padding:18px 20px 20px}
+.comp h3{font-size:31px}
+.comp p{margin-top:6px;color:var(--muted);font-size:15.5px;max-width:44ch}
+.comp-pie{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.precio{font-family:var(--hand);font-size:20px;color:var(--verde)}
+
+/* cuando el producto ya está en tu caja */
+.comp.en-caja{box-shadow:inset 0 0 0 2.5px var(--verde)}
+.comp.en-caja > img{transform:scale(1.03)}
+.interior-pie{margin-top:18px;color:var(--muted);font-size:15.5px}
+@media (max-width:900px){
+  .comp,.comp.w8,.comp.w6,.interior.filtrado .comp{grid-column:span 6}
+  .comp.w8{grid-column:span 12}
+}
+@media (max-width:640px){
+  .interior{gap:8px;padding:8px;border-radius:18px}
+  .comp,.comp.w8,.comp.w6,.interior.filtrado .comp{grid-column:span 12;display:grid;grid-template-columns:118px 1fr;border-radius:12px}
+  .comp > img,.comp .dibujo{height:100%;min-height:150px}
+  .comp .dibujo{font-size:30px;text-align:center;line-height:1;padding:8px}
+  .comp-txt{padding:14px 14px 14px 16px}
+  .comp h3{font-size:26px}
+  .comp p{font-size:14.5px}
+  .comp-pie{padding-top:10px;gap:8px}
+  .precio{font-size:18px}
+}
+
+/* ---------- agregar a tu caja ---------- */
+.add{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.add-u{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--rosa);}
+.add-u label{cursor:pointer}
+.add-u input{position:absolute;opacity:0;pointer-events:none}
+.add-u span{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);transition:background-color .16s ease, color .16s ease, box-shadow .16s ease}
+.add-u input:checked + span{background:#fff;color:var(--verde);box-shadow:0 1px 2px rgba(120,60,72,.25)}
+.add-u input:focus-visible + span{outline:3px solid var(--verde);outline-offset:1px}
+.add-btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:var(--verde);font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+  box-shadow:inset 0 0 0 2px var(--verde);transition:background-color .16s ease, color .16s ease, transform .12s var(--ease-out)}
+.add-btn svg{width:16px;height:16px}
+.add-btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.add-btn:hover{background:var(--verde);color:var(--rosa-claro)}}
+.stepper{display:inline-flex;align-items:center;height:42px;border-radius:999px;background:var(--verde);color:var(--rosa-claro);box-shadow:0 8px 18px -10px rgba(38,58,45,.9)}
+.stepper button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease, transform .12s var(--ease-out), opacity .15s ease}
+.stepper button:active{transform:scale(.9)}
+.stepper button:disabled{opacity:.4;cursor:default;transform:none}
+.stepper button:focus-visible{outline:2.5px solid var(--rosa-claro);outline-offset:-5px}
+@media (hover:hover) and (pointer:fine){.stepper button:not(:disabled):hover{background:rgba(255,255,255,.14)}}
+.stepper svg{width:16px;height:16px}
+.stepper output{min-width:52px;padding:0 2px;text-align:center;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add-sabor{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--muted)}
+.add-sabor select{height:36px;border-radius:999px;border:1.5px solid rgba(52,77,61,.22);background:#fff;padding:0 8px 0 12px;font:inherit;font-weight:600;color:var(--verde);cursor:pointer}
+/* versión clara, sobre la banda verde de Navidad */
+.add.claro .add-btn{height:54px;padding:0 26px 0 20px;font-size:16px;background:var(--rosa);color:var(--verde);box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.add.claro .stepper{height:54px;background:var(--rosa);color:var(--verde)}
+.add.claro .stepper button{width:54px;height:54px}
+.add.claro .stepper button:focus-visible{outline-color:var(--verde)}
+@media (hover:hover) and (pointer:fine){.add.claro .add-btn:hover{background:#fff}.add.claro .stepper button:not(:disabled):hover{background:rgba(52,77,61,.1)}}
+
+/* ---------- Navidad: la banda verde ---------- */
+.navidad{background:var(--verde);color:var(--rosa-claro);padding:104px 0;overflow:hidden}
+.navidad .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.navidad figure{margin:0;position:relative}
+.navidad figure img{width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 0 0 10px var(--rosa), 0 40px 70px -30px rgba(0,0,0,.6)}
+.navidad h2{color:var(--rosa);font-size:clamp(2.8rem, 5.6vw, 4.8rem)}
+.navidad p{margin-top:16px;font-size:18px;color:rgba(251,241,242,.86);max-width:42ch}
+.navidad .add{margin-top:30px}
+.navidad .mas{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.navidad .mas a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 6px;border-radius:999px;background:rgba(251,241,242,.1);text-decoration:none;font-weight:600;font-size:15px;transition:background-color .2s ease}
+.navidad .mas img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+@media (hover:hover) and (pointer:fine){.navidad .mas a:hover{background:rgba(251,241,242,.18)}}
+@media (max-width:860px){.navidad{padding:80px 0}.navidad .wrap{grid-template-columns:1fr;gap:48px}.navidad figure{padding:0 10px}}
+
+/* ---------- cómo pedir + tu caja ---------- */
+.pedido{padding:104px 0}
+.pedido .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.pedido-text{position:sticky;top:calc(var(--header) + 32px)}
+.pasos{list-style:none;counter-reset:paso;margin:34px 0 0;padding:0;display:grid;gap:22px}
+.pasos li{counter-increment:paso;display:grid;grid-template-columns:48px 1fr;column-gap:16px}
+.pasos li::before{content:counter(paso);grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--rosa);color:var(--verde);display:grid;place-items:center;font-family:var(--hand);font-size:26px}
+.pasos b{font-family:var(--hand);font-weight:400;font-size:26px;line-height:1.1;color:var(--verde)}
+.pasos span{color:var(--muted)}
+.tucaja{position:relative;margin-top:28px;background:var(--rosa);border-radius:24px;padding:62px clamp(20px, 3.6vw, 44px) 34px;display:grid;gap:20px;
+  box-shadow:inset 0 0 0 1px rgba(150,80,95,.16), 0 40px 80px -46px rgba(120,60,72,.8)}
+/* la cinta que ata tu caja */
+.tucaja::before{content:"";position:absolute;top:0;bottom:0;right:64px;width:26px;background:var(--verde)}
+.tucaja .mono{left:auto;right:77px;top:0}
+.tucaja .mono i{border-width:9px;width:56px;height:36px;top:-30px}
+.tucaja > *{position:relative}
+.tucaja > .mono{position:absolute}
+.tucaja-top b{display:block;font-family:var(--hand);font-weight:400;font-size:38px;line-height:1;color:var(--verde)}
+.tucaja-top small{display:block;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.tucaja-vacia{font-size:17px;max-width:34ch;color:var(--tinta)}
+.tucaja-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:calc(100% - 90px)}
+.tucaja-lista li{background:var(--rosa-claro);border-radius:12px;padding:11px 14px;font-weight:600;font-size:15.5px}
+.tucaja .btn{justify-self:start}
+@media (max-width:860px){.pedido{padding:80px 0}.pedido .wrap{grid-template-columns:1fr;gap:40px}.pedido-text{position:static}}
+@media (max-width:520px){.tucaja-vacia,.tucaja-top{max-width:calc(100% - 50px)}.tucaja::before{right:30px}.tucaja .mono{right:43px}.tucaja-lista{max-width:calc(100% - 50px)}.tucaja .btn{width:calc(100% - 50px)}}
+
+/* ---------- mayoristas ---------- */
+.mayor{padding:0 0 104px}
+.mayor-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(220px, .7fr) 1.3fr;align-items:end;border-radius:28px;background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(150,80,95,.12), 0 40px 80px -56px rgba(120,60,72,.7)}
+.mayor-card img{width:100%;max-width:300px;align-self:end;margin-top:28px}
+.mayor-txt{padding:clamp(32px, 5vw, 64px) clamp(24px, 5vw, 64px) clamp(32px, 5vw, 64px) 0;align-self:center}
+.mayor-txt h2{font-size:clamp(2.6rem, 5vw, 4.3rem)}
+.mayor-txt p{margin-top:16px;max-width:46ch;color:var(--muted);font-size:18px}
+.mayor-txt .btn{margin-top:28px}
+@media (max-width:760px){
+  .mayor-card{grid-template-columns:1fr}
+  .mayor-txt{padding:36px 24px 8px;order:-1}
+  .mayor-card img{max-width:230px;margin-top:8px}
+}
+
+/* ---------- Instagram: la tira ---------- */
+.insta{padding:0 0 104px}
+.insta .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.insta .head a{font-weight:700;color:var(--verde);text-underline-offset:4px}
+.tira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px, 23vw, 270px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding:4px 20px 16px;
+  scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--carton) transparent}
+@media (min-width:1220px){.tira{padding-inline:calc((100% - 1180px) / 2);scroll-padding-inline:calc((100% - 1180px) / 2)}}
+.tira a{scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--rosa);box-shadow:0 20px 40px -28px rgba(120,60,72,.7)}
+.tira img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.tira a:hover img{transform:scale(1.03)}}
+
+/* ---------- dónde estamos ---------- */
+.local{padding:0 0 112px}
+.local .card{display:grid;grid-template-columns:1fr 1.1fr;border-radius:28px;overflow:hidden;background:var(--rosa)}
+.local .info{padding:clamp(28px, 4.4vw, 56px)}
+.local dl{margin:28px 0 32px;display:grid;gap:18px}
+.local dt{font-size:14.5px;color:var(--muted)}
+.local dd{margin:2px 0 0;font-weight:700;font-size:18px}
+.local dd a{text-decoration:none}
+.local iframe{width:100%;height:100%;min-height:420px;border:0;filter:saturate(.8) hue-rotate(-8deg)}
+@media (max-width:860px){.local .card{grid-template-columns:1fr}.local iframe{min-height:300px}}
+
+footer{padding:36px 0 120px;color:var(--muted);font-size:14.5px;border-top:1px solid rgba(150,80,95,.18)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--verde);font-weight:700}
+
+/* ---------- botón de WhatsApp: solo el ícono, con vida ---------- */
+.wa{position:fixed;right:max(20px, env(safe-area-inset-right));bottom:max(20px, env(safe-area-inset-bottom));z-index:60;
+  width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 3px 6px rgba(7,94,84,.25), 0 16px 34px -10px rgba(7,94,84,.6);
+  transition:transform .2s var(--ease-out), box-shadow .2s ease, background-color .2s ease;
+  animation:wa-entra .7s cubic-bezier(0.34, 1.4, 0.64, 1) 2.4s both}
+.wa svg{width:34px;height:34px;fill:currentColor;position:relative;z-index:1}
+/* dos ondas que salen cada tanto, como un llamado, y después descansan */
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:0;opacity:0;
+  animation:wa-onda 5s var(--ease-out) 3.4s infinite}
+.wa::after{animation-delay:3.8s}
+.wa .tip{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;background:#fff;color:var(--tinta);font-weight:600;font-size:15px;
+  padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(120,60,72,.5);pointer-events:none;
+  opacity:0;transform:translate(8px, -50%) scale(.97);transform-origin:right center;transition:opacity .18s var(--ease-out), transform .18s var(--ease-out)}
+.wa .tip::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.wa .tip small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.wa:active{transform:scale(.94)}
+.wa:focus-visible .tip{opacity:1;transform:translate(0, -50%)}
+@media (hover:hover) and (pointer:fine){
+  .wa:hover{transform:scale(1.07);box-shadow:0 4px 8px rgba(7,94,84,.25), 0 22px 44px -10px rgba(7,94,84,.7)}
+  .wa:hover svg{animation:wa-suena .6s var(--ease-out)}
+  .wa:hover .tip{opacity:1;transform:translate(0, -50%)}
+  .wa:hover::before,.wa:hover::after{animation-play-state:paused}
+}
+@keyframes wa-entra{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-onda{0%{opacity:.45;transform:scale(1)}36%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes wa-suena{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@media (max-width:520px){.wa{width:58px;height:58px}.wa svg{width:31px;height:31px}}
+
+/* ---------- tu caja flotante: arriba del WhatsApp, barra abajo en el celular ---------- */
+.cart-float{position:fixed;z-index:61;right:max(24px, env(safe-area-inset-right));bottom:calc(max(20px, env(safe-area-inset-bottom)) + 80px);
+  width:56px;height:56px;border:0;border-radius:50%;background:var(--verde);color:var(--rosa-claro);display:grid;place-items:center;cursor:pointer;font:inherit;
+  box-shadow:0 3px 6px rgba(38,58,45,.25), 0 14px 30px -10px rgba(38,58,45,.7);
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.92);
+  transition:opacity .22s var(--ease-out), transform .26s var(--ease-out), background-color .2s ease, visibility 0s linear .26s}
+.cart-float.ver{opacity:1;visibility:visible;transform:none;transition:opacity .22s var(--ease-out), transform .26s var(--ease-out), background-color .2s ease, visibility 0s}
+.cart-float svg{width:26px;height:26px}
+.cart-float .cf-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cart-float .cuenta{position:absolute;top:-4px;right:-4px;background:var(--rosa);color:var(--verde);box-shadow:0 0 0 2px var(--rosa-claro)}
+.cart-float:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.cart-float:hover{background:var(--verde-hondo)}}
+@media (max-width:640px){
+  .cart-float{left:max(16px, env(safe-area-inset-left));right:calc(max(20px, env(safe-area-inset-right)) + 70px);bottom:max(20px, env(safe-area-inset-bottom));
+    width:auto;height:58px;border-radius:999px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:700;font-size:16.5px;transform:translateY(calc(100% + 30px))}
+  .cart-float svg{width:22px;height:22px}
+  .cart-float .cf-label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .cart-float .cuenta{position:static;box-shadow:none;min-width:26px;height:26px;font-size:14px}
+}
+
+/* ---------- el panel: tu caja, de costado (o de abajo en el celular) ---------- */
+html.carro-abierto{overflow:hidden}
+.carro-fondo{position:fixed;inset:0;z-index:80;background:rgba(38,26,30,.42);opacity:0;visibility:hidden;transition:opacity .24s ease, visibility 0s linear .24s}
+.carro-fondo.open{opacity:1;visibility:visible;transition:opacity .24s ease, visibility 0s}
+.carro{--ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);position:fixed;z-index:81;top:0;right:0;bottom:0;width:min(460px, 100% - 24px);display:flex;flex-direction:column;
+  background:var(--rosa);color:var(--tinta);box-shadow:-30px 0 60px -30px rgba(90,40,50,.6);border-radius:24px 0 0 24px;
+  transform:translateX(calc(100% + 14px));visibility:hidden;transition:transform .24s var(--ease-drawer), visibility 0s linear .24s}
+.carro.open{transform:none;visibility:visible;transition:transform .3s var(--ease-drawer), visibility 0s}
+.carro:focus{outline:none}
+.carro-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 24px 16px}
+.carro-head h2{font-size:40px;line-height:1}
+.carro-head p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.carro-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(52,77,61,.1);color:var(--verde);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease}
+.carro-x svg{width:20px;height:20px}
+@media (hover:hover) and (pointer:fine){.carro-x:hover{background:rgba(52,77,61,.18)}}
+.carro-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 24px 24px}
+.carro-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ci{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;background:var(--rosa-claro);border-radius:14px;padding:10px 6px 10px 14px}
+.ci b{display:block;font-family:var(--hand);font-weight:400;font-size:23px;line-height:1.05;color:var(--verde)}
+.ci-txt span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.ci .stepper{height:38px;box-shadow:none}
+.ci .stepper button{width:38px;height:38px}
+.ci .stepper output{min-width:40px;font-size:14.5px}
+.ci-x{width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease, color .15s ease}
+.ci-x svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.ci-x:hover{background:rgba(52,77,61,.1);color:var(--verde)}}
+.carro-acc{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.carro-acc a,.carro-acc button{font:inherit;font-size:14.5px;font-weight:700;color:var(--verde);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(52,77,61,.35);text-underline-offset:4px}
+.carro-acc button{font-weight:500;color:var(--muted)}
+.carro-form{display:grid;gap:16px;margin-top:20px;padding-top:20px;border-top:1.5px dashed rgba(150,80,95,.4)}
+.carro-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.carro-form legend,.carro-form .f > label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px;padding:0;color:var(--tinta)}
+.carro-form .f > label i{font-style:normal;font-weight:500;color:var(--muted)}
+.carro-form input[type=text],.carro-form input[type=tel],.carro-form input[type=date],.carro-form textarea{height:48px;border-radius:12px;border:1.5px solid rgba(52,77,61,.25);background:var(--rosa-claro);padding:0 14px;font:inherit;color:var(--tinta);width:100%;min-width:0}
+.carro-form textarea{height:auto;min-height:78px;padding:12px 14px;resize:vertical;line-height:1.45}
+.carro-form input::placeholder,.carro-form textarea::placeholder{color:#6E7D73}
+.carro-form input:focus,.carro-form textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(52,77,61,.2)}
+.carro-form [aria-invalid="true"]{border-color:#A3241B;box-shadow:0 0 0 3px rgba(163,36,27,.14)}
+.err{margin-top:6px;font-size:13.5px;font-weight:700;color:#8F1F17}
+.f{display:flex;flex-direction:column;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 17px;border-radius:999px;background:var(--rosa-claro);box-shadow:inset 0 0 0 1.5px rgba(52,77,61,.2);font-weight:600;font-size:15px;
+  transition:background-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s var(--ease-out), padding .16s var(--ease-out)}
+.pick span svg{width:0;height:16px;opacity:0;transform:scale(.6);transition:opacity .16s ease, transform .2s var(--ease-out), width .16s var(--ease-out);margin-right:-8px}
+.pick input:checked + span{background:var(--verde);color:var(--rosa-claro);box-shadow:none;padding-left:13px}
+.pick input:checked + span svg{width:16px;opacity:1;transform:none;margin-right:0}
+.pick input:focus-visible + span{outline:3px solid var(--verde);outline-offset:2px}
+.pick label:active span{transform:scale(.97)}
+.carro-prev{margin-top:18px;background:#fff;border-radius:14px 14px 14px 4px;padding:12px 16px;box-shadow:0 1px 2px rgba(120,60,72,.18)}
+.carro-prev summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted)}
+.carro-prev p{margin-top:8px;white-space:pre-line;font-size:14.5px}
+.carro-pie{padding:14px 24px max(18px, env(safe-area-inset-bottom));border-top:1.5px dashed rgba(150,80,95,.4);display:grid;gap:10px}
+.btn-wa{width:100%;height:58px;font-size:17px;background:#25D366;color:#fff;text-shadow:0 1px 1px rgba(7,94,84,.35);box-shadow:0 10px 24px -12px rgba(7,94,84,.8)}
+.btn-wa .wa-ico{width:24px;height:24px}
+@media (hover:hover) and (pointer:fine){.btn-wa:hover{background:#1FBF5B}}
+.carro-pie .aviso{text-align:center;font-size:13.5px;color:var(--muted)}
+.carro-vacio{display:grid;justify-items:center;gap:10px;padding:40px 8px 28px;text-align:center}
+.carro-vacio svg{width:64px;height:64px;color:var(--carton-hondo)}
+.carro-vacio b{font-family:var(--hand);font-weight:400;font-size:32px;color:var(--verde)}
+.carro-vacio p{max-width:30ch;color:var(--muted)}
+.carro-vacio .btn{margin-top:10px}
+@media (max-width:640px){
+  .carro{top:auto;left:0;width:100%;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;box-shadow:0 -30px 60px -30px rgba(90,40,50,.6);transform:translateY(calc(100% + 14px))}
+  .carro-head{padding:20px 18px 12px}
+  .carro-head h2{font-size:34px}
+  .carro-body{padding:2px 18px 20px}
+  .carro-pie{padding:12px 18px max(14px, env(safe-area-inset-bottom))}
+}
+
+/* ---------- celular: portada ---------- */
+@media (max-width:860px){
+  .hero{padding:calc(var(--header) + 24px) 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:48px}
+  .caja{width:min(420px, 100% - 24px)}
+  .nota{left:-12px;font-size:20px}
+}
+
+/* ---------- menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  .caja .cinta,.caja .mono{animation:none;opacity:0}
+  .caja .tapa{animation:suave-fuera .4s ease .3s both}
+  .caja-fondo img{animation:none}
+  .wa{animation:suave .4s ease 1s both}
+  .wa::before,.wa::after{animation:none}
+  .wa:hover svg{animation:none}
+  .comp > img,.tira img{transition:none}
+  .comp.en-caja > img{transform:none}
+  .cart-float,.cart-float.ver{transform:none;transition:opacity .2s ease, visibility 0s linear .2s}
+  .cart-float.ver{transition:opacity .2s ease, visibility 0s}
+  .carro,.carro.open{transform:none;opacity:0;transition:opacity .2s ease, visibility 0s linear .2s}
+  .carro.open{opacity:1;transition:opacity .2s ease, visibility 0s}
+  .stepper button:active,.add-btn:active,.cart-float:active,.btn:active{transform:none}
+}
+@keyframes suave{from{opacity:0}to{opacity:1}}
+@keyframes suave-fuera{to{opacity:0;visibility:hidden}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="menos" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="tacho" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- la caja de pastelería (ícono del pedido) -->
+  <symbol id="caja" viewBox="0 0 24 24"><path d="M3.5 9h17v10.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 6.5a1 1 0 0 1 1-1h17a1 1 0 0 1 1 1V9h-19V6.5zM12 5.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 5.5C10.5 2.5 7 2.6 7.6 4.4 8 5.5 12 5.5 12 5.5zm0 0c1.5-3 5-2.9 4.4-1.1-.4 1.1-4.4 1.1-4.4 1.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<!-- WhatsApp PROVISORIO: en la bio de @kaolipasteleria no figura un número.
+     Reemplazar 5491100000000 por el de Kaoli en todos los links wa.me y en la variable WA del script. -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Kaoli Pastelería, ir al inicio">
+      <img src="img/perfil-hd.jpg" alt="" width="46" height="46">
+      <span>Kaoli Pastelería<small>Para llevar, en Caballito</small></span>
+    </a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#productos">Productos</a><a href="#navidad">Navidad</a><a href="#pedido">Cómo pedir</a><a href="#mayoristas">Mayoristas</a><a href="#local">Dónde estamos</a>
+    </nav>
+    <button class="cart-top" type="button" data-abrir-carro aria-haspopup="dialog" aria-controls="carro">
+      <svg aria-hidden="true"><use href="#caja"/></svg><span class="ct-label">Tu caja</span><span class="cuenta cero" aria-hidden="true">0</span>
+    </button>
+    <a class="btn btn-main" href="https://wa.me/5491100000000" target="_blank" rel="noopener">
+      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuMovil"><span><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="sheet-menu" id="menuMovil" aria-label="Menú">
+  <a href="#productos">Productos</a><a href="#navidad">Navidad</a><a href="#pedido">Cómo pedir</a><a href="#mayoristas">Mayoristas</a><a href="#local">Dónde estamos</a>
+  <a class="btn btn-main" href="https://wa.me/5491100000000" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos por WhatsApp</a>
+</nav>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <h1>Pastelería artesanal para llevar</h1>
+        <p class="lead">Macarons, tabletas, tortas y budines hechos en Caballito. Armá tu caja y pedila por WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-main" href="#productos"><svg aria-hidden="true"><use href="#caja"/></svg>Armá tu caja</a>
+          <a class="btn btn-ghost" href="#mayoristas">Info mayorista</a>
+        </div>
+        <p class="where"><svg aria-hidden="true"><use href="#pin"/></svg>Ambrosetti 361, Caballito</p>
+      </div>
+
+      <div class="caja" aria-label="Una caja de Kaoli abierta, con macarons, chocolates y tartas adentro" role="img">
+        <div class="caja-fondo">
+          <figure><img src="img/p-macarons-hd.jpg" alt="" width="1000" height="811"></figure>
+          <figure><img src="img/p-tabletas-hd.jpg" alt="" width="1000" height="938"></figure>
+          <figure><img src="img/p-cheesecake.jpg" alt="" width="512" height="345"></figure>
+        </div>
+        <div class="tapa" aria-hidden="true">
+          <img src="img/perfil-hd.jpg" alt="" width="480" height="480">
+          <span class="cinta v"></span><span class="cinta h"></span>
+          <span class="mono"><i></i><i></i><b></b></span>
+        </div>
+        <p class="nota" aria-hidden="true">hecho en Caballito</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="productos" id="productos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Armá tu caja</h2>
+        <p>Tocá Agregar en lo que quieras llevar. Los precios te los pasamos por WhatsApp.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar productos">
+        <button type="button" aria-pressed="true" data-filtro="todo">Todo</button>
+        <button type="button" aria-pressed="false" data-filtro="pasteleria">Pastelería</button>
+        <button type="button" aria-pressed="false" data-filtro="chocolateria">Chocolatería</button>
+        <button type="button" aria-pressed="false" data-filtro="budines">Budines y alfajores</button>
+        <button type="button" aria-pressed="false" data-filtro="navidad">Navidad</button>
+      </div>
+
+      <div class="interior" id="interior">
+        <article class="comp w8" data-prod="macarons" data-cat="pasteleria">
+          <img src="img/p-macarons-hd.jpg" alt="Un macaron rosa en la mano, con el delantal verde de Kaoli atrás" width="1000" height="811" loading="lazy">
+          <div class="comp-txt"><h3>Macarons</h3><p>De colores, para regalar o para acompañar el café.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="macarons"></div></div></div>
+        </article>
+        <article class="comp" data-prod="pistacho" data-cat="pasteleria">
+          <img src="img/p-pistacho.jpg" alt="Capas de merengue rosado y crema de pistacho" width="237" height="365" loading="lazy">
+          <div class="comp-txt"><h3>Torta de pistacho</h3><p>Merengue y crema de pistacho, con pistachos picados.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="pistacho"></div></div></div>
+        </article>
+        <article class="comp" data-prod="tabletas" data-cat="chocolateria">
+          <img src="img/p-tabletas-hd.jpg" alt="Pila de tabletas de chocolate rellenas" width="1000" height="938" loading="lazy">
+          <div class="comp-txt"><h3>Tabletas rellenas</h3><p>Para los chocolate lovers.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="tabletas"></div></div></div>
+        </article>
+        <article class="comp" data-prod="cookies" data-cat="pasteleria">
+          <img src="img/p-cookies.jpg" style="object-position:22% 50%" alt="Dos cookies dibujadas con ojitos: una de Oreo y una de pistacho" width="480" height="330" loading="lazy">
+          <div class="comp-txt"><h3>Cookies</h3><p>De Oreo o de pistacho, con hilos de chocolate.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="cookies"></div></div></div>
+        </article>
+        <article class="comp" data-prod="tarta" data-cat="pasteleria">
+          <img src="img/p-cheesecake.jpg" alt="Tarta cubierta de frutillas, arándanos y salsa de frutos rojos" width="512" height="345" loading="lazy">
+          <div class="comp-txt"><h3>Tarta con frutos rojos</h3><p>Frutillas y arándanos arriba. Un antojo para compartir.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="tarta"></div></div></div>
+        </article>
+        <article class="comp" data-prod="oreo" data-cat="chocolateria navidad">
+          <img src="img/p-oreo.jpg" alt="Tableta de chocolate cubierta de galletitas Oreo" width="250" height="425" loading="lazy">
+          <div class="comp-txt"><h3>Tableta con Oreo</h3><p>Chocolate con galletitas Oreo partidas por arriba.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="oreo"></div></div></div>
+        </article>
+        <article class="comp" data-prod="frutos" data-cat="chocolateria navidad">
+          <img src="img/p-frutos.jpg" alt="Tableta cubierta de almendras y nueces" width="250" height="350" loading="lazy">
+          <div class="comp-txt"><h3>Tableta con frutos secos</h3><p>Cubierta de almendras y nueces.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="frutos"></div></div></div>
+        </article>
+        <article class="comp" data-prod="budin" data-cat="budines navidad">
+          <img src="img/p-budin.jpg" alt="Budín cubierto de nueces y almendras en su pirotín" width="512" height="360" loading="lazy">
+          <div class="comp-txt"><h3>Budín con frutos secos</h3><p>Cubierto de nueces y almendras. Para la mesa de las fiestas.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="budin"></div></div></div>
+        </article>
+        <article class="comp w6" data-prod="alfajores" data-cat="budines">
+          <div class="dibujo" aria-hidden="true">alfajores</div>
+          <div class="comp-txt"><h3>Alfajores</h3><p>Preguntanos qué variedades hay esta semana.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="alfajores"></div></div></div>
+        </article>
+        <article class="comp w6" data-prod="tortas" data-cat="pasteleria">
+          <div class="dibujo" aria-hidden="true">tortas</div>
+          <div class="comp-txt"><h3>Tortas por encargo</h3><p>Contanos para cuántas personas y para qué día.</p>
+            <div class="comp-pie"><span class="precio">Precio: consultá</span><div class="add" data-prod="tortas"></div></div></div>
+        </article>
+      </div>
+      <p class="interior-pie">¿Buscás algo que no está acá? <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">Escribinos</a> y te contamos.</p>
+    </div>
+  </section>
+
+  <section class="navidad" id="navidad">
+    <div class="wrap">
+      <figure><img src="img/p-caja-hd.jpg" alt="Caja de Navidad con macarons verdes y rojos, chocolates y turrón" width="1100" height="860" loading="lazy"></figure>
+      <div>
+        <h2>Cajas de Navidad</h2>
+        <p>Macarons, chocolates y turrón en una caja lista para regalar. Encargala con tiempo así te la tenemos para el día que pases.</p>
+        <div class="add claro" data-prod="cajanav"></div>
+        <div class="mas">
+          <a href="#productos" data-ir-filtro="navidad"><img src="img/p-oreo.jpg" alt="">Tableta con Oreo</a>
+          <a href="#productos" data-ir-filtro="navidad"><img src="img/p-frutos.jpg" alt="">Tableta con frutos secos</a>
+          <a href="#productos" data-ir-filtro="navidad"><img src="img/p-budin.jpg" alt="">Budín con frutos secos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <div class="wrap">
+      <div class="pedido-text">
+        <div class="head"><h2>Cómo pedir</h2></div>
+        <ol class="pasos">
+          <li><b>Elegí lo que querés</b><span>Tocá Agregar en cada producto y se suma a tu caja.</span></li>
+          <li><b>Completá tus datos</b><span>Tu nombre, tu teléfono y el día que pasás a retirar.</span></li>
+          <li><b>Mandalo por WhatsApp</b><span>Te confirmamos precio y disponibilidad por chat.</span></li>
+        </ol>
+      </div>
+      <div class="tucaja">
+        <span class="mono" aria-hidden="true"><i></i><i></i><b></b></span>
+        <div class="tucaja-top"><b>Tu caja</b><small>Para retirar en Ambrosetti 361, Caballito</small></div>
+        <p class="tucaja-vacia" id="tucajaVacia">Todavía está vacía. <a href="#productos">Elegí tus productos</a> y van a aparecer acá.</p>
+        <div id="tucajaLlena" hidden>
+          <ul class="tucaja-lista" id="tucajaLista"></ul>
+        </div>
+        <button class="btn btn-main send" type="button" data-abrir-carro aria-haspopup="dialog" aria-controls="carro" id="tucajaBtn" hidden><svg aria-hidden="true"><use href="#caja"/></svg>Revisar y enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mayor" id="mayoristas">
+    <div class="wrap">
+      <div class="mayor-card">
+        <img src="img/ilus-mayorista.png" alt="" width="600" height="880" loading="lazy">
+        <div class="mayor-txt">
+          <h2>Llevá calidad y sabor a tu negocio</h2>
+          <p>También vendemos por mayor. Pedinos la info mayorista y te contamos cómo trabajamos.</p>
+          <a class="btn btn-main" href="https://wa.me/5491100000000?text=Hola%20Kaoli!%20Tengo%20un%20negocio%20y%20quiero%20la%20info%20mayorista." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir info mayorista</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insta" id="instagram">
+    <div class="wrap head">
+      <h2>Lo último que salió</h2>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener">@kaolipasteleria en Instagram</a>
+    </div>
+    <div class="tira" tabindex="0" aria-label="Publicaciones de Kaoli en Instagram">
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-11.jpg" alt="Macarons" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-05.jpg" alt="Caja de Navidad con macarons, chocolates y turrón" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-06.jpg" alt="Torta de pistacho" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-08.jpg" alt="Chocolate lovers: tabletas rellenas" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-03.jpg" alt="Tabletas de Navidad con frutos secos y con Oreo" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-07.jpg" alt="Antojos para compartir: tarta con frutos rojos" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-10.jpg" alt="Cookies de Oreo y de pistacho" width="512" height="640" loading="lazy"></a>
+      <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener"><img src="img/foto-04.jpg" alt="Budín de Navidad con frutos secos" width="512" height="640" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section class="local" id="local">
+    <div class="wrap">
+      <div class="card">
+        <div class="info">
+          <div class="head"><h2>Pasá a retirar</h2></div>
+          <dl>
+            <div><dt>Dirección</dt><dd>Ambrosetti 361, Caballito, CABA</dd></div>
+            <div><dt>Cómo trabajamos</dt><dd>Para llevar. Minorista y mayorista</dd></div>
+            <div><dt>Horarios</dt><dd>Consultá por WhatsApp</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener">@kaolipasteleria</a></dd></div>
+          </dl>
+          <a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&query=Ambrosetti+361+Caballito+CABA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Cómo llegar</a>
+        </div>
+        <iframe title="Mapa: Ambrosetti 361, Caballito" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ambrosetti+361,+Caballito,+CABA&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Kaoli Pastelería. Pastelería artesanal para llevar, Caballito. <a href="https://instagram.com/kaolipasteleria" target="_blank" rel="noopener">@kaolipasteleria</a></p>
+    <p>Propuesta de diseño por <a href="https://instagram.com/zek.webs" target="_blank" rel="noopener">ZEK Agencia Digital</a></p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5491100000000" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+  <span class="tip" aria-hidden="true">¿Te ayudamos? Escribinos<small>Te respondemos por WhatsApp</small></span>
+</a>
+
+<button class="cart-float" id="cartFloat" type="button" data-abrir-carro aria-haspopup="dialog" aria-controls="carro">
+  <svg aria-hidden="true"><use href="#caja"/></svg><span class="cf-label">Ver pedido</span><span class="cuenta" aria-hidden="true">0</span>
+</button>
+
+<div class="carro-fondo" id="carroFondo"></div>
+<div class="carro" id="carro" role="dialog" aria-modal="true" aria-labelledby="carroTit" tabindex="-1">
+  <div class="carro-head">
+    <div><h2 id="carroTit">Tu caja</h2><p>La retirás en Ambrosetti 361, Caballito</p></div>
+    <button class="carro-x" type="button" id="carroCerrar" aria-label="Cerrar tu caja"><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="carro-body">
+    <div class="carro-vacio" id="carroVacio">
+      <svg aria-hidden="true"><use href="#caja"/></svg>
+      <b>Tu caja está vacía</b>
+      <p>Tocá Agregar en lo que quieras llevar y se suma acá.</p>
+      <a class="btn btn-main" href="#productos" data-cerrar-carro>Ver productos</a>
+    </div>
+    <div id="carroLleno" hidden>
+      <ul class="carro-items" id="carroItems" aria-label="Productos de tu caja"></ul>
+      <div class="carro-acc">
+        <a href="#productos" data-cerrar-carro>Seguir eligiendo</a>
+        <button type="button" id="carroVaciar">Vaciar la caja</button>
+      </div>
+      <form class="carro-form" id="carroForm" novalidate>
+        <div class="f"><label for="cNombre">Nombre</label>
+          <input id="cNombre" type="text" autocomplete="name" required aria-describedby="eNombre">
+          <p class="err" id="eNombre" hidden></p></div>
+        <div class="f"><label for="cTel">Teléfono</label>
+          <input id="cTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 2345-6789" required aria-describedby="eTel">
+          <p class="err" id="eTel" hidden></p></div>
+        <fieldset class="f">
+          <legend>¿Para quién es?</legend>
+          <div class="pick">
+            <label><input type="radio" name="cTipo" value="para mí" checked><span><svg aria-hidden="true"><use href="#check"/></svg>Para mí o para regalar</span></label>
+            <label><input type="radio" name="cTipo" value="para mi negocio (mayorista)"><span><svg aria-hidden="true"><use href="#check"/></svg>Para mi negocio</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="f">
+          <legend>¿Cómo lo querés?</legend>
+          <div class="pick">
+            <label><input type="radio" name="cEntrega" value="retiro" checked><span><svg aria-hidden="true"><use href="#check"/></svg>Retiro en Caballito</span></label>
+            <label><input type="radio" name="cEntrega" value="envio"><span><svg aria-hidden="true"><use href="#check"/></svg>Consultar envío</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="cFecha">¿Para qué día? <i>(opcional)</i></label><input id="cFecha" type="date"></div>
+        <div class="f"><label for="cNotas">Aclaraciones <i>(opcional)</i></label>
+          <textarea id="cNotas" rows="2" placeholder="Sabores, un mensaje para la caja, para cuántas personas es la torta…"></textarea></div>
+      </form>
+      <details class="carro-prev"><summary>Ver cómo llega el mensaje</summary><p id="carroPrev"></p></details>
+    </div>
+  </div>
+  <div class="carro-pie" id="carroPie" hidden>
+    <button class="btn btn-wa" type="submit" form="carroForm"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
+    <p class="aviso">Los precios y la disponibilidad te los confirmamos por WhatsApp.</p>
+  </div>
+</div>
+<p class="sr" id="carroAviso" aria-live="polite"></p>
+
+<script>
+document.documentElement.classList.add('js');
+var WA = '5491100000000'; // PROVISORIO: reemplazar por el WhatsApp de Kaoli (no figura en su bio)
+(function () {
+  var top = document.getElementById('top');
+  var sentinel = document.createElement('div');
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;height:24px;width:1px;pointer-events:none';
+  document.body.prepend(sentinel);
+
+  // Menú del celular
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('menuMovil');
+  function setMenu(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); }
+  btn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  // Encabezado con fondo cuando dejás la portada
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { top.classList.toggle('scrolled', !es[0].isIntersecting); }).observe(sentinel);
+  }
+
+  // Filtros del catálogo: los compartimentos se reacomodan para no dejar huecos
+  var interior = document.getElementById('interior');
+  var comps = [].slice.call(interior.querySelectorAll('.comp'));
+  var botones = [].slice.call(document.querySelectorAll('[data-filtro]'));
+  function filtrar(f) {
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filtro') === f)); });
+    var vis = comps.filter(function (c) {
+      var ok = f === 'todo' || c.getAttribute('data-cat').split(' ').indexOf(f) >= 0;
+      c.hidden = !ok; c.style.removeProperty('--span'); return ok;
+    });
+    interior.classList.toggle('filtrado', f !== 'todo');
+    if (f === 'todo') return;
+    var n = vis.length;
+    vis.forEach(function (c, i) {
+      var s = 4;
+      if (n === 1) s = 12;
+      else if (n === 2 || n === 4) s = 6;
+      else if (n % 3 === 1 && i < 4) s = 6;
+      else if (n % 3 === 2 && i < 2) s = 6;
+      c.style.setProperty('--span', s);
+    });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { filtrar(b.getAttribute('data-filtro')); }); });
+  document.querySelectorAll('[data-ir-filtro]').forEach(function (a) {
+    a.addEventListener('click', function () { filtrar(a.getAttribute('data-ir-filtro')); });
+  });
+})();
+
+// Tu caja: cada producto tiene su botón Agregar, todo se junta en la caja y sale por WhatsApp
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var carro = $('carro'); if (!carro) return;
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  var CLAVE = 'kaoli-caja-v1';
+
+  // Cómo se pide cada cosa
+  var U = {
+    u:   { step: 1, min: 1, start: 1, chip: 'Unidades' },
+    doc: { step: .5, min: .5, start: 1, chip: 'Docenas' }
+  };
+  // Solo lo que ya está en la página
+  var CAT = {
+    macarons:  { t: 'Macarons', s: 'Macaron', pl: 'Macarons', u: ['u', 'doc'] },
+    pistacho:  { t: 'Torta de pistacho', s: 'Torta de pistacho', pl: 'Tortas de pistacho', u: ['u'] },
+    tabletas:  { t: 'Tabletas rellenas', s: 'Tableta rellena', pl: 'Tabletas rellenas', u: ['u'] },
+    cookies:   { t: 'Cookies', s: 'Cookie', pl: 'Cookies', u: ['u', 'doc'], sabor: ['de Oreo', 'de pistacho'] },
+    tarta:     { t: 'Tarta con frutos rojos', s: 'Tarta con frutos rojos', pl: 'Tartas con frutos rojos', u: ['u'] },
+    oreo:      { t: 'Tableta con Oreo', s: 'Tableta con Oreo', pl: 'Tabletas con Oreo', u: ['u'] },
+    frutos:    { t: 'Tableta con frutos secos', s: 'Tableta con frutos secos', pl: 'Tabletas con frutos secos', u: ['u'] },
+    budin:     { t: 'Budín con frutos secos', s: 'Budín con frutos secos', pl: 'Budines con frutos secos', u: ['u'] },
+    alfajores: { t: 'Alfajores', s: 'Alfajor', pl: 'Alfajores', u: ['u', 'doc'] },
+    tortas:    { t: 'Torta por encargo', s: 'Torta por encargo', pl: 'Tortas por encargo', u: ['u'] },
+    cajanav:   { t: 'Caja de Navidad', s: 'Caja de Navidad', pl: 'Cajas de Navidad', u: ['u'] }
+  };
+  function cfg(u) { return U[u]; }
+  function titulo(it) { var c = CAT[it.p]; return c.t + (it.o ? ' ' + it.o : ''); }
+
+  var FR = { 50: '½' };
+  function frac(n) {
+    var e = Math.floor(n + 1e-9), r = Math.round((n - e) * 100);
+    if (!r) return String(e);
+    return e ? e + ' ' + (FR[r] || '') : (FR[r] || String(n));
+  }
+  function docenas(n) {
+    var e = Math.floor(n + 1e-9), media = n - e > .25;
+    if (!e) return 'media docena';
+    return e + (e === 1 ? ' docena' : ' docenas') + (media ? ' y media' : '');
+  }
+  function cantidad(it) {           // lo que va debajo del nombre en tu caja
+    return it.u === 'doc' ? docenas(it.q) : it.q + (it.q === 1 ? ' unidad' : ' unidades');
+  }
+  function linea(it) {              // el renglón del mensaje de WhatsApp
+    var c = CAT[it.p], sab = it.o ? ' ' + it.o : '';
+    if (it.u === 'doc') return docenas(it.q) + ' de ' + c.pl + sab;
+    return it.q + ' ' + (it.q === 1 ? c.s : c.pl) + sab;
+  }
+  function corto(it) { return it.u === 'doc' ? frac(it.q) + ' doc.' : String(it.q); }
+
+  // Estado (se guarda en el navegador si se puede; si no, la página anda igual)
+  var st = { items: [], nombre: '', tel: '', tipo: 'para mí', entrega: 'retiro', fecha: '', notas: '' };
+  function hoyISO() { var h = new Date(); return h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0'); }
+  function cargar() {
+    try {
+      var d = JSON.parse(window.localStorage.getItem(CLAVE) || 'null');
+      if (!d || typeof d !== 'object') return;
+      if (Array.isArray(d.items)) d.items.forEach(function (it) {
+        var c = it && CAT[it.p];
+        if (!c || c.u.indexOf(it.u) < 0 || typeof it.q !== 'number' || !(it.q > 0) || it.q > 999) return;
+        var o = c.sabor ? (c.sabor.indexOf(it.o) >= 0 ? it.o : null) : null;
+        if (c.sabor && !o) return;
+        st.items.push({ p: it.p, u: it.u, o: o, q: it.q });
+      });
+      ['nombre', 'tel', 'notas'].forEach(function (k) { if (typeof d[k] === 'string') st[k] = d[k].slice(0, 400); });
+      if (typeof d.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.fecha) && d.fecha >= hoyISO()) st.fecha = d.fecha;
+      if (d.tipo === 'para mí' || d.tipo === 'para mi negocio (mayorista)') st.tipo = d.tipo;
+      if (d.entrega === 'retiro' || d.entrega === 'envio') st.entrega = d.entrega;
+    } catch (e) { /* sin almacenamiento: seguimos con la caja vacía */ }
+  }
+  function guardar() { try { window.localStorage.setItem(CLAVE, JSON.stringify(st)); } catch (e) { /* nada */ } }
+
+  function clave(it) { return it.p + '|' + it.u + (it.o ? '|' + it.o : ''); }
+  function buscar(k) { for (var i = 0; i < st.items.length; i++) if (clave(st.items[i]) === k) return i; return -1; }
+  function avisar(t) { var a = $('carroAviso'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); }
+
+  function agregar(s) {
+    var k = clave(s), i = buscar(k);
+    if (i < 0) { st.items.push({ p: s.p, u: s.u, o: s.o, q: cfg(s.u).start }); i = st.items.length - 1; }
+    else st.items[i].q += cfg(s.u).step;
+    avisar(titulo(s) + ': ' + cantidad(st.items[i]) + '. Ya está en tu caja.');
+    guardar(); pintar(); latir();
+  }
+  function mover(k, dir) {
+    var i = buscar(k); if (i < 0) return;
+    var it = st.items[i], c = cfg(it.u), q = Math.round((it.q + dir * c.step) * 100) / 100;
+    if (q < c.min - 1e-9) return quitar(k);
+    it.q = Math.min(q, 999);
+    avisar(titulo(it) + ': ' + cantidad(it) + '.');
+    guardar(); pintar(); if (dir > 0) latir();
+  }
+  function quitar(k) {
+    var i = buscar(k); if (i < 0) return;
+    var it = st.items.splice(i, 1)[0];
+    avisar(titulo(it) + ' salió de tu caja.');
+    guardar(); pintar();
+  }
+
+  // El contador late cuando sumás algo
+  function latir() {
+    if (REDUCE) return;
+    document.querySelectorAll('.cuenta').forEach(function (b) {
+      if (!b.animate || !b.offsetParent) return;
+      b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)', offset: .35 }, { transform: 'scale(1)' }], { duration: 380, easing: EASE });
+    });
+  }
+
+  // ---------- el botón Agregar de cada producto ----------
+  function stepperHTML(nombre, enPanel) {
+    return '<div class="stepper"' + (enPanel ? '' : ' hidden') + '>' +
+      '<button type="button" data-act="menos"><svg aria-hidden="true"><use href="#menos"/></svg></button>' +
+      '<output></output>' +
+      '<button type="button" data-act="mas" aria-label="Sumar ' + nombre + '"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>';
+  }
+  var controles = [].slice.call(document.querySelectorAll('.add[data-prod]')).filter(function (el) { return CAT[el.getAttribute('data-prod')]; });
+  controles.forEach(function (el, n) {
+    var p = el.getAttribute('data-prod'), c = CAT[p], h = '', t = c.t;
+    if (c.sabor) {
+      h += '<label class="add-sabor"><select aria-label="Sabor de las ' + t + '">' + c.sabor.map(function (v) {
+        return '<option value="' + v + '">' + v.replace('de ', '').replace(/^./, function (m) { return m.toUpperCase(); }) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    if (c.u.length > 1) {
+      h += '<div class="add-u" role="radiogroup" aria-label="Cómo querés ' + t + '">' + c.u.map(function (u, i) {
+        return '<label><input type="radio" name="u-' + n + '" value="' + u + '"' + (i ? '' : ' checked') + '><span>' + U[u].chip + '</span></label>';
+      }).join('') + '</div>';
+    }
+    h += '<button type="button" class="add-btn" data-act="agregar" aria-label="Agregar ' + t + ' a tu caja"><svg aria-hidden="true"><use href="#plus"/></svg>Agregar</button>';
+    h += stepperHTML(t, false);
+    el.innerHTML = h;
+    el.addEventListener('change', function () { pintarControl(el, false); });
+  });
+  function estado(el) {
+    var p = el.getAttribute('data-prod'), c = CAT[p];
+    var r = el.querySelector('input[type=radio]:checked'), s = el.querySelector('select');
+    return { p: p, u: r ? r.value : c.u[0], o: s ? s.value : null };
+  }
+  function pintarStepper(box, it, borraEnMinimo) {
+    var c = cfg(it.u), t = titulo(it), enMin = it.q <= c.min + 1e-9;
+    box.querySelector('output').textContent = corto(it);
+    var menos = box.querySelector('[data-act="menos"]');
+    if (borraEnMinimo) {
+      menos.querySelector('use').setAttribute('href', enMin ? '#tacho' : '#menos');
+      menos.setAttribute('aria-label', enMin ? 'Quitar ' + t + ' de tu caja' : 'Restar ' + t);
+    } else {
+      menos.disabled = enMin;
+      menos.setAttribute('aria-label', 'Restar ' + t);
+    }
+  }
+  function pintarControl(el, animar) {
+    var s = estado(el), i = buscar(clave(s)), btn = el.querySelector('.add-btn'), box = el.querySelector('.stepper');
+    var tenia = !box.hidden;
+    if (i < 0) { btn.hidden = false; box.hidden = true; return; }
+    btn.hidden = true; box.hidden = false;
+    pintarStepper(box, st.items[i], true);
+    if (animar && !tenia && !REDUCE && box.animate) box.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: EASE });
+  }
+
+  // ---------- tu caja: contador, resumen y panel ----------
+  var lista = $('carroItems');
+  function pintar() {
+    var n = st.items.length;
+    document.querySelectorAll('.cuenta').forEach(function (b) { b.textContent = n; b.classList.toggle('cero', !n); });
+    var etiqueta = n ? 'Ver tu caja, ' + n + (n === 1 ? ' producto' : ' productos') : 'Ver tu caja, está vacía';
+    document.querySelectorAll('[data-abrir-carro]').forEach(function (b) { if (!b.classList.contains('send')) b.setAttribute('aria-label', etiqueta); });
+    $('cartFloat').classList.toggle('ver', n > 0);
+
+    controles.forEach(function (el) { pintarControl(el, true); });
+    document.querySelectorAll('.comp[data-prod]').forEach(function (a) {
+      var p = a.getAttribute('data-prod');
+      a.classList.toggle('en-caja', st.items.some(function (it) { return it.p === p; }));
+    });
+
+    // resumen en "Cómo pedir"
+    $('tucajaVacia').hidden = !!n; $('tucajaLlena').hidden = !n; $('tucajaBtn').hidden = !n;
+    var bl = $('tucajaLista'); bl.innerHTML = '';
+    st.items.forEach(function (it) { var li = document.createElement('li'); li.textContent = linea(it); bl.appendChild(li); });
+
+    // panel
+    $('carroVacio').hidden = !!n; $('carroLleno').hidden = !n; $('carroPie').hidden = !n;
+    var foco = document.activeElement, fk = null, fa = null, fi = -1;
+    if (foco && lista.contains(foco)) {
+      var row = foco.closest('[data-key]'); fk = row.getAttribute('data-key'); fa = foco.getAttribute('data-act');
+      fi = [].indexOf.call(lista.children, row);
+    }
+    lista.innerHTML = '';
+    st.items.forEach(function (it) {
+      var li = document.createElement('li'), t = titulo(it);
+      li.className = 'ci'; li.setAttribute('data-key', clave(it));
+      li.innerHTML = '<div class="ci-txt"><b></b><span></span></div>' + stepperHTML(t, true) +
+        '<button type="button" class="ci-x" data-act="quitar" aria-label="Quitar ' + t + ' (' + cantidad(it) + ')"><svg aria-hidden="true"><use href="#x"/></svg></button>';
+      li.querySelector('b').textContent = t;
+      li.querySelector('.ci-txt span').textContent = cantidad(it);
+      pintarStepper(li.querySelector('.stepper'), it, false);
+      lista.appendChild(li);
+    });
+    if (fk !== null && carro.classList.contains('open')) {
+      var dest = null, r2 = null;
+      [].forEach.call(lista.children, function (li) { if (li.getAttribute('data-key') === fk) r2 = li; });
+      if (r2) { dest = r2.querySelector('[data-act="' + fa + '"]'); if (dest && dest.disabled) dest = r2.querySelector('[data-act="mas"]'); }
+      else if (lista.children.length) dest = lista.children[Math.min(fi, lista.children.length - 1)].querySelector('.ci-x');
+      else dest = carro.querySelector('#carroVacio .btn');
+      if (dest) dest.focus();
+    }
+    previa();
+  }
+
+  // ---------- el mensaje ----------
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function fechaTxt(v) {
+    if (!v) return '';
+    var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return DIAS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
+  }
+  function mensaje() {
+    var l = ['Hola Kaoli! Quiero hacer este pedido:'];
+    st.items.forEach(function (it) { l.push('• ' + linea(it)); });
+    l.push('');
+    l.push('Nombre: ' + st.nombre.trim());
+    l.push('Teléfono: ' + st.tel.trim());
+    l.push('Es ' + st.tipo);
+    var f = fechaTxt(st.fecha);
+    if (st.entrega === 'retiro') l.push('Lo retiro en Ambrosetti 361' + (f ? ' el ' + f : ' (el día lo coordinamos)'));
+    else l.push('Quiero consultar el envío' + (f ? ', para el ' + f : ''));
+    if (st.notas.trim()) l.push('Aclaraciones: ' + st.notas.trim().replace(/\s*\n\s*/g, ' / '));
+    l.push('');
+    l.push('¿Me confirman precio y disponibilidad? Gracias.');
+    return l.join('\n');
+  }
+  function previa() { $('carroPrev').textContent = mensaje(); }
+
+  // ---------- datos y validación ----------
+  var form = $('carroForm'), fN = $('cNombre'), fT = $('cTel'), fF = $('cFecha'), fA = $('cNotas');
+  fF.min = hoyISO();
+  var intento = false;
+  function errores() {
+    var e = {};
+    if (!st.nombre.trim()) e.nombre = 'Escribí tu nombre así sabemos de quién es el pedido.';
+    var dig = st.tel.replace(/\D/g, '').length;
+    if (!dig) e.tel = 'Escribí tu teléfono para confirmarte el pedido.';
+    else if (dig < 8) e.tel = 'Revisá el teléfono: tiene que tener al menos 8 números.';
+    return e;
+  }
+  function marcar(e) {
+    [[fN, $('eNombre'), e.nombre], [fT, $('eTel'), e.tel]].forEach(function (x) {
+      if (x[2]) { x[0].setAttribute('aria-invalid', 'true'); x[1].textContent = x[2]; x[1].hidden = false; }
+      else { x[0].removeAttribute('aria-invalid'); x[1].hidden = true; x[1].textContent = ''; }
+    });
+  }
+  form.addEventListener('input', function () {
+    st.nombre = fN.value; st.tel = fT.value; st.fecha = fF.value; st.notas = fA.value;
+    var r = form.querySelector('input[name="cTipo"]:checked'); st.tipo = r ? r.value : 'para mí';
+    var r2 = form.querySelector('input[name="cEntrega"]:checked'); st.entrega = r2 ? r2.value : 'retiro';
+    if (intento) marcar(errores());
+    guardar(); previa();
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!st.items.length) return;
+    intento = true;
+    var e = errores(); marcar(e);
+    if (e.nombre || e.tel) { (e.nombre ? fN : fT).focus(); avisar('Falta completar: ' + [e.nombre ? 'tu nombre' : '', e.tel ? 'tu teléfono' : ''].filter(Boolean).join(' y ') + '.'); return; }
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(mensaje());
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('carroVaciar').addEventListener('click', function () {
+    st.items = []; guardar(); pintar(); avisar('Vaciaste tu caja.');
+    var b = carro.querySelector('#carroVacio .btn'); if (b) b.focus();
+  });
+
+  // ---------- abrir y cerrar el panel ----------
+  var fondo = $('carroFondo'), abridor = null;
+  function abierto() { return carro.classList.contains('open'); }
+  function abrir(desde) {
+    if (abierto()) return;
+    abridor = desde || document.activeElement;
+    var mm = $('menuMovil'), mb = $('menuBtn');
+    if (mm && mm.classList.contains('open')) { mm.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Abrir menú'); }
+    carro.classList.add('open'); fondo.classList.add('open');
+    document.documentElement.classList.add('carro-abierto');
+    var primero = st.items.length ? $('carroCerrar') : carro.querySelector('#carroVacio .btn');
+    (primero || carro).focus({ preventScroll: true });
+  }
+  function cerrar(volver) {
+    if (!abierto()) return;
+    carro.classList.remove('open'); fondo.classList.remove('open');
+    document.documentElement.classList.remove('carro-abierto');
+    if (volver !== false && abridor && document.contains(abridor) && abridor.getClientRects().length) abridor.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-abrir-carro]'); if (t) { abrir(t); return; }
+    if (e.target.closest('[data-cerrar-carro]')) { cerrar(false); return; }
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act'), ctl = b.closest('.add');
+    if (ctl) {
+      var s = estado(ctl), k = clave(s);
+      if (act === 'agregar') { agregar(s); var mas = ctl.querySelector('[data-act="mas"]'); if (mas) mas.focus(); }
+      else if (act === 'mas') mover(k, 1);
+      else if (act === 'menos') { mover(k, -1); if (buscar(k) < 0) ctl.querySelector('.add-btn').focus(); }
+      return;
+    }
+    var row = b.closest('[data-key]'); if (!row) return;
+    var key = row.getAttribute('data-key');
+    if (act === 'quitar') quitar(key); else mover(key, act === 'mas' ? 1 : -1);
+  });
+  $('carroCerrar').addEventListener('click', function () { cerrar(); });
+  fondo.addEventListener('click', function () { cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (!abierto()) return;
+    if (e.key === 'Escape') { e.preventDefault(); cerrar(); return; }
+    if (e.key !== 'Tab') return;
+    var f = [].filter.call(carro.querySelectorAll('a[href], button:not([disabled]), input:not([type=radio]), input[type=radio]:checked, textarea, select, summary'),
+      function (el) { return el.getClientRects().length > 0; });
+    if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (!carro.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+
+  // al cargar: lo que quedó guardado, y cada control arranca como estaba en tu caja
+  cargar();
+  fN.value = st.nombre; fT.value = st.tel; fF.value = st.fecha; fA.value = st.notas;
+  form.querySelectorAll('input[name="cTipo"]').forEach(function (r) { r.checked = r.value === st.tipo; });
+  form.querySelectorAll('input[name="cEntrega"]').forEach(function (r) { r.checked = r.value === st.entrega; });
+  controles.forEach(function (el) {
+    var p = el.getAttribute('data-prod'), previo = st.items.filter(function (it) { return it.p === p; })[0];
+    if (!previo) return;
+    var r = el.querySelector('input[value="' + previo.u + '"]'); if (r) r.checked = true;
+    var sel = el.querySelector('select'); if (sel && previo.o) sel.value = previo.o;
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
