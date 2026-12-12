@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>POT · Universo Deli | Casa de té y deli en City Bell y La Plata</title>
+<meta name="description" content="Casa de té, pastelería y cocina deli. Cuatro locales en City Bell y La Plata, abiertos todos los días. Mirá la carta y armá tu pedido para llevar.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POT · Universo Deli">
+<meta property="og:description" content="Casa de té, pastelería y cocina deli en City Bell y La Plata. Abiertos todos los días. Mirá la carta completa.">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/pot-universo-deli/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/pot-universo-deli/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/collage.webp">
+<style>
+/*
+  POT · Universo Deli
+  Concepto: la web es la carta de POT. Sus mundos de colores, sus cajas redondeadas
+  y los personajes del collage (tetera, cabina, mariposa, llave) pasan a ser stickers.
+  Radios: cajas y tarjetas 26px, fotos 18px, botones pastilla.
+*/
+:root{
+  --paper:#fdfdfb; --ink:#171717; --mute:#5c5b57; --line:#e6e5e0; --soft:#f3f2ee;
+  --mostaza:#e3a21a; --mostaza-t:#a26f06;
+  --fucsia:#c7316d; --verde:#6a9a36; --verde-t:#4c7820;
+  --azul:#2e3f9b; --naranja:#f06a12; --naranja-t:#bd4f08; --violeta:#9b32c6;
+  --wa:#25D366;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-io:cubic-bezier(0.77,0,0.175,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --hdr:68px;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 12px)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+[data-lenis-prevent]{overscroll-behavior:contain}
+@media (prefers-reduced-motion: no-preference){html:not(.lenis){scroll-behavior:smooth}}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:800;line-height:.98;letter-spacing:-.035em}
+p{margin:0}
+.wrap{width:min(1240px, 100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.ico{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:0 24px;border-radius:999px;
+  font-weight:650;font-size:16px;text-decoration:none;border:2px solid var(--ink);white-space:nowrap;
+  transition:transform .16s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:transparent;color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+  .btn-ink:hover{background:#333;border-color:#333}
+  .btn-line:hover{background:var(--ink);color:#fff}
+}
+
+/* ---------- encabezado ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hdr);transition:background-color .25s ease, box-shadow .25s ease}
+.hdr.solid{background:rgba(253,253,251,.82);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 1px 0 var(--line)}
+@supports not (backdrop-filter:blur(1px)){.hdr.solid{background:var(--paper)}}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.marca-logo{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.marca-logo img{width:34px;height:34px}
+.marca b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.05}
+.marca > span:last-child{min-width:0}
+.marca small{display:block;font-size:13px;color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 12px;border-radius:999px;transition:background-color .2s ease}
+@media (hover:hover) and (pointer:fine){.nav a:hover{background:var(--soft)}}
+.hdr .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:8px}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);place-items:center}
+.menu-btn .ico{width:24px;height:24px}
+.menu{display:none}
+@media (max-width:900px){
+  .nav,.hdr .btn-esc{display:none}
+  .menu-btn{display:grid}
+  .menu{display:block;position:fixed;top:calc(var(--hdr) - 4px);left:12px;right:12px;z-index:49;background:#fff;border-radius:26px;
+    padding:10px;box-shadow:0 24px 60px -20px rgba(23,23,23,.35);border:1px solid var(--line);
+    opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;
+    transition:opacity .18s var(--ease-out), transform .2s var(--ease-out)}
+  .menu.open{opacity:1;transform:none;pointer-events:auto}
+  .menu a{display:block;padding:14px 16px;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;text-decoration:none;border-radius:16px}
+  .menu a:active{background:var(--soft)}
+  .menu .btn{width:100%;margin-top:6px;font-family:var(--body)}
+}
+@media (max-width:380px){.marca small{display:none}}
+
+/* ---------- portada ---------- */
+.hero{position:relative;padding:calc(var(--hdr) + 28px) 0 56px;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center;min-height:min(760px, calc(100dvh - var(--hdr) - 60px))}
+.hero h1{font-size:clamp(70px, 10.6vw, 158px);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 .w2{color:var(--fucsia)}
+.hero .lead{margin-top:28px;font-size:clamp(18px, 1.5vw, 21px);max-width:31ch;color:#33322f}
+.hero .ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .abierto{margin-top:26px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--mute)}
+.hero .abierto .ico{color:var(--verde-t)}
+
+/* el collage: el único momento fuerte. Las piezas se pegan una por una, como stickers */
+.stage{position:relative;aspect-ratio:1/1.02;width:100%;max-width:640px;justify-self:end}
+.pz{position:absolute;transform:rotate(var(--r,0deg))}
+.st-collage{inset:7% 5% 9% 9%;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,20,60,.45)}
+.st-collage img{width:100%;height:100%;object-fit:cover}
+.st-foto{background:#fff;padding:9px;border-radius:22px;box-shadow:0 22px 40px -18px rgba(40,20,30,.5)}
+.st-foto img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+.f1{left:0;bottom:2%;width:50%;aspect-ratio:1/1.02;--r:-5deg}
+.f2{right:0;top:1%;width:39%;aspect-ratio:4/5;--r:6deg}
+.stk{filter:drop-shadow(0 10px 14px rgba(40,20,30,.28))}
+.s-tetera{left:2%;top:4%;width:37%;--r:-8deg}
+.s-mariposa{right:3%;bottom:4%;width:31%;--r:9deg}
+.s-cabina{right:37%;top:-2%;width:10%;--r:4deg}
+.s-flor{left:42%;bottom:-3%;width:16%;--r:-12deg}
+.s-llave{right:-3%;top:43%;width:11%;--r:-6deg}
+@media (prefers-reduced-motion: no-preference){
+  .pz{animation:pegar .62s cubic-bezier(0.34,1.36,0.64,1) both;animation-delay:calc(120ms + var(--i,0) * 115ms)}
+  .st-collage{animation-name:asomar;animation-duration:.8s;animation-timing-function:var(--ease-out)}
+  .hero h1 span,.hero .lead,.hero .ctas,.hero .abierto{animation:subir .7s var(--ease-out) both}
+  .hero h1 .w2{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .ctas{animation-delay:.22s}.hero .abierto{animation-delay:.28s}
+}
+@keyframes pegar{
+  0%{opacity:0;transform:translateY(-22px) scale(1.14) rotate(calc(var(--r,0deg) - 9deg))}
+  45%{opacity:1}
+  100%{opacity:1;transform:rotate(var(--r,0deg))}
+}
+@keyframes asomar{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hero{padding-top:calc(var(--hdr) + 18px);padding-bottom:28px}
+  .hero .wrap{grid-template-columns:1fr;gap:26px;min-height:0}
+  .hero h1{font-size:clamp(64px, 20vw, 110px)}
+  .hero .lead{margin-top:18px}
+  .hero .ctas{margin-top:22px}
+  .hero .ctas .btn{flex:1 1 auto}
+  .stage{justify-self:center;max-width:520px}
+}
+
+/* ---------- la carta ---------- */
+.carta{padding:72px 0 40px}
+.carta-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px}
+.carta-cab h2{font-size:clamp(60px, 8vw, 112px);letter-spacing:-.055em}
+.carta-cab p{margin-top:12px;color:var(--mute);max-width:46ch}
+.buscar{position:relative;width:min(380px, 100%)}
+.buscar label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.buscar input{width:100%;height:52px;border-radius:999px;border:2px solid var(--ink);background:#fff;padding:0 46px 0 48px;font:inherit;font-size:16px;color:var(--ink)}
+.buscar input::placeholder{color:#7a7974}
+.buscar .ico{position:absolute;left:17px;bottom:15px;width:21px;height:21px}
+.buscar .limpiar{position:absolute;right:7px;bottom:7px;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);display:none;place-items:center}
+.buscar.con .limpiar{display:grid}
+
+.mundos-bar{position:sticky;top:var(--hdr);z-index:30;margin-top:34px;background:rgba(253,253,251,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mundos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;scroll-snap-type:x proximity}
+.mundos::-webkit-scrollbar{display:none}
+.mundo-tab{--c:var(--ink);--on:#fff;flex:none;scroll-snap-align:start;border:2px solid var(--c);background:transparent;color:var(--ink);
+  border-radius:999px;height:46px;padding:0 18px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.025em;
+  transition:background-color .2s ease, color .2s ease, transform .16s var(--ease-out)}
+.mundo-tab:active{transform:scale(.97)}
+.mundo-tab[aria-selected="true"]{background:var(--c);color:var(--on)}
+@media (hover:hover) and (pointer:fine){.mundo-tab:not([aria-selected="true"]):hover{background:color-mix(in srgb, var(--c) 12%, transparent)}}
+.subidx{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px}
+.subidx::-webkit-scrollbar{display:none}
+.subidx button{flex:none;border:0;background:var(--soft);border-radius:999px;height:34px;padding:0 13px;font-size:14px;font-weight:600;color:#3a3936;
+  transition:background-color .2s ease}
+@media (hover:hover) and (pointer:fine){.subidx button:hover{background:#e7e6e1}}
+.subidx:empty{display:none}
+
+/* colores por mundo, como en la carta impresa */
+.m-desayunos{--c:var(--mostaza);--ct:var(--mostaza-t);--on:var(--ink)}
+.m-sweet{--c:var(--fucsia);--ct:var(--fucsia);--on:#fff}
+.m-salad{--c:var(--verde);--ct:var(--verde-t);--on:#fff}
+.m-sintacc{--c:var(--azul);--ct:var(--azul);--on:#fff}
+.m-cocktails{--c:var(--naranja);--ct:var(--naranja-t);--on:#fff}
+.m-drinks{--c:var(--violeta);--ct:var(--violeta);--on:#fff}
+
+.panel{padding-top:26px;min-height:60vh}
+.panel.cambia{animation:panel .28s var(--ease-out)}
+@keyframes panel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mundo-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 34px;align-items:end;margin-bottom:30px}
+.mundo-cab h3{font-size:clamp(48px, 6.4vw, 92px);letter-spacing:-.055em;color:var(--ct)}
+.mundo-cab p{margin-top:12px;color:var(--mute);max-width:44ch}
+.mundo-fotos{display:flex;align-items:flex-end;gap:12px}
+.mundo-fotos img{width:150px;height:180px;object-fit:cover;border-radius:18px;background:var(--soft)}
+.mundo-fotos img:nth-child(2){height:210px}
+.mundo-fotos .stk{width:auto;height:150px;border-radius:0;background:none;object-fit:contain}
+@media (max-width:760px){
+  .mundo-cab{grid-template-columns:minmax(0,1fr)}
+  .mundo-cab > *{min-width:0}
+  .mundo-fotos{overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+  .mundo-fotos::-webkit-scrollbar{display:none}
+  .mundo-fotos img{width:132px;height:160px;flex:none}
+  .mundo-fotos img:nth-child(2){height:180px}
+  .mundo-fotos .stk{height:130px}
+}
+
+.cajas{columns:2 380px;column-gap:24px}
+.caja{break-inside:avoid;border:2.5px solid var(--c);border-radius:26px;padding:20px 22px 14px;margin:0 0 24px;background:#fff}
+.caja-cab{display:flex;align-items:baseline;gap:10px}
+.caja-cab h4{font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ct);line-height:1}
+.caja-cab .nota{font-family:var(--body);font-size:14px;font-weight:650;color:var(--ct);letter-spacing:0;text-transform:none}
+.caja-cab .pr{margin-left:auto}
+.caja > .caja-d{margin-top:6px;font-style:italic;color:var(--mute);font-size:15px}
+.caja ul{list-style:none;margin:10px 0 0;padding:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:7px 0}
+.it.con-foto{grid-template-columns:58px minmax(0,1fr) auto}
+.it-foto{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.it-l{display:flex;align-items:baseline;gap:8px;min-width:0}
+.it-n{font-weight:650;font-size:16.5px;line-height:1.3}
+.it-n small{font-weight:400;font-style:italic;color:var(--mute);font-size:14.5px}
+.it.var .it-n{font-weight:400;font-style:italic}
+.it.var{padding-left:14px}
+.it.cab{padding-bottom:0}
+.it.cab .it-n{font-weight:700}
+.dots{flex:1 1 12px;min-width:12px;border-bottom:2px dotted #c8c7c1;transform:translateY(-5px)}
+.pr{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it-d{font-style:italic;color:var(--mute);font-size:14.5px;line-height:1.4;margin-top:2px}
+.add{width:34px;height:34px;border-radius:50%;border:2px solid var(--c);background:#fff;color:var(--ink);display:grid;place-items:center;
+  margin-top:-4px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
+  transition:background-color .18s ease, color .18s ease, transform .16s var(--ease-out)}
+.add .ico{width:17px;height:17px}
+.add:active{transform:scale(.9)}
+.add.tiene{background:var(--c);color:var(--on)}
+@media (hover:hover) and (pointer:fine){.add:not(.tiene):hover{background:color-mix(in srgb, var(--c) 14%, #fff)}}
+.add.pop{animation:pop .3s var(--ease-out)}
+@keyframes pop{40%{transform:scale(1.16)}100%{transform:none}}
+.carta-pie{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14.5px}
+.carta-pie b{color:var(--ink)}
+.vacio{padding:40px 0 60px;max-width:46ch}
+.vacio h3{font-size:34px}
+.vacio p{margin-top:10px;color:var(--mute)}
+.res-mundo{font-family:var(--display);font-weight:800;font-size:15px;color:var(--ct);margin:0 0 6px;letter-spacing:-.01em}
+@media (max-width:520px){
+  .caja{padding:18px 16px 10px;border-radius:24px}
+  .caja-cab h4{font-size:24px}
+  .it-n{font-size:16px}
+}
+
+/* ---------- locales ---------- */
+.locales{padding:90px 0}
+.loc-cab h2{font-size:clamp(52px, 7vw, 100px);letter-spacing:-.055em}
+.loc-cab p{margin-top:14px;font-size:19px;max-width:40ch}
+.loc-cab a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:650}
+.loc-grid{margin-top:40px;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:repeat(3, auto);gap:18px}
+.loc{position:relative;border-radius:26px;padding:24px 26px;background:var(--c);color:var(--on);display:flex;flex-direction:column;min-height:200px;overflow:hidden}
+.loc h3{font-size:clamp(40px, 4.2vw, 58px);letter-spacing:-.05em}
+.loc .dir{margin-top:10px;font-weight:650;font-size:18px}
+.loc .dir span{display:block;font-weight:400;opacity:.86}
+.loc .acc{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.loc .btn{min-height:46px;padding:0 18px;font-size:15px;border-color:currentColor;color:inherit;background:transparent}
+.loc .btn.sol{background:var(--on);color:var(--c);border-color:var(--on)}
+.loc .btn .ico{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){
+  .loc .btn:hover{background:var(--on);color:var(--c)}
+  .loc .btn.sol:hover{background:transparent;color:var(--on)}
+}
+.loc:not(.loc-citybell){display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:end;column-gap:20px}
+.loc:not(.loc-citybell) .acc{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0;padding:0}
+.loc-citybell{grid-row:span 3;--c:var(--verde);--on:#fff;padding:0}
+.loc-citybell .loc-foto{flex:1;min-height:250px;position:relative}
+.loc-citybell .loc-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.loc-citybell .loc-txt{padding:24px 26px 26px;display:flex;flex-direction:column}
+.loc-citybell .esq{margin-top:8px;opacity:.92}
+.loc-soho{--c:var(--fucsia);--on:#fff}
+.loc-calle12{--c:var(--mostaza);--on:var(--ink)}
+.loc-centro{--c:var(--azul);--on:#fff}
+.loc-calle12 .sinwa{margin-top:10px;font-size:14.5px;opacity:.85}
+.loc .stk-mini{position:absolute;right:16px;top:16px;width:64px;transform:rotate(8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+@media (max-width:980px){.loc-grid{grid-template-columns:1fr 1fr}.loc-citybell{grid-row:auto;grid-column:1 / -1}.loc-citybell .loc-foto{flex:none;height:300px}}
+@media (max-width:1100px){
+  .loc:not(.loc-citybell){display:flex}
+  .loc:not(.loc-citybell) .acc{margin-top:auto;padding-top:22px}
+}
+@media (max-width:640px){
+  .loc-grid{grid-template-columns:1fr}
+  .loc{min-height:0}
+  .loc-citybell .loc-foto{height:230px}
+}
+
+/* ---------- universo ---------- */
+.universo{padding:40px 0 90px;overflow-x:clip}
+.uni-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.uni-a h2{font-size:clamp(44px, 5.4vw, 78px);letter-spacing:-.05em;max-width:12ch}
+.uni-a p{margin-top:18px;font-size:18.5px;max-width:46ch;color:#33322f}
+.uni-fotos{position:relative;aspect-ratio:1/0.92}
+.uni-fotos figure{position:absolute;margin:0;background:#fff;padding:8px;border-radius:22px;box-shadow:0 22px 40px -20px rgba(40,20,30,.45)}
+.uni-fotos figure img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+.uf1{left:0;top:6%;width:48%;aspect-ratio:4/5;transform:rotate(-4deg)}
+.uf2{right:2%;top:0;width:44%;aspect-ratio:4/5;transform:rotate(5deg)}
+.uf3{left:30%;bottom:0;width:42%;aspect-ratio:1/1;transform:rotate(-1.5deg)}
+.uni-fotos .stk{position:absolute;right:-2%;bottom:6%;width:25%;transform:rotate(10deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.uni-b{margin-top:90px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;background:var(--soft)}
+.uni-b .foto img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.uni-b .txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center}
+.uni-b h3{font-size:clamp(34px, 3.4vw, 50px);letter-spacing:-.045em}
+.uni-b p{margin-top:12px;color:#3d3c38;max-width:36ch}
+.uni-b h4{margin-top:30px;font-size:24px;letter-spacing:-.03em}
+.hebras{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hebras li{border:2px solid var(--c);border-radius:999px;padding:6px 14px;font-weight:650;font-size:15px;background:#fff}
+@media (max-width:900px){
+  .uni-a{grid-template-columns:1fr;gap:40px}
+  .uni-fotos{max-width:520px;width:100%;justify-self:center}
+  .uni-b{grid-template-columns:1fr;margin-top:64px}
+  .uni-b .foto img{min-height:0;aspect-ratio:16/9}
+  .uni-b .txt{padding:28px 22px 30px}
+}
+
+/* ---------- para llevar y regalar ---------- */
+.llevar{padding:0 0 90px}
+.llevar h2{font-size:clamp(44px, 5.4vw, 78px);letter-spacing:-.05em;max-width:14ch}
+.bento{margin-top:34px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.tile{position:relative;border-radius:26px;overflow:hidden;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate}
+.tile > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg, rgba(20,14,20,0) 30%, rgba(20,14,20,.78) 100%)}
+.tile .t-txt{padding:28px}
+.tile h3{font-size:clamp(32px, 3.2vw, 46px);letter-spacing:-.045em}
+.tile p{margin-top:10px;max-width:36ch;font-size:17px;color:rgba(255,255,255,.92)}
+.tile .btn{margin-top:18px;background:#fff;color:var(--ink);border-color:#fff}
+@media (hover:hover) and (pointer:fine){.tile .btn:hover{background:transparent;color:#fff}}
+.tile-llevar{background:var(--ink);justify-content:flex-start}
+.tile-llevar::before{display:none}
+.tile-llevar > img{position:relative;inset:auto;z-index:0;flex:none;height:300px;object-position:50% 62%}
+.tile-gift{background:var(--mostaza);color:var(--ink);justify-content:space-between}
+.tile-gift::before{display:none}
+.tile-gift .gift-fotos{display:flex;gap:12px;padding:24px 24px 0}
+.tile-gift .gift-fotos img{flex:1;min-width:0;height:300px;object-fit:cover;border-radius:18px}
+.tile-gift p{color:#2a2926}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.tile-llevar > img{height:260px}.tile-gift .gift-fotos img{height:190px}}
+
+/* ---------- galería ---------- */
+.feed{padding:0 0 100px}
+.feed-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.feed-cab h2{font-size:clamp(44px, 6vw, 88px);letter-spacing:-.05em;overflow-wrap:anywhere}
+.feed-cab p{margin-top:12px;color:var(--mute);max-width:44ch}
+.feed-cab .dato{margin-top:14px;display:flex;align-items:baseline;gap:10px}
+.feed-cab .dato b{font-family:var(--display);font-size:44px;letter-spacing:-.04em;line-height:1;color:var(--fucsia)}
+.feed-cab .dato span{font-size:15px;color:var(--mute);max-width:26ch;line-height:1.35}
+.grilla{margin-top:30px;display:grid;grid-template-columns:repeat(4, 1fr);gap:10px}
+.grilla a{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--soft)}
+.grilla img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.grilla a:hover img{transform:scale(1.04)}}
+@media (max-width:760px){.grilla{grid-template-columns:repeat(2, 1fr);gap:8px}.grilla a{border-radius:14px}}
+
+/* ---------- pie ---------- */
+.pie{border-top:1px solid var(--line);padding:56px 0 130px;font-size:15.5px}
+.pie-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.pie .marca-logo{width:64px;height:64px}
+.pie .marca-logo img{width:50px;height:50px}
+.pie h4{font-size:19px;letter-spacing:-.02em;margin-bottom:10px}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pie a{text-decoration:none;font-weight:600}
+@media (hover:hover) and (pointer:fine){.pie a:hover{text-decoration:underline}}
+.pie .redes a{display:inline-flex;align-items:center;gap:8px}
+.pie .slogan{margin-top:14px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.04em;line-height:1}
+.pie .fin{margin-top:40px;color:var(--mute);font-size:14px}
+@media (max-width:900px){.pie-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pie-grid{grid-template-columns:1fr}}
+
+/* ---------- reveal suave de stickers y fotos ---------- */
+@media (prefers-reduced-motion: no-preference){
+  [data-rev]{opacity:0;transform:translateY(18px) rotate(var(--rr,0deg));transition:opacity .7s var(--ease-out), transform .7s var(--ease-out)}
+  [data-rev].in{opacity:1;transform:rotate(var(--rr,0deg))}
+}
+
+/* ---------- WhatsApp flotante: solo el ícono, con vida ---------- */
+.wa{position:fixed;right:max(20px, env(safe-area-inset-right));bottom:max(20px, env(safe-area-inset-bottom));z-index:60;
+  width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;border:0;padding:0;
+  box-shadow:0 3px 6px rgba(7,94,84,.25), 0 16px 34px -10px rgba(7,94,84,.6);
+  transition:transform .2s var(--ease-out), box-shadow .2s ease, bottom .3s var(--ease-out);
+  animation:wa-entra .7s cubic-bezier(0.34, 1.4, 0.64, 1) 1.6s both}
+.wa svg{width:34px;height:34px;fill:currentColor;position:relative;z-index:1}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:0;opacity:0;
+  animation:wa-onda 5s var(--ease-out) 2.6s infinite}
+.wa::after{animation-delay:3s}
+.wa .tip{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;background:#fff;color:var(--ink);font-weight:600;font-size:15px;
+  padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(23,23,23,.45);pointer-events:none;text-align:left;
+  opacity:0;transform:translate(8px, -50%) scale(.97);transform-origin:right center;transition:opacity .18s var(--ease-out), transform .18s var(--ease-out)}
+.wa .tip::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.wa .tip small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.wa:active{transform:scale(.94)}
+.wa:focus-visible .tip{opacity:1;transform:translate(0, -50%)}
+@media (hover:hover) and (pointer:fine){
+  .wa:hover{transform:scale(1.07);box-shadow:0 4px 8px rgba(7,94,84,.25), 0 22px 44px -10px rgba(7,94,84,.7)}
+  .wa:hover svg{animation:wa-suena .6s var(--ease-out)}
+  .wa:hover .tip{opacity:1;transform:translate(0, -50%)}
+  .wa:hover::before,.wa:hover::after{animation-play-state:paused}
+}
+@keyframes wa-entra{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-onda{0%{opacity:.45;transform:scale(1)}36%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes wa-suena{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@media (max-width:520px){.wa{width:58px;height:58px}.wa svg{width:31px;height:31px}}
+
+/* ---------- barra del pedido ---------- */
+.bolsa{position:fixed;z-index:55;left:50%;bottom:max(20px, env(safe-area-inset-bottom));transform:translate(-50%, 140%);
+  display:flex;align-items:center;gap:14px;height:62px;padding:0 10px 0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;
+  box-shadow:0 20px 40px -16px rgba(23,23,23,.55);transition:transform .32s var(--ease-drawer);font-weight:650;font-size:16px;white-space:nowrap}
+.bolsa.ver{transform:translate(-50%, 0)}
+.bolsa .ico{width:22px;height:22px}
+.bolsa .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--fucsia);font-size:14px;font-variant-numeric:tabular-nums}
+.bolsa .tot{font-variant-numeric:tabular-nums}
+.bolsa .ir{background:#fff;color:var(--ink);border-radius:999px;height:44px;display:grid;place-items:center;padding:0 18px}
+.bolsa.bump .n{animation:pop .3s var(--ease-out)}
+@media (max-width:640px){
+  .bolsa{left:12px;right:82px;transform:translateY(140%);justify-content:space-between;padding-left:16px;gap:10px;font-size:15px}
+  .bolsa.ver{transform:none}
+  .bolsa .ir{padding:0 14px}
+}
+@media (max-width:360px){.bolsa .tot{display:none}}
+
+/* ---------- diálogos (pedido y elegir local) ---------- */
+dialog:not([open]){display:none !important}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(23,23,23,.42)}
+.hoja{position:fixed;margin:0;inset:0 0 0 auto;width:min(480px, 100%);height:100dvh;background:#fff;display:flex;flex-direction:column;
+  box-shadow:-20px 0 60px -30px rgba(0,0,0,.4)}
+dialog[open] .hoja, dialog.hoja[open]{animation:hoja-entra .34s var(--ease-drawer)}
+@keyframes hoja-entra{from{transform:translateX(100%)}to{transform:none}}
+.hoja-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.hoja-cab h2{font-size:34px;letter-spacing:-.045em}
+.cerrar{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
+.cerrar .ico{width:20px;height:20px}
+.hoja-cuerpo{flex:1;overflow-y:auto;padding:16px 22px 24px}
+.ped-lista{list-style:none;margin:0;padding:0}
+.ped-lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ped-lista .nom{font-weight:650;line-height:1.3}
+.ped-lista .sub{font-size:14.5px;color:var(--mute)}
+.paso{display:flex;align-items:center;gap:4px;align-self:center}
+.paso button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center}
+.paso button .ico{width:15px;height:15px}
+.paso output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.ped-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em}
+.ped-nota{font-size:14px;color:var(--mute)}
+.form{margin-top:22px;display:grid;gap:16px}
+.campo{display:grid;gap:6px}
+.campo > label,.campo > span{font-weight:650;font-size:15px}
+.campo input,.campo textarea{width:100%;border:2px solid #d4d3cd;border-radius:14px;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:focus,.campo textarea:focus{border-color:var(--ink);outline:none}
+.campo .err{display:none;color:#b3261e;font-size:14px;font-weight:600}
+.campo.mal input{border-color:#b3261e}
+.campo.mal .err{display:block}
+.locs-radio{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px}
+.locs-radio label{position:relative}
+.locs-radio input{position:absolute;opacity:0;inset:0}
+.locs-radio span{display:grid;place-items:center;text-align:center;min-height:48px;border:2px solid #d4d3cd;border-radius:14px;font-weight:650;font-size:15px;padding:6px;transition:border-color .15s ease, background-color .15s ease}
+.locs-radio input:checked + span{border-color:var(--ink);background:var(--ink);color:#fff}
+.locs-radio input:focus-visible + span{outline:3px solid var(--azul);outline-offset:2px}
+.hoja-pie{padding:14px 22px max(16px, env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.btn-wa{width:100%;background:var(--wa);border-color:var(--wa);color:#0b2e1a;min-height:56px;font-size:17px}
+.btn-wa svg{width:22px;height:22px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.btn-wa:hover{background:#1fbf5b;border-color:#1fbf5b}}
+.ped-vacio{padding:30px 0;color:var(--mute)}
+.ped-vacio b{display:block;font-family:var(--display);font-size:28px;color:var(--ink);letter-spacing:-.03em;margin-bottom:6px}
+
+.elegir{position:fixed;margin:auto;inset:0;width:min(420px, calc(100% - 24px));height:fit-content;background:#fff;border-radius:26px;padding:22px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+dialog.elegir[open]{animation:elegir-entra .24s var(--ease-out)}
+@keyframes elegir-entra{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.elegir h2{font-size:30px;letter-spacing:-.045em;padding-right:52px}
+.elegir p{margin-top:6px;color:var(--mute);font-size:15px}
+.elegir ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.elegir a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);text-decoration:none;transition:border-color .15s ease, background-color .15s ease}
+.elegir a .dot{width:42px;height:42px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none;color:var(--on)}
+.elegir a .dot svg{width:22px;height:22px;fill:currentColor}
+.elegir a b{display:block;font-family:var(--display);font-size:21px;letter-spacing:-.03em;line-height:1.1}
+.elegir a small{color:var(--mute);font-size:14px}
+@media (hover:hover) and (pointer:fine){.elegir a:hover{border-color:var(--ink)}}
+.elegir .cerrar{position:absolute;right:14px;top:14px}
+@media (max-width:640px){
+  .hoja{inset:auto 0 0 0;width:100%;height:auto;max-height:92dvh;border-radius:26px 26px 0 0}
+  dialog[open].hoja{animation:hoja-sube .36s var(--ease-drawer)}
+  @keyframes hoja-sube{from{transform:translateY(100%)}to{transform:none}}
+}
+body.con-bolsa .wa{bottom:calc(max(20px, env(safe-area-inset-bottom)) + 2px)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .wa{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="i-menos" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+<symbol id="i-mas" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-bolsa" viewBox="0 0 256 256"><path d="M236,69.4A16.13,16.13,0,0,0,223.92,64H176a48,48,0,0,0-96,0H32.08a16.13,16.13,0,0,0-12,5.4,16,16,0,0,0-3.92,12.48l14.26,120a16,16,0,0,0,16,14.12H209.67a16,16,0,0,0,16-14.12l14.26-120A16,16,0,0,0,236,69.4ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm81.76,168a.13.13,0,0,1-.09,0H46.25L32.08,80H224Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="POT Universo Deli, ir al inicio">
+      <span class="marca-logo"><img src="img/logo.png" alt="" width="34" height="34"></span>
+      <span><b>POT · Universo Deli</b><small>Casa de té · City Bell y La Plata</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#carta">Carta</a><a href="#locales">Locales</a><a href="#universo">Universo POT</a><a href="#galeria">Galería</a>
+    </nav>
+    <button class="btn btn-ink btn-esc" type="button" data-wa-elegir><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="#carta">Carta</a><a href="#locales">Locales</a><a href="#universo">Universo POT</a><a href="#galeria">Galería</a>
+  <button class="btn btn-ink" type="button" data-wa-elegir><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos</button>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-txt">
+        <h1><span class="sr">POT </span><span>universo</span><span class="w2">deli.</span></h1>
+        <p class="lead">Casa de té, pastelería y cocina deli. Cuatro POT en City Bell y La Plata.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#carta">Ver la carta</a>
+          <a class="btn btn-line" href="#locales">Encontrá tu POT</a>
+        </div>
+        <p class="abierto"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Abiertos todos los días</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="pz st-collage" style="--i:0"><img src="img/collage.webp" alt="" width="1400" height="885" fetchpriority="high"></div>
+        <div class="pz st-foto f2" style="--i:1"><img src="img/croissants.webp" alt="" width="720" height="960"></div>
+        <div class="pz st-foto f1" style="--i:2"><img src="img/petit.webp" alt="" width="720" height="740"></div>
+        <img class="pz stk s-tetera" style="--i:3" src="img/stk-tetera.webp" alt="" width="520" height="286">
+        <img class="pz stk s-cabina" style="--i:4" src="img/stk-cabina.webp" alt="" width="212" height="520">
+        <img class="pz stk s-llave" style="--i:5" src="img/stk-llave.webp" alt="" width="209" height="520">
+        <img class="pz stk s-mariposa" style="--i:6" src="img/stk-mariposa.webp" alt="" width="520" height="383">
+        <img class="pz stk s-flor" style="--i:7" src="img/stk-flor.webp" alt="" width="384" height="387">
+      </div>
+    </div>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="carta-t">
+    <div class="wrap">
+      <div class="carta-cab">
+        <div>
+          <h2 id="carta-t">la carta.</h2>
+          <p>Primavera verano. Elegí un mundo, buscá tu plato y sumalo a tu pedido para llevar.</p>
+        </div>
+        <div class="buscar" id="buscar">
+          <label for="q">Buscar en la carta</label>
+          <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
+          <input id="q" type="search" placeholder="Ej: cheesecake, wrap, sin tacc" autocomplete="off" enterkeyhint="search">
+          <button class="limpiar" type="button" aria-label="Borrar búsqueda"><svg class="ico" style="position:static;width:16px;height:16px" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="mundos-bar" id="mundos-bar">
+      <div class="wrap">
+        <div class="mundos" role="tablist" aria-label="Mundos de la carta" id="mundos"></div>
+        <div class="subidx" id="subidx"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+      <div class="carta-pie">
+        <span>Cubierto: <b>$ 2.800</b></span>
+        <span>Precios de la carta primavera verano. Consultá en tu POT por cambios.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="locales" id="locales" aria-labelledby="loc-t">
+    <div class="wrap">
+      <div class="loc-cab">
+        <h2 id="loc-t">Encontrá tu POT.</h2>
+        <p>Cuatro locales en City Bell y La Plata. Abiertos todos los días.</p>
+        <a href="https://www.google.com/maps/d/viewer?mid=1jUlHvabWGdMzIBS2uvkjbE7XZq7Nf6Y" target="_blank" rel="noopener">Ver los cuatro en el mapa <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="loc-grid">
+        <article class="loc loc-citybell">
+          <div class="loc-foto"><img src="img/fachada.webp" alt="La entrada de POT en City Bell, con su cerco verde" width="900" height="900" loading="lazy"></div>
+          <div class="loc-txt">
+            <h3>City Bell</h3>
+            <p class="dir">Plaza Belgrano 57<span>City Bell</span></p>
+            <p class="esq">La esquina frente a la plaza, rodeada del verde de City Bell.</p>
+            <div class="acc">
+              <a class="btn sol" href="https://wa.me/5492214635427?text=Hola%20POT%20City%20Bell!" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=POT%20Universo%20Deli%20City%20Bell%2C%20Plaza%20Belgrano%2057%2C%20City%20Bell" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+            </div>
+          </div>
+        </article>
+        <article class="loc loc-soho">
+          <img class="stk-mini" src="img/stk-corazones.webp" alt="" width="396" height="495" loading="lazy">
+          <h3>Soho</h3>
+          <p class="dir">Calle 50 N° 469<span>La Plata</span></p>
+          <div class="acc">
+            <a class="btn sol" href="https://wa.me/5492216185420?text=Hola%20POT%20Soho!" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=POT%20Universo%20Deli%2C%20Calle%2050%20469%2C%20La%20Plata" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+          </div>
+        </article>
+        <article class="loc loc-calle12">
+          <img class="stk-mini" src="img/stk-tetera.webp" alt="" width="520" height="286" loading="lazy" style="width:96px">
+          <h3>Calle 12</h3>
+          <p class="dir">Calle 12 N° 1266<span>La Plata</span></p>
+          <div class="acc">
+            <a class="btn sol" href="https://www.google.com/maps/search/?api=1&amp;query=Pot%20Universo%20Deli%20Calle%2012%2C%20Calle%2012%201266%2C%20La%20Plata" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+          </div>
+        </article>
+        <article class="loc loc-centro">
+          <img class="stk-mini" src="img/stk-cabina.webp" alt="" width="212" height="520" loading="lazy" style="width:40px">
+          <h3>Centro</h3>
+          <p class="dir">Calle 49 N° 707<span>La Plata</span></p>
+          <div class="acc">
+            <a class="btn sol" href="https://wa.me/5492216132943?text=Hola%20POT%20Centro!" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=POT%20Universo%20Deli%2C%20Calle%2049%20707%2C%20La%20Plata" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="universo" id="universo" aria-labelledby="uni-t">
+    <div class="wrap">
+      <div class="uni-a">
+        <div>
+          <h2 id="uni-t">Cada rincón cuenta una historia.</h2>
+          <p>POT nace de los viajes, las ideas y el amor por el universo deli. Historias, leyendas y países que se cruzan alrededor del té.</p>
+          <p>Lo ecléctico es nuestra esencia: muebles de todas las épocas, una explosión de colores y la vajilla que trajimos de todo el mundo. Así armamos nuestra propia ceremonia del té, para compartir.</p>
+        </div>
+        <div class="uni-fotos">
+          <figure class="uf1" data-rev style="--rr:-4deg"><img src="img/tazas.webp" alt="Tazas de porcelana pintada con la etiqueta de POT" width="780" height="912" loading="lazy"></figure>
+          <figure class="uf2" data-rev style="--rr:5deg"><img src="img/latas.webp" alt="Latas de té con mariposas y la etiqueta de POT" width="780" height="912" loading="lazy"></figure>
+          <figure class="uf3" data-rev style="--rr:-1.5deg"><img src="img/salon.webp" alt="Araña de cristal y vitrales de colores en el salón de POT" width="600" height="600" loading="lazy"></figure>
+          <img class="stk" src="img/stk-as.webp" alt="" width="380" height="520" loading="lazy" data-rev style="--rr:10deg">
+        </div>
+      </div>
+
+      <div class="uni-b">
+        <div class="foto"><img src="img/blossom.webp" alt="Tetera de vidrio con un blossom tea abierto adentro" width="1205" height="590" loading="lazy"></div>
+        <div class="txt">
+          <h3>Blossom tea, la reina POT.</h3>
+          <p>Un té en flor, hecho a mano, que se abre despacio adentro de la tetera.</p>
+          <h4>Nuestras hebras.</h4>
+          <p>Blends propios para cada momento del día.</p>
+          <ul class="hebras">
+            <li style="--c:var(--ink)">Negros</li><li style="--c:var(--verde)">Verdes</li><li style="--c:var(--fucsia)">Rojos</li><li style="--c:var(--mostaza)">Misioneros</li><li style="--c:var(--violeta)">Orientales</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="llevar" id="llevar" aria-labelledby="llevar-t">
+    <div class="wrap">
+      <h2 id="llevar-t">Para llevar y para regalar.</h2>
+      <div class="bento">
+        <article class="tile tile-llevar">
+          <img src="img/vaso.webp" alt="Vaso de té para llevar de POT sobre un collage de colores" width="780" height="912" loading="lazy">
+          <div class="t-txt">
+            <h3>POT para llevar</h3>
+            <p>Tu té en vaso take away y todo lo que necesitás para armar una merienda deli en casa.</p>
+            <a class="btn" href="#carta" data-mundo-ir="sweet">Armá tu pedido</a>
+          </div>
+        </article>
+        <article class="tile tile-gift">
+          <div class="gift-fotos">
+            <img src="img/vinos.webp" alt="Estante de POT con latas de té, vinos y objetos para regalar" width="720" height="960" loading="lazy">
+            <img src="img/lampara.webp" alt="Etiqueta de POT colgando de una lámpara" width="780" height="912" loading="lazy">
+          </div>
+          <div class="t-txt">
+            <h3>Vintage gifts</h3>
+            <p>Latas de té, teteras exclusivas y vajilla del mundo para regalar. Preguntá en tu POT qué hay esta semana.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feed" id="galeria" aria-labelledby="feed-t">
+    <div class="wrap">
+      <div class="feed-cab">
+        <div>
+          <h2 id="feed-t">#comunidadpot</h2>
+          <p>Lo que se vive en los POT, todos los días en @potdeliandtea.</p>
+          <p class="dato"><b>88 %</b><span>nos recomienda en Facebook, sobre 475 opiniones.</span></p>
+        </div>
+        <a class="btn btn-ink" href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Seguinos en Instagram</a>
+      </div>
+      <div class="grilla">
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/choco.webp" alt="Dos tortitas de chocolate con crema batida" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/pastelero.webp" alt="Pastelero de POT decorando con merengue" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/sandwich.webp" alt="Sándwich tostado con huevo, panceta y queso" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/manos.webp" alt="Dos manos mostrando pastelería de estación cortada al medio" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/coco.webp" alt="Torta con crema y láminas de coco" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/tiramisu.webp" alt="Postre en vaso con café, sobre una mesa de mármol" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/takeaway.webp" alt="Café recién servido en vaso para llevar" width="720" height="960" loading="lazy"></a>
+        <a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><img src="img/galletitas.webp" alt="Cookies y galletitas de POT sobre un collage verde" width="780" height="912" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <span class="marca-logo"><img src="img/logo.png" alt="POT Deli &amp; Tea" width="50" height="50"></span>
+        <p class="slogan">universo deli.</p>
+        <p style="margin-top:8px;color:var(--mute)">Abiertos todos los días.</p>
+      </div>
+      <div>
+        <h4>Locales</h4>
+        <ul>
+          <li>Plaza Belgrano 57, City Bell</li>
+          <li>Calle 50 N° 469, La Plata (Soho)</li>
+          <li>Calle 12 N° 1266, La Plata</li>
+          <li>Calle 49 N° 707, La Plata (Centro)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hola@potdeliandtea.com.ar">hola@potdeliandtea.com.ar</a></li>
+          <li><a href="tel:+542216185420">0221 618-5420</a></li>
+          <li><button type="button" data-wa-elegir style="border:0;background:none;padding:0;font-weight:600;text-decoration:underline">WhatsApp de cada local</button></li>
+        </ul>
+      </div>
+      <div class="redes">
+        <h4>Seguinos</h4>
+        <ul>
+          <li><a href="https://instagram.com/potdeliandtea" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@potdeliandtea</a></li>
+          <li><a href="https://facebook.com/potdeliandtea" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>POT Deli &amp; Tea</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fin">POT · Universo Deli. City Bell y La Plata.</p>
+  </div>
+</footer>
+
+<button class="bolsa" id="bolsa" type="button" aria-label="Ver tu pedido">
+  <svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg>
+  <span>Tu pedido</span><span class="n" id="bolsa-n">0</span><span class="tot" id="bolsa-tot">$ 0</span>
+  <span class="ir">Ver</span>
+</button>
+
+<button class="wa" type="button" data-wa-elegir aria-label="Escribinos por WhatsApp: elegí tu local">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  <span class="tip">¿Te ayudamos? Escribinos<small>Elegí tu POT</small></span>
+</button>
+
+<dialog class="elegir" id="d-elegir" aria-labelledby="el-t">
+  <h2 id="el-t">¿A qué POT le escribís?</h2>
+  <p>Te atienden por WhatsApp en cada local.</p>
+  <ul>
+    <li><a href="https://wa.me/5492214635427?text=Hola%20POT%20City%20Bell!" target="_blank" rel="noopener" style="--c:var(--verde);--on:#fff"><span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>City Bell</b><small>Plaza Belgrano 57 · 221 463-5427</small></span></a></li>
+    <li><a href="https://wa.me/5492216185420?text=Hola%20POT%20Soho!" target="_blank" rel="noopener" style="--c:var(--fucsia);--on:#fff"><span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>Soho</b><small>Calle 50 N° 469 · 221 618-5420</small></span></a></li>
+    <li><a href="https://wa.me/5492216132943?text=Hola%20POT%20Centro!" target="_blank" rel="noopener" style="--c:var(--azul);--on:#fff"><span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>Centro</b><small>Calle 49 N° 707 · 221 613-2943</small></span></a></li>
+  </ul>
+  <button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+</dialog>
+
+<dialog class="hoja" id="d-pedido" aria-labelledby="ped-t">
+  <div class="hoja-cab">
+    <h2 id="ped-t">Tu pedido</h2>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="hoja-cuerpo" data-lenis-prevent>
+    <ul class="ped-lista" id="ped-lista"></ul>
+    <div id="ped-resto">
+      <div class="ped-total"><span>Total</span><span id="ped-total">$ 0</span></div>
+      <p class="ped-nota">Es un pedido para retirar. Lo mandás por WhatsApp al local y coordinás con ellos.</p>
+      <form class="form" id="ped-form" novalidate>
+        <div class="campo">
+          <span id="lbl-local">¿En qué POT lo retirás?</span>
+          <div class="locs-radio" role="radiogroup" aria-labelledby="lbl-local">
+            <label><input type="radio" name="local" value="citybell" checked><span>City Bell</span></label>
+            <label><input type="radio" name="local" value="soho"><span>Soho</span></label>
+            <label><input type="radio" name="local" value="centro"><span>Centro</span></label>
+          </div>
+        </div>
+        <div class="campo" id="c-nombre">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" autocomplete="name" required>
+          <span class="err">Escribí tu nombre para que sepan de quién es el pedido.</span>
+        </div>
+        <div class="campo" id="c-tel">
+          <label for="f-tel">Tu teléfono</label>
+          <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required>
+          <span class="err">Escribí un teléfono para que te puedan avisar.</span>
+        </div>
+        <div class="campo">
+          <label for="f-cuando">¿Cuándo pasás a buscarlo?</label>
+          <input id="f-cuando" name="cuando" placeholder="Por ejemplo: hoy a las 17">
+        </div>
+        <div class="campo">
+          <label for="f-acl">Aclaraciones</label>
+          <textarea id="f-acl" name="acl" placeholder="Por ejemplo: el dúo de petit con Key Lime Pie y Passion Attack"></textarea>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="hoja-pie">
+    <button class="btn btn-wa" type="submit" form="ped-form" id="ped-enviar"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script>
+/* ============ La carta primavera verano, tal cual ============
+   Ítem: n nombre, p precio, d descripción, x aclaración chica, v variante del anterior,
+   h encabezado de grupo (sin precio), f foto, k nombre en el pedido.
+   Caja: t título, p precio de caja (los ítems son opciones), pre prefijo para el pedido. */
+const MUNDOS = [
+ {id:'desayunos', t:'desayunos y meriendas.', tab:'desayunos y meriendas', cls:'m-desayunos',
+  txt:'Del primer café de la mañana a la merienda larga de la tarde.',
+  fotos:[['avocado','Avocado toast'],['croissants','Croissants con dulce de leche'],['cappuccino','Café con leche y galletita']],
+  cajas:[
+   {t:'Brunch full', nota:'para 2', p:52990, lista:'Café o té con leche, petit (2 u.), muffin, scon, mini tostón de crudo, mini campero (tostado de jamón y queso), queso blanco y dulce casero.'},
+   {t:'Frutas de estación', p:9990},
+   {t:'Plato de yogurt', p:11990, d:'Con yogurt griego natural y frutas de estación.'},
+   {t:'Viennoiserie', it:[
+     {n:'Medialunas', x:'(unidad)', p:2100},
+     {n:'Con jamón y queso (2)', v:1, p:10990},
+     {n:'Croissant', x:'(unidad)', p:4200},
+     {n:'Con jamón y queso', v:1, p:11990},
+     {n:'Facturas', p:4990},
+     {n:'Bagel', h:1},
+     {n:'Con jamón, cheddar y huevo', v:1, p:11990},
+     {n:'Con jamón crudo, parmesano y tomate', v:1, p:14990}]},
+   {t:'Combos', pre:'Combo ', it:[
+     {n:'POT', h:1, d:'Café o té con leche, queso blanco y mermeladas caseras.'},
+     {n:'Con scons (1)', v:1, p:12990},
+     {n:'Con tostadas (2)', v:1, p:9990},
+     {n:'Energético', p:16990, d:'Café o té con leche. Tostadas con queso blanco y mermelada casera. Yogurt con compota de frutas de estación. Granola y jugo de naranja.'},
+     {n:'NY Style', x:'para 2', p:38990, d:'Café o té con leche. Tostadas con queso blanco y mermelada casera. Yogurt con compota de frutas de estación. Granola y jugo de naranja. Huevo revuelto, bacon crujiente y pancakes con manteca y syrup.'},
+     {n:'Clásico', p:9990, d:'Café o té con leche y 2 medialunas de manteca.'}]},
+   {t:'Pancakes', pre:'Pancakes ', it:[
+     {n:'De vainilla con helado', p:7990},
+     {n:'De vainilla con crema y dulce de leche', p:7990},
+     {n:'De vainilla con manteca y syrup', p:7990},
+     {n:'De vainilla con granola, queso crema y compota de frutos rojos', p:8990}]},
+   {t:'Huevos', it:[
+     {n:'Avocado toast', p:12990, d:'Opción huevo revuelto o mollet.', f:'avocado'},
+     {n:'Huevo revuelto', x:'(solo)', p:5990},
+     {n:'Con panceta crocante', v:1, p:8500}]}
+  ]},
+ {id:'sweet', t:'sweet deli.', tab:'sweet deli', cls:'m-sweet',
+  txt:'Pastelería de estación hecha en casa, y bites nuevos en los mostradores.',
+  fotos:[['petit','Petit cakes de primavera verano'],['choco','Tortitas de chocolate'],['coco','Torta con coco']], stk:'stk-mariposa',
+  cajas:[
+   {t:'Petit', p:5990, pre:'Petit ', it:[
+     {n:'Passion Attack', d:'Tarta de maracuyá.', f:'maracuya'},
+     {n:'Vanilla Boom', d:'Profiterol con crema de vainilla.'},
+     {n:'DDL Brownie', d:'Con crema de dulce de leche.', f:'brownie'},
+     {n:'Apple Crumble'},
+     {n:'Marquise de Chocolate'},
+     {n:'Key Lime Pie', f:'keylime'},
+     {n:'Dúo', d:'2 a elección.', p:10990, k:'Petit dúo (2 a elección)', sep:1},
+     {n:'Trío', d:'3 a elección.', p:15990, k:'Petit trío (3 a elección)'}]},
+   {t:'Minis', pre:'Mini ', it:[
+     {n:'Lemon Cheesecake', p:11990, d:'Chocolate blanco, lemon curd y merengue.'},
+     {n:'Summer Crush', p:11990, d:'Mousse de chocolate blanco y frambuesa.'},
+     {n:'Tropical', p:11990, d:'Tarta de flan de coco y ananá caramelizada.'}]},
+   {t:'Long', it:[
+     {n:'Rogel', p:12990, d:'Masa de rogel, dulce de leche y merengue.'},
+     {n:'Frutilla & pistacho', p:16990, d:'Bizcochos de chocolate, frutillas y crema de pistachos.'},
+     {n:'Red Velvet', p:15990, d:'Crema de queso y chocolate blanco.'},
+     {n:'Berry White', p:15990, d:'Bizcochos de limón, frambuesas, crema de chocolate blanco y curd de maracuyá.'}]},
+   {t:'Cookies & alfajores', it:[
+     {n:'Cookie Cheesecake', p:8990},
+     {n:'Alfajor Matcha y Pistacho', p:5990},
+     {n:'Alfajor Orange Choco Affair', p:5990},
+     {n:'Alfajor DDL', p:5990}]},
+   {t:'Budín', p:7990, d:'De limón.', k:'Budín de limón'},
+   {t:'Scons', pre:'Scon ', it:[
+     {n:'Clásico de crema', p:5990},
+     {n:'Vigilante', p:6990, d:'Queso y membrillo.'}]},
+   {t:'Muffins', p:6990, k:'Muffin'},
+   {t:'Macarons', p:3200, k:'Macaron'},
+   {t:'Poties', pre:'Potie ', it:[
+     {n:'Chocotorta', p:7990},
+     {n:'Yogurt con compota de frutas', p:6990}]}
+  ]},
+ {id:'salad', t:'salad deli.', tab:'salad deli', cls:'m-salad',
+  txt:'Tapas, ensaladas, sándwiches y platos calientes, a toda hora.',
+  fotos:[['sandwich','Sándwich tostado con huevo y panceta']], stk:'stk-cabina',
+  cajas:[
+   {t:'Tapas. Entradas', it:[
+     {n:'Tostón de Langostinos', p:19990, d:'Con guacamole, rúcula, huevo mollet, cebolla encurtida y tomate.'},
+     {n:'Tostón de Jamón Crudo', p:16990, d:'Con guacamole, rúcula, huevo mollet, cebolla encurtida y tomate.'},
+     {n:'Langostinos apanados', p:22990, d:'Con salsa tabasco.'},
+     {n:'Croquetas de Papa', p:8990, d:'Rellenas con jamón crudo y queso.'},
+     {n:'Buñuelos de Acelga', p:8990},
+     {n:'Provoleta a la plancha', p:19990, d:'Con morrones asados marinados.'},
+     {n:'Berenjenas gratinadas', p:9990, d:'Con queso cremoso y parmesano.'},
+     {n:'Hongos asados y gratinados', p:9990, d:'Con queso azul y parmesano.'},
+     {n:'Papas bravas', p:4500, d:'Con alioli picante.'},
+     {n:'Tortilla de papas', p:11990},
+     {n:'Salchichas', p:5990, d:'A la plancha con mostaza y pepinillos.'}]},
+   {t:'Ensaladas', pre:'Ensalada ', it:[
+     {n:'Caesar con pollo', p:22990, d:'Lechuga, queso parmesano, pollo a la plancha, croutons y panceta.'},
+     {n:'Opción: pollo crispy', v:1, p:4500, k:'Ensalada Caesar: opción pollo crispy'},
+     {n:'Mediterránea', p:19990, d:'Hojas verdes, tomates, pimientos asados, bocconcinos, cebolla morada, aceitunas negras, almendras tostadas, albahaca y atún.'},
+     {n:'Langostinos', p:24990, d:'Langostinos apanados, hojas verdes, remolacha, cubos de mango, huevo, cherrys, palta y almendras caramelizadas, con salsa de soja y naranja.'},
+     {n:'Caprese', p:23990, d:'Tomate fresco, muzzarella, albahaca fresca, alcauciles, almendras laminadas y pesto de albahaca.'},
+     {n:'Mía', p:22990, d:'Armá la ensalada que más te guste con hasta 5 ingredientes: hojas verdes, tomate, huevo, pollo, cebolla morada, panceta, atún, zanahoria y palta.'}]},
+   {t:'Sandwiches', d:'Acompañados con un bouquet de hojas verdes o papas cuña.', pre:'Sandwich ', it:[
+     {n:'Braseado', p:19990, d:'Bondiola de cocción lenta, panceta, cheddar, cebolla encurtida y pepinillos.'},
+     {n:'Crudo', p:19990, d:'Jamón crudo con queso parmesano, rúcula, tomate rallado, aceite de oliva y pan crocante.'},
+     {n:'Veggie', p:14990, d:'Verduras asadas, queso cremoso y salsa romesco.'},
+     {n:'Pollo crocante', p:22990, d:'Pollo con queso, panceta, lechuga con aderezo de mostaza antigua y cebolla, y huevo a la plancha con pan de molde.'},
+     {n:'Lomo POT', p:24990, d:'200 gr. de lomo, coleslaw, cebolla morada, huevo y queso dambo.'},
+     {n:'Con queso', v:1, p:22990},
+     {n:'Solo', v:1, p:21990},
+     {n:'Tostado campero', p:13990, d:'Tostado de jamón y queso en pan de campo (sin papas cuña).', k:'Tostado campero'},
+     {n:'Mini campero', p:7990, d:'Tostado en pan de molde (sin papas cuña).', k:'Mini campero'}]},
+   {t:'Hamburguesas', it:[
+     {n:'POT', p:21990, d:'Cheddar, panceta, huevo a la plancha, cebolla asada, tomate y lechuga.', k:'Hamburguesa POT'},
+     {n:'Con queso', p:13990, k:'Hamburguesa con queso'},
+     {n:'Sola', p:11990, k:'Hamburguesa sola'}]},
+   {t:'Platos calientes', it:[
+     {n:'Mila POT', p:29990, d:'Milanesa de ternera (220 g) con muzzarella, tomates asados, albahaca y huevo a la plancha, acompañada con papas cuña.'},
+     {n:'Con spaghetti en salsa de queso', v:1, p:26990},
+     {n:'Sola', v:1, p:19990},
+     {n:'Costillas BBQ', p:25990, d:'Ribs braseados con salsa BBQ y batatas fritas.'}]},
+   {t:'Pastas', it:[
+     {n:'Ravioles de verdura', p:11990},
+     {n:'Ñoquis', p:7990},
+     {n:'Spaghettis', p:7990},
+     {n:'Sorrentinos de jamón y queso', p:11990}]},
+   {t:'Salsas', pre:'Salsa ', it:[
+     {n:'Filetto', p:6990},
+     {n:'Tomates frescos y albahaca', p:6990},
+     {n:'Ragout de ternera y vegetales', p:11990},
+     {n:'Crema de hongos', p:13990},
+     {n:'Crema o manteca', p:4990}]},
+   {t:'Flats', pre:'Flat ', it:[
+     {n:'Crudo', p:14990, d:'Jamón crudo, rúcula, bocconcinos y aceitunas negras.'},
+     {n:'Veggie', p:14990, d:'Verduras asadas, queso cremoso, albahaca y salsa romesco.'},
+     {n:'Fugazzeta', p:14990, d:'Muzzarella, ragú de cebolla y hongos.'},
+     {n:'Pollo', p:19990, d:'Pollo a la plancha, palta, muzzarella, cheddar y salsa criolla.'}]},
+   {t:'Wraps', pre:'Wrap ', it:[
+     {n:'Veggie', p:9990, d:'Espinaca, hummus de remolacha, porotos negros y criolla de mango.'},
+     {n:'Pollo', p:15990, d:'Lechuga, pollo crocante, parmesano y salsa tártara.'},
+     {n:'Langostinos', p:19990, d:'Lechuga, langostinos apanados, parmesano y salsa tártara.'},
+     {n:'Atún', p:15990, d:'Lechuga, atún, parmesano y salsa tártara.'}]},
+   {t:'Tarta del día', p:13990, d:'Acompañada con bouquet de hojas verdes.'},
+   {t:'Crepes', pre:'Crepe ', it:[
+     {n:'Florentino', p:15990, d:'De espinaca y gruyere gratinado.'},
+     {n:'Pollo', p:15990, d:'De pollo, hongos y gruyere gratinado.'}]}
+  ]},
+ {id:'sintacc', t:'sin tacc.', tab:'sin tacc', cls:'m-sintacc',
+  txt:'Opciones sin TACC, saladas y dulces.', stk:'stk-flor',
+  cajas:[
+   {t:'Salado', pre:'Sin TACC: ', it:[
+     {n:'Sandwich veggie', p:13990},
+     {n:'Tostado de jamón y queso', p:12990},
+     {n:'Medialunas con jamón y queso', p:9990}]},
+   {t:'Dulce', pre:'Sin TACC: ', it:[
+     {n:'Crumble de manzana', p:13990},
+     {n:'Budín de limón', p:12990},
+     {n:'Alfajor de maicena', p:11990},
+     {n:'Medialunas', p:3990},
+     {n:'Cookies', p:9990}]}
+  ]},
+ {id:'cocktails', t:'cocktails.', tab:'cocktails', cls:'m-cocktails',
+  txt:'Clásicos y gin tonics para la tarde que se hace noche.', stk:'stk-llave',
+  cajas:[
+   {t:'Clásicos', p:10990, it:[
+     {n:'Campari Orange', d:'Campari, jugo de naranja, rodaja de naranja.'},
+     {n:'Fernet', d:'Fernet, Coca-Cola.'},
+     {n:'Caipirinha', d:'Cachaça, azúcar, lima (adicional maracuyá o frutos rojos).'},
+     {n:'Caipiroska', d:'Vodka, azúcar, lima (adicional maracuyá o frutos rojos).'},
+     {n:'Mojito', d:'Ron Havana, lima, menta, azúcar (adicional frutos rojos).'},
+     {n:'Aperol Spritz', d:'Aperol, espumante, soda, rodaja de naranja.'},
+     {n:'Cuba libre', d:'Ron, Coca-Cola y limón.'}]},
+   {t:'Gin tonics', p:13990, pre:'Gin tonic ', it:[
+     {n:'Clásico', d:'Gin, agua tónica, piel de lima y limón.'},
+     {n:'Pepino', d:'Gin, almíbar simple, agua tónica, láminas de pepino, pimienta negra.'},
+     {n:'Cítrico', d:'Gin, jugo de pomelo, jugo de lima, almíbar de jengibre, agua tónica y piel de cítricos.'}]}
+  ]},
+ {id:'drinks', t:'drinks.', tab:'drinks', cls:'m-drinks',
+  txt:'Vinos, cervezas, licuados y jugos.',
+  fotos:[['vinos','Vinos y latas en el estante de POT']], stk:'stk-corazones',
+  cajas:[
+   {t:'Champagne', pre:'Champagne ', it:[
+     {n:'Extra Brut', p:49990},
+     {n:'187', p:17990}]},
+   {t:'Vinos', it:[
+     {n:'Malbec', h:1, k0:'Vino Malbec'},
+     {n:'Los Cardos', v:1, p:15990},
+     {n:'Las Perdices', v:1, p:16990},
+     {n:'Cordero con piel de lobo', v:1, p:15990},
+     {n:'Finca La Linda', v:1, p:19990},
+     {n:'Trumpeter', v:1, p:24990},
+     {n:'Dulces', h:1, k0:'Vino dulce'},
+     {n:'Patridge', v:1, p:17990},
+     {n:'Los Cardos', v:1, p:16990},
+     {n:'Blanco (Chardonnay)', h:1, k0:'Vino blanco'},
+     {n:'Las Perdices', v:1, p:16990},
+     {n:'Los Cardos', v:1, p:15990},
+     {n:'Finca La Linda', v:1, p:19990},
+     {n:'Trumpeter', v:1, p:24990},
+     {n:'Rosé', h:1, k0:'Vino rosé'},
+     {n:'Las Perdices', v:1, p:16990},
+     {n:'Saurus', v:1, p:16990},
+     {n:'Trumpeter', v:1, p:24990}]},
+   {t:'Copa de vino', pre:'Copa de ', it:[
+     {n:'Malbec', p:6600},
+     {n:'Chardonnay', p:6600},
+     {n:'Rosé', p:6600}]},
+   {t:'Cervezas', it:[
+     {n:'Draft IPA', p:7990},
+     {n:'Pinta', p:5990},
+     {n:'½ pinta', p:4300},
+     {n:'Heineken', x:'litro', p:8500, k:'Heineken litro'},
+     {n:'Heineken', x:'lata', p:5900, k:'Heineken lata'},
+     {n:'IPA', x:'(lata)', p:7500, k:'IPA lata'},
+     {n:'Artesanal de zona', x:'(lata)', p:5990, k:'Artesanal de zona lata'}]},
+   {t:'Sin alcohol', it:[
+     {n:'Licuado multifrutas con jugo de naranja', p:9990},
+     {n:'Licuado tropical', x:'(una fruta)', h:1, k0:'Licuado tropical'},
+     {n:'Con agua', v:1, p:6990},
+     {n:'Con leche', v:1, p:7990},
+     {n:'Ice tea del día', p:5990},
+     {n:'Aguas y gaseosas', p:4600, k:'Agua o gaseosa'}]},
+   {t:'Jugos', it:[
+     {n:'De naranja exprimido', p:7800, k:'Jugo de naranja exprimido'},
+     {n:'Limonada con menta y jengibre', p:5990},
+     {n:'Jarra de 1 L', v:1, p:10500},
+     {n:'Jarra de 2 L', v:1, p:16990},
+     {n:'Pomelada con açaí, enebro y eneldo', p:6990},
+     {n:'Jarra de 1 L', v:1, p:11990},
+     {n:'Jarra de 2 L', v:1, p:17990},
+     {n:'Detox', p:8990, d:'Espinaca, ananá, pepino, manzana verde y jengibre.'}]}
+  ]}
+];
+
+/* ---------- utilidades ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const plata = n => '$ ' + n.toLocaleString('es-AR');
+const sinTildes = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const minus1 = s => s.charAt(0).toLowerCase() + s.slice(1);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* índice plano: cada cosa que se puede pedir, con su nombre y precio */
+const ITEMS = {};
+MUNDOS.forEach(m => m.cajas.forEach((c, ci) => {
+  c.id = `${m.id}-${ci}`;
+  if (c.p && !c.it) {
+    ITEMS[c.id + '-b'] = {k: c.k || c.t, p: c.p, m: m.id};
+  }
+  let padre = null;
+  (c.it || []).forEach((it, ii) => {
+    it.id = `${c.id}-${ii}`;
+    if (!it.v) padre = it;
+    const precio = it.p || (c.p && !it.h ? c.p : 0);
+    if (!precio) return;
+    let k = it.k;
+    if (!k) {
+      if (it.v && padre) k = (padre.k0 || (c.pre || '') + padre.n) + ' ' + minus1(it.n);
+      else k = (c.pre || '') + it.n + (it.x && !/unidad/.test(it.x) ? ' ' + it.x : '');
+    }
+    ITEMS[it.id] = {k, p: precio, m: m.id};
+  });
+}));
+
+/* ---------- pedido (se guarda en el navegador) ---------- */
+let pedido = {};
+try { pedido = JSON.parse(localStorage.getItem('pot-pedido') || '{}') || {}; } catch (e) { pedido = {}; }
+Object.keys(pedido).forEach(id => { if (!ITEMS[id] || !(pedido[id] > 0)) delete pedido[id]; });
+const guardar = () => { try { localStorage.setItem('pot-pedido', JSON.stringify(pedido)); } catch (e) {} };
+
+/* ---------- render de la carta ---------- */
+const tabsEl = $('#mundos'), panel = $('#panel'), subidx = $('#subidx');
+let mundoActual = 'desayunos';
+
+tabsEl.innerHTML = MUNDOS.map(m => `<button class="mundo-tab ${m.cls}" role="tab" id="tab-${m.id}" aria-controls="panel" aria-selected="${m.id===mundoActual}" data-m="${m.id}">${m.tab}</button>`).join('');
+
+function botonAdd(id, nombre) {
+  const q = pedido[id] || 0;
+  return `<button class="add${q ? ' tiene' : ''}" type="button" data-add="${id}" aria-label="Agregar ${esc(nombre)} al pedido${q ? ' (ya tenés ' + q + ')' : ''}">${q ? q : '<svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg>'}</button>`;
+}
+
+function filaItem(c, it) {
+  if (it.h) {
+    return `<li class="it cab"><div><div class="it-l"><span class="it-n">${esc(it.n)}${it.x ? ' <small>' + esc(it.x) + '</small>' : ''}</span></div>${it.d ? `<p class="it-d">${esc(it.d)}</p>` : ''}</div></li>`;
+  }
+  const item = ITEMS[it.id];
+  const conPrecio = !!it.p;
+  const foto = it.f ? `<img class="it-foto" src="img/${it.f}.webp" alt="" width="116" height="116" loading="lazy">` : '';
+  return `<li class="it${it.v ? ' var' : ''}${it.f ? ' con-foto' : ''}"${it.sep ? ' style="margin-top:10px"' : ''}>
+    ${foto}<div><div class="it-l"><span class="it-n">${esc(it.n)}${it.x ? ' <small>' + esc(it.x) + '</small>' : ''}</span>${conPrecio ? `<span class="dots"></span><span class="pr">${plata(it.p)}</span>` : ''}</div>${it.d ? `<p class="it-d">${esc(it.d)}</p>` : ''}</div>
+    ${item ? botonAdd(it.id, item.k) : ''}</li>`;
+}
+
+function cajaHTML(c, conMundo) {
+  const m = MUNDOS.find(x => c.id.startsWith(x.id + '-'));
+  const add = c.p && !c.it ? botonAdd(c.id + '-b', ITEMS[c.id + '-b'].k) : '';
+  return `<article class="caja ${conMundo ? m.cls : ''}" id="c-${c.id}">
+    ${conMundo ? `<p class="res-mundo">${m.t}</p>` : ''}
+    <div class="caja-cab"><h4>${esc(c.t)}</h4>${c.nota ? `<span class="nota">${esc(c.nota)}</span>` : ''}${c.p ? `<span class="dots"></span><span class="pr">${plata(c.p)}</span>` : ''}${add}</div>
+    ${c.d ? `<p class="caja-d">${esc(c.d)}</p>` : ''}
+    ${c.lista ? `<p class="caja-d" style="font-style:normal;color:#3a3936">${esc(c.lista)}</p>` : ''}
+    ${c.it ? `<ul>${c.it.map(it => filaItem(c, it)).join('')}</ul>` : ''}
+  </article>`;
+}
+
+function pintarMundo(id, animar) {
+  const m = MUNDOS.find(x => x.id === id);
+  mundoActual = id;
+  $$('.mundo-tab', tabsEl).forEach(b => b.setAttribute('aria-selected', b.dataset.m === id));
+  panel.className = 'panel ' + m.cls;
+  panel.setAttribute('aria-labelledby', 'tab-' + id);
+  const fotos = (m.fotos || []).map(([f, a]) => `<img src="img/${f}.webp" alt="${esc(a)}" width="300" height="400" loading="lazy">`).join('')
+    + (m.stk ? `<img class="stk" src="img/${m.stk}.webp" alt="" loading="lazy">` : '');
+  panel.innerHTML = `<div class="mundo-cab"><div><h3>${m.t}</h3><p>${m.txt}</p></div>${fotos ? `<div class="mundo-fotos">${fotos}</div>` : ''}</div>
+    <div class="cajas">${m.cajas.map(c => cajaHTML(c)).join('')}</div>`;
+  subidx.innerHTML = m.cajas.length > 2 ? m.cajas.map(c => `<button type="button" data-ir="c-${c.id}">${esc(c.t)}</button>`).join('') : '';
+  if (animar && !reduce) { panel.classList.remove('cambia'); void panel.offsetWidth; panel.classList.add('cambia'); }
+  const tab = $('#tab-' + id);
+  tabsEl.scrollTo({left: tab.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth'});
+}
+
+function irA(el, extra = 0) {
+  const off = document.getElementById('hdr').offsetHeight + extra;
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
+  if (window.lenis) window.lenis.scrollTo(y, {duration: 1.1});
+  else window.scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'});
+}
+
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.mundo-tab'); if (!b) return;
+  limpiarBusqueda(false);
+  pintarMundo(b.dataset.m, true);
+  const bar = $('#mundos-bar');
+  if (bar.getBoundingClientRect().top <= document.getElementById('hdr').offsetHeight + 2) irA(panel, $('#mundos-bar').offsetHeight - 10);
+});
+subidx.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (!b) return;
+  const el = document.getElementById(b.dataset.ir);
+  if (el) irA(el, $('#mundos-bar').offsetHeight + 12);
+});
+/* teclado en las pestañas */
+tabsEl.addEventListener('keydown', e => {
+  if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+  const tabs = $$('.mundo-tab', tabsEl); const i = tabs.findIndex(t => t.dataset.m === mundoActual);
+  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  n.focus(); n.click();
+});
+
+/* ---------- búsqueda ---------- */
+const q = $('#q'), buscar = $('#buscar');
+function buscarEnCarta(texto) {
+  const t = sinTildes(texto.trim());
+  buscar.classList.toggle('con', !!texto);
+  if (t.length < 2) { pintarMundo(mundoActual, false); return; }
+  const cajas = [];
+  MUNDOS.forEach(m => m.cajas.forEach(c => {
+    const enCaja = sinTildes(m.tab + ' ' + c.t + ' ' + (c.d || '') + ' ' + (c.lista || '')).includes(t);
+    let its = (c.it || []).filter(it => sinTildes(it.n + ' ' + (it.d || '') + ' ' + (it.x || '')).includes(t));
+    if (its.length) {
+      // si coincide una variante, mostrar también su ítem padre
+      const todos = c.it; const set = new Set(its);
+      its.forEach(it => { if (it.v) { for (let i = todos.indexOf(it); i >= 0; i--) { if (!todos[i].v) { set.add(todos[i]); break; } } } });
+      its = todos.filter(it => set.has(it));
+    }
+    if (enCaja) cajas.push(c);
+    else if (its.length) cajas.push({...c, it: its});
+  }));
+  $$('.mundo-tab', tabsEl).forEach(b => b.setAttribute('aria-selected', 'false'));
+  subidx.innerHTML = '';
+  panel.className = 'panel';
+  panel.innerHTML = cajas.length
+    ? `<div class="cajas">${cajas.map(c => cajaHTML(c, true)).join('')}</div>`
+    : `<div class="vacio"><h3>No está en la carta.</h3><p>No encontramos “${esc(texto.trim())}”. Probá con otra palabra, o escribile a tu POT por WhatsApp.</p></div>`;
+}
+let tBusca;
+q.addEventListener('input', () => { clearTimeout(tBusca); tBusca = setTimeout(() => buscarEnCarta(q.value), 120); });
+function limpiarBusqueda(repintar = true) {
+  if (!q.value) return;
+  q.value = ''; buscar.classList.remove('con');
+  if (repintar) pintarMundo(mundoActual, false);
+}
+$('.limpiar', buscar).addEventListener('click', () => { limpiarBusqueda(); q.focus(); });
+
+/* ---------- pedido ---------- */
+const bolsa = $('#bolsa'), dPedido = $('#d-pedido');
+function totales() {
+  let n = 0, tot = 0;
+  for (const [id, c] of Object.entries(pedido)) { n += c; tot += c * ITEMS[id].p; }
+  return {n, tot};
+}
+function actualizarBolsa(bump) {
+  const {n, tot} = totales();
+  $('#bolsa-n').textContent = n; $('#bolsa-tot').textContent = plata(tot);
+  bolsa.classList.toggle('ver', n > 0);
+  document.body.classList.toggle('con-bolsa', n > 0);
+  bolsa.setAttribute('aria-label', `Ver tu pedido: ${n} ${n === 1 ? 'cosa' : 'cosas'}, ${plata(tot)}`);
+  if (bump && !reduce) { bolsa.classList.remove('bump'); void bolsa.offsetWidth; bolsa.classList.add('bump'); }
+}
+function refrescarBotones(id) {
+  $$(`[data-add="${id}"]`).forEach(b => {
+    const q = pedido[id] || 0;
+    b.classList.toggle('tiene', q > 0);
+    b.innerHTML = q ? q : '<svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg>';
+    b.setAttribute('aria-label', `Agregar ${ITEMS[id].k} al pedido${q ? ' (ya tenés ' + q + ')' : ''}`);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const id = b.dataset.add;
+  pedido[id] = (pedido[id] || 0) + 1; guardar();
+  refrescarBotones(id); actualizarBolsa(true);
+  if (!reduce) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+});
+
+function pintarPedido() {
+  const lista = $('#ped-lista'), resto = $('#ped-resto');
+  const ids = Object.keys(pedido);
+  if (!ids.length) {
+    lista.innerHTML = `<li style="display:block;border:0"><div class="ped-vacio"><b>Todavía no sumaste nada.</b>Tocá el + al lado de cada plato de la carta para armar tu pedido.</div></li>`;
+    resto.hidden = true; $('#ped-enviar').hidden = true; return;
+  }
+  resto.hidden = false; $('#ped-enviar').hidden = false;
+  lista.innerHTML = ids.map(id => `<li><div><div class="nom">${esc(ITEMS[id].k)}</div><div class="sub">${plata(ITEMS[id].p)} c/u · ${plata(ITEMS[id].p * pedido[id])}</div></div>
+    <div class="paso"><button type="button" data-menos="${id}" aria-label="Sacar uno de ${esc(ITEMS[id].k)}"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button><output aria-live="polite">${pedido[id]}</output><button type="button" data-mas="${id}" aria-label="Sumar uno de ${esc(ITEMS[id].k)}"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button></div></li>`).join('');
+  $('#ped-total').textContent = plata(totales().tot);
+}
+$('#ped-lista').addEventListener('click', e => {
+  const mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]');
+  const id = (mas || menos)?.dataset[mas ? 'mas' : 'menos']; if (!id) return;
+  pedido[id] = (pedido[id] || 0) + (mas ? 1 : -1);
+  if (pedido[id] <= 0) delete pedido[id];
+  guardar(); pintarPedido(); refrescarBotones(id); actualizarBolsa(false);
+});
+function abrir(d) {
+  if (window.lenis) window.lenis.stop();
+  d.showModal();
+}
+function cerrar(d) { d.close(); }
+$$('dialog').forEach(d => {
+  d.addEventListener('close', () => { if (window.lenis) window.lenis.start(); });
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) cerrar(d); });
+});
+bolsa.addEventListener('click', () => { pintarPedido(); abrir(dPedido); });
+
+const LOCALES = {
+  citybell: {n:'City Bell', wa:'5492214635427'},
+  soho: {n:'Soho', wa:'5492216185420'},
+  centro: {n:'Centro', wa:'5492216132943'}
+};
+$('#ped-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const nombre = f.nombre.value.trim(), tel = f.tel.value.trim();
+  $('#c-nombre').classList.toggle('mal', !nombre);
+  $('#c-tel').classList.toggle('mal', tel.replace(/\D/g,'').length < 6);
+  if (!nombre) { f.nombre.focus(); return; }
+  if (tel.replace(/\D/g,'').length < 6) { f.tel.focus(); return; }
+  const loc = LOCALES[f.local.value];
+  const lineas = Object.keys(pedido).map(id => `• ${pedido[id]} x ${ITEMS[id].k} (${plata(ITEMS[id].p * pedido[id])})`);
+  const msg = [
+    `Hola POT ${loc.n}! Quiero hacer un pedido para retirar:`, '',
+    ...lineas, '',
+    `Total: ${plata(totales().tot)}`,
+    `Nombre: ${nombre}`, `Teléfono: ${tel}`,
+    f.cuando.value.trim() ? `Paso a buscarlo: ${f.cuando.value.trim()}` : '',
+    f.acl.value.trim() ? `Aclaraciones: ${f.acl.value.trim()}` : ''
+  ].filter((l, i, a) => l !== '' || (a[i-1] !== '' && i < a.length - 1)).join('\n');
+  window.open(`https://wa.me/${loc.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+$$('#ped-form input').forEach(i => i.addEventListener('input', () => i.closest('.campo')?.classList.remove('mal')));
+
+/* elegir local para escribir */
+const dElegir = $('#d-elegir');
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-wa-elegir]')) { cerrarMenu(); abrir(dElegir); }
+});
+
+/* ---------- menú del celular ---------- */
+const menuBtn = $('.menu-btn'), menu = $('#menu');
+function cerrarMenu() { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menú'); }
+menuBtn.addEventListener('click', () => {
+  const abierto = menu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', abierto); menuBtn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
+document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('#menu, .menu-btn')) cerrarMenu(); });
+
+/* ---------- anclas con scroll suave ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  const el = id ? document.getElementById(id) : null; if (!el) return;
+  e.preventDefault(); cerrarMenu();
+  if (a.dataset.mundoIr) { limpiarBusqueda(false); pintarMundo(a.dataset.mundoIr, false); }
+  irA(el, id === 'inicio' ? 0 : 8);
+  history.replaceState(null, '', '#' + id);
+});
+
+/* ---------- encabezado translúcido al bajar ---------- */
+const hdr = $('#hdr');
+const centinela = document.createElement('div');
+centinela.style.cssText = 'position:absolute;top:24px;left:0;width:1px;height:1px';
+document.body.prepend(centinela);
+new IntersectionObserver(([en]) => hdr.classList.toggle('solid', !en.isIntersecting)).observe(centinela);
+
+/* ---------- fotos y stickers que aparecen al llegar ---------- */
+const obs = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } }), {rootMargin: '0px 0px -10% 0px'});
+$$('[data-rev]').forEach(el => obs.observe(el));
+
+/* ---------- arranque ---------- */
+pintarMundo(mundoActual, false);
+actualizarBolsa(false);
+
+/* scroll suave con Lenis (si el usuario no pidió menos movimiento) */
+window.addEventListener('DOMContentLoaded', () => {
+  if (reduce || typeof Lenis === 'undefined') return;
+  window.lenis = new Lenis({lerp: 0.09, autoRaf: true});
+});
+</script>
+</body>
+</html>
