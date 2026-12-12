@@ -33,7 +33,7 @@
   --azul:#2e3f9b; --naranja:#f06a12; --naranja-t:#bd4f08; --violeta:#9b32c6;
   --wa:#25D366;
   --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-io:cubic-bezier(0.77,0,0.175,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
-  --hdr:68px;
+  --hdr:84px; --hdr-h:62px; --hdr-top:12px;
   --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --body:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -69,26 +69,53 @@ p{margin:0}
 }
 
 /* ---------- encabezado ---------- */
-.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hdr);transition:background-color .25s ease, box-shadow .25s ease}
-.hdr.solid{background:rgba(253,253,251,.82);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  box-shadow:0 1px 0 var(--line)}
-@supports not (backdrop-filter:blur(1px)){.hdr.solid{background:var(--paper)}}
-.hdr .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.hdr{position:fixed;top:var(--hdr-top);left:0;right:0;z-index:50;height:var(--hdr-h);pointer-events:none;
+  transition:transform .5s var(--ease-out), opacity .3s ease}
+.hdr.oculto{transform:translateY(calc(-100% - var(--hdr-top) - 8px));opacity:0}
+.hdr .wrap{height:100%;display:flex;align-items:center}
+.isla{pointer-events:auto;position:relative;height:100%;width:100%;display:flex;align-items:center;gap:14px;
+  padding:0 8px 0 9px;border-radius:999px;background:rgba(255,255,255,.74);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(23,23,23,.07);box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+  transition:background-color .35s ease, box-shadow .35s ease, border-color .35s ease}
+.hdr.solid .isla{background:rgba(255,255,255,.86);border-color:rgba(23,23,23,.09);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -22px rgba(23,23,23,.35), 0 2px 6px -2px rgba(23,23,23,.08)}
+@supports not (backdrop-filter:blur(1px)){.isla{background:var(--paper)}}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.marca-logo{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
-.marca-logo img{width:34px;height:34px}
+/* anillo de colores que avanza con el scroll */
+.marca-wrap{position:relative;width:46px;height:46px;flex:none}
+.marca-logo{--p:0;position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--fucsia), var(--naranja), var(--mostaza), var(--verde), var(--azul), var(--violeta), var(--fucsia));
+  -webkit-mask:conic-gradient(from 0deg,#000 calc(var(--p) * 1turn),rgba(0,0,0,.13) 0);mask:conic-gradient(from 0deg,#000 calc(var(--p) * 1turn),rgba(0,0,0,.13) 0)}
+.marca-centro{position:absolute;inset:3px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:1}
+.marca-centro img{width:32px;height:32px;transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.marca:hover .marca-centro img{transform:rotate(-12deg) scale(1.06)}}
 .marca b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.05}
 .marca > span:last-child{min-width:0}
-.marca small{display:block;font-size:13px;color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
-.nav a{text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 12px;border-radius:999px;transition:background-color .2s ease}
-@media (hover:hover) and (pointer:fine){.nav a:hover{background:var(--soft)}}
-.hdr .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:8px}
-.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);place-items:center}
+.marca small{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);line-height:1.2;white-space:nowrap;margin-top:3px}
+.puntos{display:inline-flex;gap:3px;flex:none}
+.puntos i{width:6px;height:6px;border-radius:50%;display:block}
+.nav{position:relative;margin-left:auto;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(23,23,23,.045)}
+.nav a{position:relative;z-index:1;text-decoration:none;font-weight:600;font-size:15px;padding:9px 15px;border-radius:999px;color:var(--ink);transition:color .3s ease, background-color .2s ease}
+.nav a.on{color:#fff}
+.nav-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);opacity:0;
+  transition:transform .55s var(--ease-out), width .55s var(--ease-out), opacity .3s ease, background-color .4s ease}
+.nav-ind.vis{opacity:1}
+@media (hover:hover) and (pointer:fine){.nav a:not(.on):hover{background:rgba(23,23,23,.06)}}
+.hdr .btn{min-height:46px;padding:0 20px;font-size:15px;margin-left:4px;transition:transform .2s var(--ease-out), background-color .2s ease}
+.hdr .btn:active{transform:scale(.97)}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;place-items:center;transition:transform .2s var(--ease-out)}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn .ico{fill:currentColor}
 .menu-btn .ico{width:24px;height:24px}
 .menu{display:none}
 @media (max-width:900px){
   .nav,.hdr .btn-esc{display:none}
+  :root{--hdr:76px;--hdr-h:58px;--hdr-top:10px}
+  .hdr .wrap{padding-inline:10px}
+  .isla{padding:0 6px 0 7px}
+  .marca-wrap{width:42px;height:42px}
+  .marca-centro img{width:29px;height:29px}
   .menu-btn{display:grid}
   .menu{display:block;position:fixed;top:calc(var(--hdr) - 4px);left:12px;right:12px;z-index:49;background:#fff;border-radius:26px;
     padding:10px;box-shadow:0 24px 60px -20px rgba(23,23,23,.35);border:1px solid var(--line);
@@ -138,6 +165,7 @@ p{margin:0}
   45%{opacity:1}
   100%{opacity:1;transform:rotate(var(--r,0deg))}
 }
+body.hdr-oculto .mundos-bar{top:0}
 @keyframes asomar{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
@@ -164,7 +192,7 @@ p{margin:0}
 .buscar .limpiar{position:absolute;right:7px;bottom:7px;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);display:none;place-items:center}
 .buscar.con .limpiar{display:grid}
 
-.mundos-bar{position:sticky;top:var(--hdr);z-index:30;margin-top:34px;background:rgba(253,253,251,.9);
+.mundos-bar{position:sticky;top:calc(var(--hdr-top) + var(--hdr-h) + 6px);transition:top .5s var(--ease-out);z-index:30;margin-top:34px;background:rgba(253,253,251,.9);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .mundos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;scroll-snap-type:x proximity}
 .mundos::-webkit-scrollbar{display:none}
@@ -514,15 +542,18 @@ body.con-bolsa .wa{bottom:calc(max(20px, env(safe-area-inset-bottom)) + 2px)}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
+   <div class="isla">
     <a class="marca" href="#inicio" aria-label="POT Universo Deli, ir al inicio">
-      <span class="marca-logo"><img src="img/logo.png" alt="" width="34" height="34"></span>
-      <span><b>POT · Universo Deli</b><small>Casa de té · City Bell y La Plata</small></span>
+      <span class="marca-wrap"><span class="marca-logo" aria-hidden="true"></span><span class="marca-centro"><img src="img/logo.png" alt="" width="32" height="32"></span></span>
+      <span><b>POT · Universo Deli</b><small><span class="puntos" aria-hidden="true"><i style="background:var(--fucsia)"></i><i style="background:var(--mostaza)"></i><i style="background:var(--verde)"></i><i style="background:var(--azul)"></i></span>City Bell y La Plata</small></span>
     </a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#carta">Carta</a><a href="#locales">Locales</a><a href="#universo">Universo POT</a><a href="#galeria">Galería</a>
+      <span class="nav-ind" aria-hidden="true"></span>
+      <a href="#carta" data-c="#c7316d">Carta</a><a href="#locales" data-c="#2e3f9b">Locales</a><a href="#universo" data-c="#4c7820">Universo POT</a><a href="#galeria" data-c="#bd4f08">Galería</a>
     </nav>
     <button class="btn btn-ink btn-esc" type="button" data-wa-elegir><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></button>
+   </div>
   </div>
 </header>
 <div class="menu" id="menu">
@@ -1317,12 +1348,43 @@ document.addEventListener('click', e => {
   history.replaceState(null, '', '#' + id);
 });
 
-/* ---------- encabezado translúcido al bajar ---------- */
-const hdr = $('#hdr');
-const centinela = document.createElement('div');
-centinela.style.cssText = 'position:absolute;top:24px;left:0;width:1px;height:1px';
-document.body.prepend(centinela);
-new IntersectionObserver(([en]) => hdr.classList.toggle('solid', !en.isIntersecting)).observe(centinela);
+/* ---------- encabezado: se esconde al bajar, vuelve al subir; anillo de progreso y sección activa ---------- */
+const hdr = $('#hdr'), anillo = $('.marca-logo'), ind = $('.nav-ind');
+const navLinks = $$('.nav a');
+let yPrev = window.scrollY, acum = 0, pend = false, activo;
+function setOculto(v) {
+  if (v && menu.classList.contains('open')) return;
+  hdr.classList.toggle('oculto', v); document.body.classList.toggle('hdr-oculto', v);
+}
+function moverInd(a) {
+  if (!a) { ind.classList.remove('vis'); return; }
+  ind.style.width = a.offsetWidth + 'px'; ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  ind.style.backgroundColor = a.dataset.c; ind.classList.add('vis');
+}
+function seccionActual() {
+  const linea = window.innerHeight * 0.35; let act = null;
+  navLinks.forEach(a => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+    const r = el.getBoundingClientRect(); if (r.top <= linea && r.bottom > linea) act = a; });
+  return act;
+}
+function alScroll() {
+  pend = false;
+  const y = Math.max(0, window.scrollY), d = y - yPrev; yPrev = y;
+  hdr.classList.toggle('solid', y > 24);
+  if (y < 140) { acum = 0; setOculto(false); }
+  else if (d !== 0) {
+    acum = (Math.sign(d) === Math.sign(acum)) ? acum + d : d;
+    if (acum > 28) setOculto(true); else if (acum < -14) setOculto(false);
+  }
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  anillo.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+  const a = seccionActual();
+  if (a !== activo) { activo = a; navLinks.forEach(l => l.classList.toggle('on', l === a)); moverInd(a); }
+}
+window.addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alScroll); } }, {passive: true});
+window.addEventListener('resize', () => moverInd(activo));
+hdr.addEventListener('focusin', () => setOculto(false));
+alScroll();
 
 /* ---------- fotos y stickers que aparecen al llegar ---------- */
 const obs = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } }), {rootMargin: '0px 0px -10% 0px'});
