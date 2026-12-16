@@ -376,6 +376,27 @@ section[id]{scroll-margin-top:96px}
   .menu-movil.open,.menu-movil.open a{animation:none}
 }
 @keyframes aparecer{from{opacity:0}to{opacity:1}}
+
+/* ---------- formas redondeadas (pedido 16/12) ---------- */
+:root{--r-foto:22px;--r-caja:20px}
+.btn,.chip,.hdr-cta,.btn-consultar,.lista-flot,.look-tabs button,.look-tabs a{border-radius:999px}
+.btn-sumar,.hdr-bolsa,.cerrar{border-radius:50%}
+.hdr-in{border-radius:999px;padding:0 10px 0 12px}
+.hero-foto,.look-fotos,.prod-foto,.local-foto img,.feed a{border-radius:var(--r-foto)}
+.hero-foto,.look-fotos,.prod-foto,.feed a{isolation:isolate}
+.prod-foto::before{border-top-left-radius:14px}
+.prod-foto::after{border-bottom-right-radius:14px}
+.pieza{border-radius:var(--r-caja)}
+.pieza img{border-radius:14px}
+.campo input,.campo textarea{border-radius:14px}
+.local-grid{gap:clamp(12px,1.6vw,20px)}
+.local-foto{border-radius:var(--r-foto);overflow:hidden}
+.local-info{border-radius:var(--r-foto)}
+.mapa{border-radius:16px}
+.feed{gap:10px}
+.panel{border-radius:26px 0 0 26px}
+@media (max-width:600px){.panel{border-radius:0}}
+.wa .tip{border-radius:14px}
 </style>
 </head>
 <body>
