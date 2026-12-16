@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Luna Chic · Indumentaria femenina en Eldorado</title>
+<meta name="description" content="Luna Chic, trend store de indumentaria femenina. Local 3 de Galería Plaza Centro, Av. San Martín 1751, Eldorado, Misiones. Consultá precios y talles por WhatsApp.">
+<meta name="theme-color" content="#E53894">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luna Chic · Indumentaria femenina">
+<meta property="og:description" content="Camisas, remeras, tops y shorts. Local 3, Galería Plaza Centro, Eldorado. Consultá por WhatsApp.">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/luna-chic/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/luna-chic/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{
+  --rosa:#E53894;        /* el rosa de su logo */
+  --rosa-txt:#B51F6C;    /* rosa para texto chico sobre blanco */
+  --tinta:#231F20;       /* el negro del logo */
+  --papel:#FFFBFD;
+  --nube:#FCE7F1;
+  --cortina:#3F484E;     /* la cortina gris del probador */
+  --gris:#6A6266;
+  --linea:rgba(35,31,32,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+  --hdr-top:12px;
+  --pad:clamp(20px,4.5vw,56px);
+  --max:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+[data-lenis-prevent]{overscroll-behavior:contain}
+@media (prefers-reduced-motion: no-preference){html:not(.lenis){scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0}
+p{margin:0}
+section[id]{scroll-margin-top:96px}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ph,.ph-fill{line-height:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- botones (rectos, como el marco del logo) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:1.5px solid var(--tinta);
+  font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:#3a3234}
+.btn-linea{background:transparent;color:var(--tinta)}
+.btn-linea:hover{background:var(--tinta);color:#fff}
+.btn-rosa{background:var(--rosa);border-color:var(--rosa);color:var(--tinta)}
+.btn-rosa:hover{background:#d42a84;border-color:#d42a84}
+.wa-ico{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* ---------- encabezado flotante ---------- */
+.hdr{position:fixed;z-index:40;top:var(--hdr-top);left:0;right:0;padding:0 clamp(10px,2.5vw,28px);pointer-events:none;
+  transition:transform .45s var(--ease),opacity .3s var(--ease)}
+.hdr.oculto{transform:translateY(calc(-100% - var(--hdr-top) - 8px));opacity:0}
+.hdr-in{pointer-events:auto;max-width:var(--max);margin:0 auto;height:66px;display:flex;align-items:center;gap:20px;padding:0 10px 0 10px;
+  background:rgba(255,251,253,.9);border:1px solid rgba(35,31,32,.1);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 10px 30px -18px rgba(120,20,70,.45);transition:background-color .3s var(--ease)}
+.hdr.solid .hdr-in{background:rgba(255,251,253,.94)}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.marca img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.marca b{display:block;font-family:Antonio,sans-serif;font-weight:600;font-size:20px;letter-spacing:.07em;text-transform:uppercase;line-height:1.05}
+.marca small{display:block;font-size:13px;color:var(--gris);line-height:1.2;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{position:relative;padding:10px 14px;text-decoration:none;font-weight:500;font-size:15.5px}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;background:var(--rosa);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.hdr-bolsa{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;background:transparent;font-size:24px}
+.hdr-bolsa .n{position:absolute;top:4px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--rosa);color:var(--tinta);font-size:11.5px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.hdr-bolsa.tiene .n{transform:scale(1)}
+.hdr-cta{min-height:46px;padding:0 18px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border:0;background:transparent;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--tinta);transition:transform .35s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+.menu-movil{pointer-events:auto;display:none;max-width:var(--max);margin:8px auto 0;background:rgba(255,251,253,.97);border:1px solid rgba(35,31,32,.1);
+  padding:10px 18px 18px;box-shadow:0 20px 40px -24px rgba(120,20,70,.5)}
+.menu-movil a{display:block;padding:14px 4px;font-family:Antonio,sans-serif;font-size:28px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--linea)}
+.menu-movil .btn{width:100%;margin-top:16px;font-family:"Hanken Grotesk",sans-serif;font-size:16px;letter-spacing:0;text-transform:none;border-bottom:1.5px solid var(--tinta)}
+.menu-movil.open{display:block;animation:bajar .35s var(--ease) both}
+.menu-movil.open a{animation:subir .45s var(--ease) both}
+.menu-movil.open a:nth-child(2){animation-delay:.04s}.menu-movil.open a:nth-child(3){animation-delay:.08s}.menu-movil.open a:nth-child(4){animation-delay:.12s}.menu-movil.open a:nth-child(5){animation-delay:.16s}
+@keyframes bajar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- portada: el probador ---------- */
+.hero{background:var(--rosa);position:relative;overflow:hidden}
+.hero-in{max-width:var(--max);margin:0 auto;padding:118px var(--pad) 64px;min-height:100dvh;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero-txt{display:flex;flex-direction:column;gap:30px}
+.marco{position:relative;display:inline-block;align-self:flex-start;padding:.30em .34em .26em .30em}
+.marco::before,.marco::after{content:"";position:absolute;border:0 solid var(--tinta)}
+/* las dos escuadras del logo */
+.marco::before{left:0;top:0;width:92%;height:62%;border-top-width:.07em;border-left-width:.07em;transform-origin:left top}
+.marco::after{right:0;bottom:0;width:92%;height:62%;border-bottom-width:.07em;border-right-width:.07em;transform-origin:right bottom}
+.wordmark{font-family:Antonio,sans-serif;font-weight:600;font-size:min(15.2vw,124px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center}
+.wordmark .cor{font-size:.36em;margin:0 .08em 0 .02em;transform:translateY(.12em)}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:30ch;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-foto{position:relative;margin:0;justify-self:end;width:100%;max-width:540px;aspect-ratio:3/4;max-height:calc(100dvh - 150px);overflow:hidden;background:var(--cortina)}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.riel{position:absolute;left:0;right:0;top:0;height:8px;background:#2b2f32;z-index:3}
+.cortina{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.25),transparent 12%,transparent 85%,rgba(0,0,0,.18)),
+    repeating-linear-gradient(90deg,#3a4248 0 9px,#4e585f 9px 17px,#465057 17px 23px,#353c41 23px 30px);
+  transition:transform 1.25s var(--ease-io)}
+.c-izq{left:0;transform-origin:left center}
+.c-der{right:0;transform-origin:right center}
+.abierta .c-izq,.abierta .c-der{transform:scaleX(.07)}
+
+/* entrada: la cortina se corre y el marco del logo se dibuja */
+.js .hero .marco::before,.js .hero .marco::after{transform:scale(0);transition:transform .9s var(--ease) .75s}
+.js .hero.listo .marco::before,.js .hero.listo .marco::after{transform:none}
+.js .hero .wordmark .t,.js .hero .lead,.js .hero .ctas{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .listo .wordmark .t{opacity:1;transform:none;transition-delay:.25s}
+.js .listo .lead{opacity:1;transform:none;transition-delay:.95s}
+.js .listo .ctas{opacity:1;transform:none;transition-delay:1.1s}
+
+/* ---------- títulos de sección ---------- */
+.sec{padding:clamp(76px,10vw,132px) 0}
+.sec-cab{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(28px,4vw,44px);max-width:980px}
+.sec-cab h2{font-family:Antonio,sans-serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:.02em;text-transform:uppercase}
+.sec-cab p{color:var(--gris);font-size:18px;max-width:52ch}
+
+/* ---------- catálogo ---------- */
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1) 28px;padding:2px var(--pad)}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border:1.5px solid var(--linea);background:#fff;font-weight:600;font-size:15px;transition:background-color .2s,border-color .2s,color .2s}
+.chip span{color:var(--gris);font-weight:500;margin-left:4px}
+.chip:hover{border-color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip[aria-pressed="true"] span{color:rgba(255,255,255,.7)}
+.grilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px) clamp(12px,2vw,28px)}
+.prod{display:flex;flex-direction:column;min-width:0}
+.prod[hidden]{display:none}
+.prod-foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--nube)}
+.prod-foto picture{display:contents}
+.prod-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+/* el marco del logo aparece al pasar por la prenda */
+.prod-foto::before,.prod-foto::after{content:"";position:absolute;z-index:1;width:34%;height:26%;border:0 solid var(--rosa);opacity:0;transition:opacity .3s var(--ease),transform .45s var(--ease);pointer-events:none}
+.prod-foto::before{left:10px;top:10px;border-top-width:3px;border-left-width:3px;transform:translate(6px,6px)}
+.prod-foto::after{right:10px;bottom:10px;border-bottom-width:3px;border-right-width:3px;transform:translate(-6px,-6px)}
+@media (hover:hover) and (pointer:fine){
+  .prod:hover .prod-foto img{transform:scale(1.035)}
+  .prod:hover .prod-foto::before,.prod:hover .prod-foto::after{opacity:1;transform:none}
+}
+.prod-info{padding:14px 0 12px;flex:1}
+.prod-info h3{font-size:17px;font-weight:600;line-height:1.3}
+.prod-info p{font-size:14.5px;color:var(--gris);margin-top:3px;line-height:1.4}
+.tonos{display:flex;gap:6px;margin-top:9px}
+.tonos i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(35,31,32,.18)}
+.prod-acc{display:flex;gap:8px}
+.btn-consultar{flex:1;min-height:46px;padding:0 12px;gap:8px;font-size:15px}
+.btn-sumar{flex:none;width:46px;min-height:46px;padding:0;border:1.5px solid var(--tinta);background:#fff;font-size:21px;display:grid;place-items:center;transition:background-color .2s,color .2s,transform .15s}
+.btn-sumar:hover{background:var(--nube)}
+.btn-sumar:active{transform:scale(.94)}
+.btn-sumar.en{background:var(--rosa);border-color:var(--rosa)}
+.btn-sumar .ph-check{display:none}
+.btn-sumar.en .ph-handbag{display:none}
+.btn-sumar.en .ph-check{display:block}
+.mas{margin-top:clamp(34px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:24px 26px;background:var(--nube)}
+.mas p{font-size:18px;font-weight:500;flex:1 1 280px}
+.js .prod{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .prod.in{opacity:1;transform:none}
+
+/* ---------- looks ---------- */
+.looks{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.looks-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"foto cab" "foto lado";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,80px);row-gap:26px;align-items:start}
+.look-cab{grid-area:cab;margin:0}
+.look-fotos{grid-area:foto}
+.look-lado{grid-area:lado}
+.look-fotos{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--nube)}
+.look-foto{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.look-foto.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility 0s}
+.look-foto img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;z-index:2;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:0;background:rgba(255,251,253,.92);display:grid;place-items:center;font-size:18px;box-shadow:0 6px 18px -6px rgba(35,31,32,.5);transition:transform .25s var(--ease),background-color .2s}
+.pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,251,253,.85);animation:latido 2.8s var(--ease) infinite}
+.pin:hover,.pin.on{transform:scale(1.1);background:var(--rosa)}
+@keyframes latido{0%{opacity:.9;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}
+.look-lado{display:flex;flex-direction:column;gap:26px}
+.look-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.piezas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+/* cada prenda como etiqueta colgante */
+.pieza{position:relative;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;padding:14px 16px 14px 14px;border:1.5px solid var(--linea);background:var(--papel);transition:border-color .25s,box-shadow .25s}
+.pieza.on{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(229,56,148,.18)}
+.pieza img{width:92px;height:115px;object-fit:cover}
+.pieza h3{font-size:18px;font-weight:600;line-height:1.3}
+.pieza p{font-size:14.5px;color:var(--gris);margin:2px 0 12px}
+.pieza .prod-acc{max-width:300px}
+.look-nota{color:var(--gris);font-size:15.5px}
+
+/* ---------- el local ---------- */
+.local-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch}
+.local-foto{margin:0;position:relative;min-height:520px;overflow:hidden}
+.local-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.local-info{background:var(--tinta);color:#fff;padding:clamp(30px,4vw,52px);display:flex;flex-direction:column;gap:22px}
+.local-info h2{font-family:Antonio,sans-serif;font-weight:600;font-size:clamp(38px,4.6vw,62px);line-height:.98;letter-spacing:.02em;text-transform:uppercase}
+.dir{display:flex;gap:12px;font-size:18px;line-height:1.45}
+.dir i{font-size:24px;color:var(--rosa);margin-top:1px}
+.local-info .txt{color:rgba(255,255,255,.78);max-width:40ch}
+.local-info .ctas{margin-top:4px}
+.local-info .btn-linea{color:#fff;border-color:rgba(255,255,255,.7)}
+.local-info .btn-linea:hover{background:#fff;color:var(--tinta)}
+.mapa{margin-top:auto;height:250px;border:0;width:100%;filter:grayscale(1) contrast(1.05);opacity:.92}
+
+/* ---------- feed ---------- */
+.feed-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,36px)}
+.feed-cab .sec-cab{margin:0}
+.feed-cab a.handle{font-weight:600;color:var(--rosa-txt);text-decoration:none;font-size:18px;display:inline-flex;align-items:center;gap:8px}
+.feed-cab a.handle:hover{text-decoration:underline;text-underline-offset:4px}
+.feed{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.feed a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--nube)}
+.feed img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .3s}
+.feed a::after{content:"";position:absolute;inset:0;background:rgba(229,56,148,.0);transition:background-color .3s}
+@media (hover:hover){.feed a:hover img{transform:scale(1.05)}.feed a:hover::after{background:rgba(229,56,148,.18)}}
+
+/* ---------- pie ---------- */
+.pie{background:var(--rosa);padding:clamp(60px,8vw,96px) 0 calc(36px + env(safe-area-inset-bottom))}
+.pie-grid{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:36px;align-items:start}
+.pie .wordmark{font-size:min(11vw,64px)}
+.pie h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.pie p,.pie a{font-size:16.5px;line-height:1.5}
+.pie a{text-decoration:none;font-weight:500}
+.pie a:hover{text-decoration:underline;text-underline-offset:3px}
+.pie-base{margin-top:clamp(40px,6vw,64px);padding-top:20px;border-top:1.5px solid rgba(35,31,32,.35);font-size:14.5px}
+
+/* ---------- WhatsApp flotante ---------- */
+.wa{position:fixed;z-index:45;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;
+  background:#25D366;color:#fff;display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 4px 8px rgba(7,94,84,.2),0 16px 36px -10px rgba(7,94,84,.6);transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+  animation:wa-entra .7s cubic-bezier(.34,1.4,.64,1) 2.2s both}
+.wa svg{width:34px;height:34px;fill:currentColor;position:relative;z-index:1}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:0;opacity:0;animation:wa-onda 5s var(--ease) 3.2s infinite}
+.wa::after{animation-delay:3.6s}
+.wa .tip{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;background:#fff;color:var(--tinta);font-weight:600;font-size:15px;
+  padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(35,31,32,.45);pointer-events:none;
+  opacity:0;transform:translate(8px,-50%) scale(.97);transform-origin:right center;transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.wa .tip::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.wa .tip small{display:block;font-weight:500;font-size:13px;color:var(--gris)}
+.wa:active{transform:scale(.94)}
+.wa:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+@media (hover:hover) and (pointer:fine){
+  .wa:hover{transform:scale(1.07);box-shadow:0 4px 8px rgba(7,94,84,.25),0 22px 44px -10px rgba(7,94,84,.7)}
+  .wa:hover svg{animation:wa-suena .6s var(--ease)}
+  .wa:hover .tip{opacity:1;transform:translate(0,-50%)}
+  .wa:hover::before,.wa:hover::after{animation-play-state:paused}
+}
+@keyframes wa-entra{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-onda{0%{opacity:.45;transform:scale(1)}36%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes wa-suena{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+
+/* ---------- tu lista ---------- */
+.lista-flot{position:fixed;z-index:44;right:96px;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;
+  border:0;background:var(--tinta);color:#fff;font-weight:600;font-size:15.5px;box-shadow:0 14px 30px -14px rgba(35,31,32,.7);
+  transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .3s}
+.lista-flot i{font-size:21px}
+.lista-flot b{background:var(--rosa);color:var(--tinta);min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.lista-flot.ver{transform:none;opacity:1}
+.velo{position:fixed;inset:0;z-index:60;background:rgba(35,31,32,.45);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.velo.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.panel{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--papel);display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .5s var(--ease);visibility:hidden}
+.panel.on{transform:none;visibility:visible}
+.panel-cab{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--linea)}
+.panel-cab h2{font-family:Antonio,sans-serif;font-size:32px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.cerrar{width:46px;height:46px;border:0;background:transparent;font-size:24px;display:grid;place-items:center}
+.panel-cuerpo{flex:1;overflow-y:auto;padding:18px 22px 22px}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:64px 1fr 44px;gap:14px;align-items:center}
+.item img{width:64px;height:80px;object-fit:cover}
+.item b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.item span{font-size:14px;color:var(--gris)}
+.item button{width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--gris)}
+.item button:hover{color:var(--tinta)}
+.vacio{padding:28px 0 8px;text-align:center;color:var(--gris)}
+.vacio i{font-size:44px;color:var(--rosa);display:block;margin:0 auto 10px}
+.vacio b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.form{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.campo{display:flex;flex-direction:column;gap:7px}
+.campo label{font-weight:600;font-size:15px}
+.campo input,.campo textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid rgba(35,31,32,.35);background:#fff;color:var(--tinta);border-radius:0}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(229,56,148,.25)}
+.campo textarea{min-height:84px;resize:vertical}
+.campo .err{color:#B3123F;font-size:14px;display:none}
+.campo.mal input{border-color:#B3123F}
+.campo.mal .err{display:block}
+.panel-pie{padding:16px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);background:#fff}
+.panel-pie .btn{width:100%}
+.panel-pie p{font-size:13.5px;color:var(--gris);margin-top:10px;line-height:1.45}
+
+/* ---------- aviso ---------- */
+.aviso{position:fixed;z-index:70;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--tinta);color:#fff;padding:13px 18px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px);
+  box-shadow:0 14px 30px -12px rgba(35,31,32,.6);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.aviso i{color:var(--rosa);font-size:20px}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- celular y tablet ---------- */
+@media (max-width:1060px){
+  .nav a{padding:10px 10px}
+}
+@media (max-width:900px){
+  .nav,.hdr-cta{display:none}
+  .burger{display:block}
+  .hdr-bolsa{margin-left:auto}
+  .hero-in{grid-template-columns:1fr;min-height:auto;padding-top:104px;padding-bottom:40px;gap:30px}
+  .hero-foto{justify-self:stretch;max-width:none;max-height:none;aspect-ratio:4/5}
+  .looks-grid{grid-template-columns:1fr;grid-template-areas:"cab" "foto" "lado";grid-template-rows:auto}
+  .local-grid{grid-template-columns:1fr}
+  .local-foto{min-height:0;aspect-ratio:5/4}
+  .feed{grid-template-columns:repeat(3,1fr)}
+  .pie-grid{grid-template-columns:1fr 1fr}
+  .pie-grid > :first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  :root{--hdr-top:8px}
+  .hdr-in{height:60px;gap:8px;padding:0 4px 0 8px}
+  .marca img{width:40px;height:40px}
+  .marca b{font-size:18px}
+  .marca small{font-size:12.5px}
+  .grilla{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .grilla .prod:first-child{grid-column:1/-1}
+  .grilla .prod:first-child .prod-foto{aspect-ratio:1/1}
+  .grilla .prod:first-child .prod-acc{max-width:none}
+  .prod-info{padding:11px 0 10px}
+  .prod-info h3{font-size:15.5px}
+  .prod-info p{font-size:13.5px}
+  .btn-consultar{font-size:14px;padding:0 8px;gap:6px;min-height:44px}
+  .btn-consultar .wa-ico{width:17px;height:17px}
+  .btn-sumar{width:44px;min-height:44px;font-size:19px}
+  .prod-acc{gap:6px}
+  .ctas .btn{flex:1 1 auto}
+  .pieza{grid-template-columns:76px 1fr;gap:14px;padding:12px}
+  .pieza img{width:76px;height:95px}
+  .look-fotos{margin:0 calc(var(--pad) * -1)}
+  .local-grid{margin:0 calc(var(--pad) * -1)}
+  .lista-flot{left:16px;right:96px;justify-content:center}
+  .wa{width:58px;height:58px}
+  .wa svg{width:31px;height:31px}
+  .pie-grid{grid-template-columns:1fr}
+  .aviso{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  .cortina{display:none}
+  .js .hero .marco::before,.js .hero .marco::after,.js .hero .wordmark .t,.js .hero .lead,.js .hero .ctas{transform:none;opacity:1;transition:none}
+  .js .prod{opacity:1;transform:none;transition:none}
+  .wa{animation:aparecer .4s ease both}
+  .wa::before,.wa::after,.pin::before{animation:none}
+  .wa:hover svg{animation:none}
+  .prod-foto img,.feed img{transition:none}
+  .menu-movil.open,.menu-movil.open a{animation:none}
+}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="marca" href="#inicio" aria-label="Luna Chic, ir al inicio">
+      <img src="img/logo.jpg" alt="" width="44" height="44">
+      <span><b>Luna Chic</b><small>Indumentaria femenina</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#prendas">Prendas</a>
+      <a href="#looks">Looks</a>
+      <a href="#local">El local</a>
+      <a href="#feed">Instagram</a>
+    </nav>
+    <button class="hdr-bolsa" type="button" data-abrir-lista aria-label="Ver tu lista de prendas"><i class="ph ph-handbag" aria-hidden="true"></i><span class="n" data-cuenta>0</span></button>
+    <a class="btn btn-tinta hdr-cta" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+  <div class="menu-movil" id="menu">
+    <a href="#prendas">Prendas</a>
+    <a href="#looks">Looks</a>
+    <a href="#local">El local</a>
+    <a href="#feed">Instagram</a>
+    <a class="btn btn-tinta" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1 class="marco wordmark" aria-label="Luna Chic"><span class="t" aria-hidden="true">Luna</span><i class="ph-fill ph-heart cor t" aria-hidden="true"></i><span class="t" aria-hidden="true">Chic.</span></h1>
+      <p class="lead">Indumentaria femenina en Eldorado. Lo nuevo te espera colgado en el local 3 de Galería Plaza Centro.</p>
+      <div class="ctas">
+        <a class="btn btn-tinta" href="#prendas">Ver prendas</a>
+        <a class="btn btn-linea" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+      </div>
+    </div>
+    <figure class="hero-foto">
+      <img src="img/hero.jpg" alt="Clienta en el probador de Luna Chic con top rayado y minifalda de jean, atrás el cartel luminoso del local" width="1200" height="1600" fetchpriority="high">
+      <div class="riel" aria-hidden="true"></div>
+      <div class="cortina c-izq" aria-hidden="true"></div>
+      <div class="cortina c-der" aria-hidden="true"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="prendas">
+  <div class="wrap">
+    <div class="sec-cab">
+      <h2>Lo que está en el local</h2>
+      <p>Fotos reales de las prendas. Precio y talles te los pasamos por WhatsApp.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar por tipo de prenda">
+      <button class="chip" type="button" data-f="todo" aria-pressed="true">Todo<span>9</span></button>
+      <button class="chip" type="button" data-f="camisas" aria-pressed="false">Camisas<span>4</span></button>
+      <button class="chip" type="button" data-f="tops" aria-pressed="false">Remeras y tops<span>3</span></button>
+      <button class="chip" type="button" data-f="shorts" aria-pressed="false">Shorts<span>2</span></button>
+    </div>
+    <ul class="grilla" id="grilla">
+      <li class="prod" data-cat="tops" data-id="remera-rayada" data-nombre="Remera rayada Mai Estudios Co." data-det="Azul, rojo, marrón o negro" data-img="img/p-remera-rayada.jpg">
+        <div class="prod-foto"><picture><source media="(max-width:640px)" srcset="img/p-remera-rayada-cuadrada.jpg"><img src="img/p-remera-rayada.jpg" alt="Cuatro remeras rayadas con cuello en contraste y estampa Mai Estudios Co." width="900" height="1125" loading="lazy"></picture></div>
+        <div class="prod-info"><h3>Remera rayada Mai Estudios Co.</h3><p>Cuello en contraste</p>
+          <div class="tonos" aria-label="Colores en la foto: azul, rojo, marrón y negro"><i style="background:#2B3550"></i><i style="background:#A3242E"></i><i style="background:#6E5A49"></i><i style="background:#252325"></i></div></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Remera rayada Mai Estudios Co. a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="camisas" data-id="camisa-celeste" data-nombre="Camisa a rayas" data-det="Celeste y beige" data-img="img/p-camisa-celeste.jpg">
+        <div class="prod-foto"><img src="img/p-camisa-celeste.jpg" alt="Camisa a rayas anchas celeste y beige, doblada" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Camisa a rayas</h3><p>Celeste y beige</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Camisa a rayas celeste y beige a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="camisas" data-id="camisa-verde" data-nombre="Camisa a rayas" data-det="Verde agua y gris" data-img="img/p-camisa-verde.jpg">
+        <div class="prod-foto"><img src="img/p-camisa-verde.jpg" alt="Camisa a rayas anchas verde agua y gris, doblada" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Camisa a rayas</h3><p>Verde agua y gris</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Camisa a rayas verde agua y gris a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="camisas" data-id="camisa-bordo" data-nombre="Camisa a rayas" data-det="Bordó y rosa" data-img="img/p-camisa-bordo.jpg">
+        <div class="prod-foto"><img src="img/p-camisa-bordo.jpg" alt="Camisa a rayas bordó y rosa, doblada" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Camisa a rayas</h3><p>Bordó y rosa</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Camisa a rayas bordó y rosa a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="camisas" data-id="camisa-vichy" data-nombre="Camisa vichy" data-det="Rosa y bordó" data-img="img/p-camisa-vichy.jpg">
+        <div class="prod-foto"><img src="img/p-camisa-vichy.jpg" alt="Camisa a cuadros vichy rosa y bordó, doblada" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Camisa vichy</h3><p>Rosa y bordó</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Camisa vichy rosa y bordó a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="tops" data-id="top-volados" data-nombre="Top con volados" data-det="Negro, de breteles finos" data-img="img/p-top-volados.jpg">
+        <div class="prod-foto"><img src="img/p-top-volados.jpg" alt="Top negro con volados y breteles finos, puesto en el local" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Top con volados</h3><p>Negro, de breteles finos</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Top con volados negro a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="tops" data-id="top-rayado" data-nombre="Top fruncido a rayas" data-det="Blanco y rosa, con breteles" data-img="img/p-top-rayado.jpg">
+        <div class="prod-foto"><img src="img/p-top-rayado.jpg" alt="Top fruncido a rayas blanco y rosa, puesto en el probador" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Top fruncido a rayas</h3><p>Blanco y rosa, con breteles</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Top fruncido a rayas a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="shorts" data-id="short-jean" data-nombre="Short de jean" data-det="Tiro alto, con botamanga" data-img="img/p-short-jean.jpg">
+        <div class="prod-foto"><img src="img/p-short-jean.jpg" alt="Short de jean celeste tiro alto con botamanga y cinto negro" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Short de jean</h3><p>Tiro alto, con botamanga</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Short de jean a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="prod" data-cat="shorts" data-id="short-animal" data-nombre="Short animal print" data-det="Blanco y negro" data-img="img/p-short-animal.jpg">
+        <div class="prod-foto"><img src="img/p-short-animal.jpg" alt="Short animal print blanco y negro, puesto en el local" width="900" height="1125" loading="lazy"></div>
+        <div class="prod-info"><h3>Short animal print</h3><p>Blanco y negro</p></div>
+        <div class="prod-acc"><a class="btn btn-tinta btn-consultar" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a><button class="btn-sumar" type="button" data-sumar aria-label="Sumar Short animal print a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div>
+      </li>
+    </ul>
+    <div class="mas">
+      <p>¿Buscás algo que no está acá? En el local hay mucho más colgado. Preguntanos.</p>
+      <a class="btn btn-tinta" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec looks" id="looks">
+  <div class="wrap looks-grid">
+    <div class="look-fotos">
+      <figure class="look-foto on" data-look="1">
+        <img src="img/look-volados.jpg" alt="Look con top negro de volados y short animal print, en el local" width="1080" height="1434" loading="lazy">
+        <button class="pin" type="button" style="left:52%;top:47%" data-pieza="top-volados" aria-label="Ver el top con volados"><i class="ph ph-plus" aria-hidden="true"></i></button>
+        <button class="pin" type="button" style="left:44%;top:68%" data-pieza="short-animal" aria-label="Ver el short animal print"><i class="ph ph-plus" aria-hidden="true"></i></button>
+      </figure>
+      <figure class="look-foto" data-look="2">
+        <img src="img/look-jean.jpg" alt="Remera rayada con cuello rojo y short de jean con cinto negro sobre mármol" width="1080" height="1440" loading="lazy">
+        <button class="pin" type="button" style="left:56%;top:22%" data-pieza="remera-rayada" aria-label="Ver la remera rayada"><i class="ph ph-plus" aria-hidden="true"></i></button>
+        <button class="pin" type="button" style="left:48%;top:66%" data-pieza="short-jean" aria-label="Ver el short de jean"><i class="ph ph-plus" aria-hidden="true"></i></button>
+      </figure>
+    </div>
+    <div class="sec-cab look-cab">
+      <h2>Armá el look</h2>
+      <p>Así se ven puestas. Tocá cada prenda en la foto para consultarla.</p>
+    </div>
+    <div class="look-lado">
+      <div class="look-tabs" role="group" aria-label="Elegir look">
+        <button class="chip" type="button" data-ver-look="1" aria-pressed="true">Volados y animal print</button>
+        <button class="chip" type="button" data-ver-look="2" aria-pressed="false">Rayas y jean</button>
+      </div>
+      <ul class="piezas" id="piezas" aria-live="polite"></ul>
+      <p class="look-nota">Las combinás como quieras: en el local te ayudamos a probarte el conjunto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="local">
+  <div class="wrap">
+    <div class="local-grid">
+      <figure class="local-foto">
+        <img src="img/local.jpg" alt="Interior de Luna Chic con el cartel luminoso rosa, percheros llenos de ropa y estantes con calzado" width="1320" height="1050" loading="lazy">
+      </figure>
+      <div class="local-info">
+        <h2>Local 3, Galería Plaza Centro</h2>
+        <p class="dir"><i class="ph ph-map-pin" aria-hidden="true"></i><span>Av. San Martín 1751<br>Eldorado, Misiones</span></p>
+        <p class="txt">Vení a probarte lo que te guste. Si querés saber el horario del día o si queda tu talle, escribinos antes.</p>
+        <div class="ctas">
+          <a class="btn btn-rosa" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza%20Centro%20Galer%C3%ADas%2C%20Av.%20San%20Mart%C3%ADn%201751%2C%20Eldorado%2C%20Misiones&amp;query_place_id=ChIJaawKVTZt95QRN2g-Z1XsuXg" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow" aria-hidden="true"></i>Cómo llegar</a>
+          <a class="btn btn-linea" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+        </div>
+        <iframe class="mapa" title="Mapa: Galería Plaza Centro, Av. San Martín 1751, Eldorado" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Plaza%20Centro%20Galer%C3%ADas%2C%20Av.%20San%20Mart%C3%ADn%201751%2C%20Eldorado%2C%20Misiones&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="feed" style="padding-top:0">
+  <div class="wrap">
+    <div class="feed-cab">
+      <div class="sec-cab"><h2>En Instagram</h2><p>Lo que entra lo vas a ver primero ahí.</p></div>
+      <a class="handle" href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>@lunachic.lunachic</a>
+    </div>
+    <div class="feed">
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-11.jpg" alt="Top rayado y minifalda de jean en el probador" width="720" height="900" loading="lazy"></a>
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-07.jpg" alt="Remeras rayadas en cuatro colores" width="720" height="900" loading="lazy"></a>
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-10.jpg" alt="Top con volados y short animal print" width="720" height="900" loading="lazy"></a>
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-08.jpg" alt="Camisas a rayas y vichy" width="720" height="900" loading="lazy"></a>
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-09.jpg" alt="Remera rayada con short de jean" width="720" height="900" loading="lazy"></a>
+      <a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener"><img src="img/feed-12.jpg" alt="Armando los estantes nuevos del local" width="720" height="900" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div><p class="marco wordmark" aria-label="Luna Chic"><span aria-hidden="true">Luna</span><i class="ph-fill ph-heart cor" aria-hidden="true"></i><span aria-hidden="true">Chic.</span></p></div>
+      <div><h3>Visitanos</h3><p>Local 3, Galería Plaza Centro<br>Av. San Martín 1751<br>Eldorado, Misiones</p></div>
+      <div><h3>Escribinos</h3><p><a href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener">WhatsApp</a></p></div>
+      <div><h3>Seguinos</h3><p><a href="https://www.instagram.com/lunachic.lunachic/" target="_blank" rel="noopener">@lunachic.lunachic</a></p></div>
+    </div>
+    <p class="pie-base">© 2026 Luna Chic · Trend store</p>
+  </div>
+</footer>
+
+<button class="lista-flot" type="button" data-abrir-lista aria-label="Ver tu lista de prendas"><i class="ph ph-handbag" aria-hidden="true"></i>Ver tu lista <b data-cuenta>0</b></button>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-t" aria-hidden="true">
+  <div class="panel-cab"><h2 id="panel-t">Tu lista</h2><button class="cerrar" type="button" id="cerrar" aria-label="Cerrar tu lista"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+  <div class="panel-cuerpo" data-lenis-prevent>
+    <ul class="items" id="items"></ul>
+    <div class="vacio" id="vacio"><i class="ph ph-handbag" aria-hidden="true"></i><b>Todavía no sumaste prendas</b>Tocá la bolsita en las que te gusten y consultalas todas juntas.</div>
+    <form class="form" id="form" novalidate>
+      <div class="campo" id="c-nombre"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required><span class="err">Poné tu nombre así sabemos quién consulta.</span></div>
+      <div class="campo"><label for="aclara">Talle o lo que quieras aclarar (opcional)</label><textarea id="aclara" name="aclara" placeholder="Ej.: qué talles hay de la camisa celeste"></textarea></div>
+    </form>
+  </div>
+  <div class="panel-pie">
+    <button class="btn btn-tinta" type="submit" form="form" id="enviar"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</button>
+    <p>Copiamos tu consulta y se abre el chat de Luna Chic. Pegala y enviala.</p>
+  </div>
+</aside>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"><i class="ph ph-check-circle" aria-hidden="true"></i><span></span></div>
+
+<a class="wa" href="https://wa.me/message/7XJWNTHSHXTHJ1" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg aria-hidden="true"><use href="#wa"/></svg>
+  <span class="tip" aria-hidden="true">¿Te ayudamos? Escribinos<small>Luna Chic en WhatsApp</small></span>
+</a>
+
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  const WA = 'https://wa.me/message/7XJWNTHSHXTHJ1';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c) => (c || document).querySelector(s), $$ = (s, c) => [...(c || document).querySelectorAll(s)];
+
+  /* ---------- portada: se corre la cortina ---------- */
+  const hero = $('.hero');
+  const arrancar = () => requestAnimationFrame(() => { hero.classList.add('listo'); $('.hero-foto').classList.add('abierta'); });
+  const img = $('.hero-foto img');
+  if (img.complete) setTimeout(arrancar, 150); else { img.addEventListener('load', () => setTimeout(arrancar, 120)); setTimeout(arrancar, 1800); }
+
+  /* ---------- prendas ---------- */
+  const prods = {};
+  $$('.prod').forEach(p => prods[p.dataset.id] = {id: p.dataset.id, nombre: p.dataset.nombre, det: p.dataset.det, img: p.dataset.img});
+
+  /* filtros */
+  $$('.filtros .chip').forEach(ch => ch.addEventListener('click', () => {
+    $$('.filtros .chip').forEach(c => c.setAttribute('aria-pressed', c === ch));
+    const f = ch.dataset.f;
+    $$('.prod').forEach(p => { p.hidden = !(f === 'todo' || p.dataset.cat === f); if (!p.hidden) p.classList.add('in'); });
+  }));
+
+  /* aparecen al llegar */
+  const obs = new IntersectionObserver(es => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  $$('.prod').forEach((p, i) => { p.style.transitionDelay = (i % 4) * 70 + 'ms'; obs.observe(p); });
+
+  /* ---------- aviso ---------- */
+  const aviso = $('#aviso'); let tAviso;
+  function avisar(txt) { $('span', aviso).textContent = txt; aviso.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('on'), 3600); }
+
+  /* ---------- copiar la consulta ---------- */
+  function copiar(txt) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(() => copiaVieja(txt)); return true; }
+    } catch (e) {}
+    return copiaVieja(txt);
+  }
+  function copiaVieja(txt) {
+    try {
+      const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  function textoDe(p) { return p.nombre + ' (' + p.det.toLowerCase() + ')'; }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-consultar]'); if (!a) return;
+    const id = a.closest('[data-id]').dataset.id, p = prods[id]; if (!p) return;
+    if (copiar('Hola! Quería consultar precio y talles de: ' + textoDe(p) + '.')) avisar('Copiamos tu consulta. Pegala en el chat de WhatsApp.');
+  });
+
+  /* ---------- tu lista (se guarda en el teléfono) ---------- */
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem('lunachic-lista') || '[]').filter(id => prods[id]); } catch (e) { lista = []; }
+  const guardar = () => { try { localStorage.setItem('lunachic-lista', JSON.stringify(lista)); } catch (e) {} };
+
+  function pintarLista() {
+    const n = lista.length;
+    $$('[data-cuenta]').forEach(el => el.textContent = n);
+    $('.hdr-bolsa').classList.toggle('tiene', n > 0);
+    $('.lista-flot').classList.toggle('ver', n > 0 && !panel.classList.contains('on'));
+    $$('[data-sumar]').forEach(b => {
+      const id = b.closest('[data-id]').dataset.id, en = lista.includes(id);
+      b.classList.toggle('en', en); b.setAttribute('aria-pressed', en);
+    });
+    const ul = $('#items'); ul.innerHTML = '';
+    lista.forEach(id => {
+      const p = prods[id], li = document.createElement('li'); li.className = 'item';
+      li.innerHTML = '<img src="' + p.img + '" alt="" width="64" height="80"><div><b></b><span></span></div><button type="button" aria-label="Sacar de tu lista"><i class="ph ph-trash" aria-hidden="true"></i></button>';
+      $('b', li).textContent = p.nombre; $('span', li).textContent = p.det;
+      $('button', li).addEventListener('click', () => { lista = lista.filter(x => x !== id); guardar(); pintarLista(); });
+      ul.appendChild(li);
+    });
+    $('#vacio').hidden = n > 0;
+    $('#form').hidden = n === 0;
+    $('#enviar').disabled = n === 0;
+    $('#enviar').style.opacity = n === 0 ? .45 : 1;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-sumar]'); if (!b) return;
+    const id = b.closest('[data-id]').dataset.id;
+    if (lista.includes(id)) { lista = lista.filter(x => x !== id); avisar('Sacaste ' + prods[id].nombre + ' de tu lista.'); }
+    else { lista.push(id); avisar('Sumaste ' + prods[id].nombre + ' a tu lista.'); }
+    guardar(); pintarLista();
+  });
+
+  const panel = $('#panel'), velo = $('#velo'); let antes;
+  function abrir() {
+    antes = document.activeElement; panel.classList.add('on'); velo.classList.add('on'); panel.setAttribute('aria-hidden', 'false');
+    if (window.lenis) window.lenis.stop(); document.body.style.overflow = 'hidden'; pintarLista();
+    setTimeout(() => $('#cerrar').focus(), 60);
+  }
+  function cerrar() {
+    panel.classList.remove('on'); velo.classList.remove('on'); panel.setAttribute('aria-hidden', 'true');
+    if (window.lenis) window.lenis.start(); document.body.style.overflow = ''; pintarLista(); if (antes) antes.focus();
+  }
+  $$('[data-abrir-lista]').forEach(b => b.addEventListener('click', abrir));
+  $('#cerrar').addEventListener('click', cerrar); velo.addEventListener('click', cerrar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on')) cerrar(); });
+
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = $('#nombre').value.trim(), c = $('#c-nombre');
+    if (!nombre) { c.classList.add('mal'); $('#nombre').focus(); return; }
+    c.classList.remove('mal');
+    let txt = 'Hola Luna Chic! Soy ' + nombre + '. Quería consultar precio y talles de:\n' + lista.map(id => '- ' + textoDe(prods[id])).join('\n');
+    const acl = $('#aclara').value.trim(); if (acl) txt += '\n\n' + acl;
+    copiar(txt);
+    avisar('Copiamos tu consulta. Pegala en el chat de WhatsApp.');
+    window.open(WA, '_blank', 'noopener');
+  });
+  $('#nombre').addEventListener('input', () => $('#c-nombre').classList.remove('mal'));
+  pintarLista();
+
+  /* ---------- looks ---------- */
+  const LOOKS = {1: ['top-volados', 'short-animal'], 2: ['remera-rayada', 'short-jean']};
+  let lookAct = '1';
+  function pintarLook(n) {
+    lookAct = n;
+    $$('.look-foto').forEach(f => f.classList.toggle('on', f.dataset.look === n));
+    $$('[data-ver-look]').forEach(b => b.setAttribute('aria-pressed', b.dataset.verLook === n));
+    const ul = $('#piezas'); ul.innerHTML = '';
+    LOOKS[n].forEach(id => {
+      const p = prods[id], li = document.createElement('li'); li.className = 'pieza'; li.dataset.id = id;
+      li.innerHTML = '<img src="' + p.img + '" alt="" width="92" height="115" loading="lazy"><div><h3></h3><p></p><div class="prod-acc">' +
+        '<a class="btn btn-tinta btn-consultar" href="' + WA + '" target="_blank" rel="noopener" data-consultar><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Consultar</a>' +
+        '<button class="btn-sumar" type="button" data-sumar aria-label="Sumar a tu lista"><i class="ph ph-handbag" aria-hidden="true"></i><i class="ph ph-check" aria-hidden="true"></i></button></div></div>';
+      $('h3', li).textContent = p.nombre; $('p', li).textContent = p.det;
+      ul.appendChild(li);
+    });
+    pintarLista();
+  }
+  $$('[data-ver-look]').forEach(b => b.addEventListener('click', () => pintarLook(b.dataset.verLook)));
+  $$('.pin').forEach(pin => pin.addEventListener('click', () => {
+    $$('.pin').forEach(x => x.classList.toggle('on', x === pin));
+    $$('.pieza').forEach(x => x.classList.toggle('on', x.dataset.id === pin.dataset.pieza));
+    const el = $('.pieza.on');
+    if (el && window.innerWidth < 900) {
+      if (window.lenis) window.lenis.scrollTo(el, {offset: -120}); else el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+    }
+  }));
+  pintarLook('1');
+
+  /* ---------- menú del celular ---------- */
+  const burger = $('.burger'), menu = $('#menu');
+  function menuAbierto(v) { menu.classList.toggle('open', v); burger.setAttribute('aria-expanded', v); burger.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú'); }
+  burger.addEventListener('click', () => menuAbierto(!menu.classList.contains('open')));
+
+  /* ---------- anclas con scroll suave ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const dest = a.getAttribute('href') === '#inicio' ? document.body : $(a.getAttribute('href')); if (!dest) return;
+    e.preventDefault(); menuAbierto(false);
+    if (window.lenis) window.lenis.scrollTo(dest === document.body ? 0 : dest, {offset: -84});
+    else (dest === document.body ? window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}) : dest.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}));
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+
+  /* ---------- encabezado: se esconde al bajar y vuelve al subir ---------- */
+  const hdr = $('#hdr'), navLinks = $$('.nav a');
+  let yPrev = window.scrollY, acum = 0, pend = false, activo;
+  function setOculto(v) { if (v && menu.classList.contains('open')) return; hdr.classList.toggle('oculto', v); }
+  function alScroll() {
+    pend = false;
+    const y = Math.max(0, window.scrollY), d = y - yPrev; yPrev = y;
+    hdr.classList.toggle('solid', y > 24);
+    if (y < 140) { acum = 0; setOculto(false); }
+    else if (d !== 0) {
+      acum = (Math.sign(d) === Math.sign(acum)) ? acum + d : d;
+      if (acum > 28) { setOculto(true); menuAbierto(false); } else if (acum < -14) setOculto(false);
+    }
+    const linea = window.innerHeight * .35; let act = null;
+    navLinks.forEach(a => { const el = $(a.getAttribute('href')); if (!el) return; const r = el.getBoundingClientRect(); if (r.top <= linea && r.bottom > linea) act = a; });
+    if (act !== activo) { activo = act; navLinks.forEach(l => l.classList.toggle('on', l === act)); }
+  }
+  window.addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alScroll); } }, {passive: true});
+  hdr.addEventListener('focusin', () => setOculto(false));
+  alScroll();
+
+  /* ---------- scroll suave con Lenis ---------- */
+  window.addEventListener('DOMContentLoaded', () => {
+    if (reduce || typeof Lenis === 'undefined') return;
+    window.lenis = new Lenis({lerp: 0.09, autoRaf: true});
+  });
+})();
+</script>
+</body>
+</html>
