@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabañas Rincón Azul | San Rafael, Mendoza</title>
+<meta name="description" content="Siete cabañas con cocina propia, pileta y parque en San Rafael, Mendoza. Se puede venir con mascotas. Elegí tus fechas y consultá por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#bfe0f7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Cabañas Rincón Azul">
+<meta property="og:title" content="Cabañas Rincón Azul | San Rafael, Mendoza">
+<meta property="og:description" content="Siete cabañas, una pileta y todo el cielo de San Rafael. Elegí tus fechas y consultá por WhatsApp.">
+<meta property="og:url" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/cabanas-rincon-azul/">
+<meta property="og:image" content="https://digiovambattistafranco14-sketch.github.io/zek-demos/cabanas-rincon-azul/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/pileta.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/pileta-cel.webp" media="(max-width:760px)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#fechas">Ir a consultar fechas</a>
+
+<header class="cab" id="cab">
+  <a class="cab-logo" href="#inicio" aria-label="Cabañas Rincón Azul, ir al inicio"><img src="img/logo.svg" alt="" width="132" height="54"></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#dia">Un día acá</a>
+    <a href="#cabanas">Cabañas</a>
+    <a href="#parque">Parque y pileta</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="btn btn-azul cab-cta" href="#fechas">Consultar fechas</a>
+  <button class="cab-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu" inert>
+  <nav aria-label="Menú">
+    <a href="#dia">Un día acá</a>
+    <a href="#cabanas">Cabañas</a>
+    <a href="#parque">Parque y pileta</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="btn btn-blanco" href="#fechas">Consultar fechas</a>
+</div>
+
+<main>
+  <!-- La foto vive adentro de la línea de montañas de su logo -->
+  <section class="hero" id="inicio">
+    <div class="hero-txt">
+      <h1>Siete cabañas, una pileta y todo el cielo de San Rafael</h1>
+      <p>Un lugar tranquilo sobre la ruta a Valle Grande. Venite en familia, con amigos o con el perro.</p>
+      <div class="hero-btns">
+        <a class="btn btn-azul" href="#fechas">Consultar fechas</a>
+        <a class="btn btn-claro" href="#cabanas">Ver las cabañas</a>
+      </div>
+    </div>
+    <div class="hero-monte">
+      <svg class="hero-linea" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0,190 C120,170 230,90 330,30 C350,16 375,14 392,28 C440,66 480,120 545,128 C590,132 620,70 668,62 C720,56 745,110 800,134 C840,150 870,100 915,96 C965,94 1000,140 1060,158 C1110,172 1160,180 1200,186"/></svg>
+      <svg class="hero-ave" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 7C6 1 12 1 17 9 23 2 31 1 40 5 31 6 24 9 18 17 13 9 7 7 0 7Z"/></svg>
+      <picture class="hero-foto">
+        <source media="(max-width:760px)" srcset="img/pileta-cel.webp">
+        <img src="img/pileta.webp" width="2400" height="1080" alt="La pileta de Rincón Azul, con reposeras y sombrillas de paja, vista desde la baranda de troncos" fetchpriority="high">
+      </picture>
+    </div>
+  </section>
+
+  <!-- Un día: el cielo cambia con el scroll -->
+  <section class="dia" id="dia" aria-labelledby="dia-t">
+    <h2 class="sr" id="dia-t">Un día en Rincón Azul</h2>
+    <div class="dia-escena" id="escena">
+      <div class="dia-estrellas" aria-hidden="true"></div>
+      <div class="dia-sol" aria-hidden="true"></div>
+      <div class="dia-luna" aria-hidden="true"></div>
+      <svg class="dia-sierra" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 C90,110 170,60 250,66 C330,72 360,118 440,112 C540,104 600,20 690,12 C780,6 830,92 910,98 C990,102 1060,44 1120,40 C1160,38 1180,50 1200,58 L1200,200 L0,200Z"/></svg>
+      <svg class="dia-suelo" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,190 C120,170 230,90 330,30 C350,16 375,14 392,28 C440,66 480,120 545,128 C590,132 620,70 668,62 C720,56 745,110 800,134 C840,150 870,100 915,96 C965,94 1000,140 1060,158 C1110,172 1160,180 1200,186 L1200,201 L0,201Z"/></svg>
+      <svg class="dia-luces" id="luces" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+      <div class="dia-in">
+        <div class="dia-txts">
+          <article class="dia-txt"><h3>Mate y fruta para arrancar</h3><p>Una mesa de madera, el mate listo y nadie apurado. Así empieza la mañana.</p></article>
+          <article class="dia-txt"><h3>Al mediodía, a la pileta</h3><p>Reposeras, sombrillas de paja y agua bien azul.</p></article>
+          <article class="dia-txt"><h3>La tarde es del sauce</h3><p>Sombra, mesas bajo la pérgola y todo el pasto para los chicos.</p></article>
+          <article class="dia-txt claro"><h3>El cielo se pone violeta</h3><p>Desde el parque se ve entero. Conviene tener el celular a mano.</p></article>
+          <article class="dia-txt claro"><h3>Y se prenden las luces</h3><p>La cena es afuera, en la pérgola.</p></article>
+        </div>
+        <div class="dia-marco">
+          <img src="img/mate.webp" alt="Mate y un plato de fruta sobre una mesa de madera" style="object-position:50% 60%">
+          <img src="img/pileta2.webp" alt="La pileta con sombrillas de paja y reposeras" loading="lazy" style="object-position:62% 50%">
+          <img src="img/sauce.webp" alt="El sauce con la rueda de carro y la pérgola" loading="lazy" style="object-position:70% 50%">
+          <img src="img/atardecer.webp" alt="Cielo violeta sobre el parque y las cabañas" loading="lazy" style="object-position:40% 50%">
+          <img src="img/noche.webp" alt="Una cena bajo la pérgola con las lamparitas prendidas" loading="lazy" style="object-position:72% 60%">
+        </div>
+      </div>
+      <div class="dia-nav" role="group" aria-label="Momentos del día">
+        <span class="dia-ind" aria-hidden="true"></span>
+        <button type="button">Mañana</button><button type="button">Mediodía</button><button type="button">Tarde</button><button type="button">Atardecer</button><button type="button">Noche</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabs" id="cabanas" aria-labelledby="cabs-t">
+    <div class="cabs-cab">
+      <h2 id="cabs-t">Dos tamaños de cabaña, las dos con cocina propia</h2>
+      <p>Todas están en planta baja y tienen baño privado, aire acondicionado y patio. Lo que cambia es el espacio.</p>
+    </div>
+    <div class="cabs-grid">
+      <article class="cabana" data-tipo="mono">
+        <div class="galeria" data-galeria aria-label="Fotos del monoambiente">
+          <div class="galeria-pista" tabindex="0">
+            <img src="img/mono1.webp" alt="Monoambiente con cucheta, cama matrimonial y mesa" width="1200" height="800" loading="lazy">
+            <img src="img/mono3.webp" alt="Monoambiente visto desde la cocina" width="1200" height="800" loading="lazy">
+            <img src="img/mono2.webp" alt="Mesa con heladera y ventana" width="1200" height="800" loading="lazy">
+            <img src="img/mono4.webp" alt="Cocina de un monoambiente con paredes amarillas" width="1200" height="800" loading="lazy">
+          </div>
+        </div>
+        <div class="cabana-txt">
+          <h3>Monoambiente</h3>
+          <p class="m2">30 m²</p>
+          <p>Todo en un ambiente: cama matrimonial, cucheta, mesa y cocina. Hay cinco, y dos miran a la pileta.</p>
+          <button class="btn btn-claro" type="button" data-elegir="mono">Consultar este</button>
+        </div>
+      </article>
+      <article class="cabana" data-tipo="bungalow">
+        <div class="galeria" data-galeria aria-label="Fotos del bungalow">
+          <div class="galeria-pista" tabindex="0">
+            <img src="img/bung1.webp" alt="Cocina y mesa redonda del bungalow" width="1200" height="800" loading="lazy">
+            <img src="img/bung4.webp" alt="Cocina del bungalow con techo de madera" width="1200" height="800" loading="lazy">
+            <img src="img/bung2.webp" alt="Dormitorio con cama matrimonial" width="1200" height="800" loading="lazy">
+            <img src="img/bung3.webp" alt="Dormitorio con cuchetas de madera" width="1200" height="800" loading="lazy">
+          </div>
+        </div>
+        <div class="cabana-txt">
+          <h3>Bungalow</h3>
+          <p class="m2">54 m²</p>
+          <p>Dos dormitorios separados, uno con cama matrimonial y otro con cuchetas, más cocina y una mesa grande para comer todos juntos. Hay dos.</p>
+          <button class="btn btn-claro" type="button" data-elegir="bungalow">Consultar este</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="parque" id="parque" aria-labelledby="parque-t">
+    <div class="parque-cab">
+      <h2 id="parque-t">Y afuera, el parque</h2>
+      <div class="flechas"><button type="button" id="antes" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="despues" aria-label="Más fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="tira" id="tira" tabindex="0" aria-label="Fotos del parque, para deslizar">
+      <figure><img src="img/parque.webp" alt="" width="1600" height="720" loading="lazy"><figcaption>Pasto de sobra entre las cabañas y la pileta</figcaption></figure>
+      <figure><img src="img/frente.webp" alt="" width="1500" height="1000" loading="lazy"><figcaption>La galería, con su ventana redonda</figcaption></figure>
+      <figure><img src="img/salon.webp" alt="" width="1600" height="1200" loading="lazy"><figcaption>El salón, con techo de troncos y lámparas de rueda de carro</figcaption></figure>
+      <figure><img src="img/galeria2.webp" alt="" width="1600" height="720" loading="lazy"><figcaption>De la galería a la pileta hay unos pasos</figcaption></figure>
+      <figure><img src="img/flor.webp" alt="" width="1300" height="1300" loading="lazy"><figcaption>La pérgola y el sauce</figcaption></figure>
+      <figure><img src="img/noche-cab.webp" alt="" width="1400" height="924" loading="lazy"><figcaption>Una cabaña, ya de noche</figcaption></figure>
+    </div>
+    <p class="incluye">La estadía incluye pileta de temporada, parrilla individual, Wi&#8209;Fi, TV por cable y estacionamiento adentro del predio. Tu mascota también es bienvenida.</p>
+  </section>
+
+  <section class="llegar" id="llegar" aria-labelledby="llegar-t">
+    <div class="llegar-txt">
+      <h2 id="llegar-t">Sobre la ruta que va a Valle Grande</h2>
+      <p class="dir">Ruta Provincial 173, km 15,7<br>San Rafael, Mendoza</p>
+      <p>Lejos del centro, en una zona tranquila, y de camino al Cañón del Atuel.</p>
+      <dl>
+        <div><dt>Entrada</dt><dd>de 14 a 17 h</dd></div>
+        <div><dt>Salida</dt><dd>hasta las 10 h</dd></div>
+        <div><dt>En Google</dt><dd>4,5 de 5</dd></div>
+      </dl>
+      <a class="btn btn-azul" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caba%C3%B1as+Rinc%C3%B3n+Azul%2C+San+Rafael%2C+Mendoza" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="mapa"><iframe title="Mapa de Cabañas Rincón Azul" src="https://maps.google.com/maps?q=-34.7373837,-68.3859984&amp;z=13&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+
+  <section class="fechas" id="fechas" aria-labelledby="fechas-t">
+    <div class="fechas-cab">
+      <h2 id="fechas-t">¿Cuándo venís?</h2>
+      <p>Marcá tus fechas y te armamos el mensaje. Por WhatsApp te confirman si hay lugar y cuánto sale.</p>
+    </div>
+    <div class="fechas-grid">
+      <div class="cal" id="cal">
+        <div class="cal-cab">
+          <button type="button" id="calAntes" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p id="calRes" aria-live="polite">Elegí el día de llegada</p>
+          <button type="button" id="calDespues" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal-meses" id="calMeses"></div>
+        <button class="cal-borrar" type="button" id="calBorrar" hidden>Borrar fechas</button>
+      </div>
+      <form class="datos" id="datos">
+        <div class="cont"><span id="l-ad">Adultos</span><div class="paso"><button type="button" data-paso="adultos,-1" aria-label="Un adulto menos">−</button><output id="adultos" aria-labelledby="l-ad">2</output><button type="button" data-paso="adultos,1" aria-label="Un adulto más">+</button></div></div>
+        <div class="cont"><span id="l-me">Menores</span><div class="paso"><button type="button" data-paso="menores,-1" aria-label="Un menor menos">−</button><output id="menores" aria-labelledby="l-me">0</output><button type="button" data-paso="menores,1" aria-label="Un menor más">+</button></div></div>
+        <label class="cont"><span>Vamos con mascota</span><input class="llave" type="checkbox" id="mascota" role="switch"></label>
+        <fieldset><legend>¿Qué cabaña te gusta?</legend>
+          <div class="tipos">
+            <label><input type="radio" name="tipo" value="" checked><span>Cualquiera</span></label>
+            <label><input type="radio" name="tipo" value="mono"><span>Monoambiente</span></label>
+            <label><input type="radio" name="tipo" value="bungalow"><span>Bungalow</span></label>
+          </div>
+        </fieldset>
+        <div class="chat"><p id="mensaje"></p></div>
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="img/logo-blanco.svg" alt="Cabañas Rincón Azul" width="220" height="112" loading="lazy">
+  <div class="pie-links">
+    <a href="https://wa.me/5492604331776" target="_blank" rel="noopener">WhatsApp 260 433-1776</a>
+    <a href="https://www.instagram.com/cabanasrinconazul/" target="_blank" rel="noopener">@cabanasrinconazul</a>
+    <span>Ruta Provincial 173, km 15,7, San Rafael</span>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5492604331776?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20las%20caba%C3%B1as" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 256 256"><path fill="currentColor" d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol></svg>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="sitio.js" defer></script>
+</body>
+</html>
