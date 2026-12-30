@@ -25,8 +25,13 @@
 <link rel="preload" as="image" href="video/portada-v.jpg" media="(max-width:860px)">
 <link rel="preload" as="image" href="video/portada-h.jpg" media="(min-width:860.1px)">
 <link rel="stylesheet" href="estilos.css">
+<script>
+  // la entrada se ve una vez por visita, y no si se llega directo a una sección
+  try { if (location.hash.length > 1 || sessionStorage.getItem('nieto-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sin-intro'); else sessionStorage.setItem('nieto-intro', '1'); } catch (e) {}
+</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><img src="img/intro.webp" alt="" width="520" height="520" fetchpriority="high" onload="this.parentNode.classList.add('va')"></div>
 <header class="cab" id="cab">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="El nieto de Rogelio, inicio"><img src="img/logo.webp" alt="" width="40" height="40">El nieto de Rogelio</a>
@@ -53,7 +58,6 @@
       <picture><source media="(max-width:860px)" srcset="video/portada-v.jpg"><img src="video/portada-h.jpg" alt=""></picture>
       <video muted loop playsinline preload="metadata" id="videoHero"></video>
     </div>
-    <div class="escarcha" aria-hidden="true"></div>
     <div class="wrap">
       <h1 class="ancha">Freezer lleno, <span>corazón contento.<svg viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 15C150 5 400 3 596 9"/></svg></span></h1>
       <p>Pizzas y chipá artesanales, listos para hornear. Pedí por WhatsApp y retirá en Donado 695.</p>

@@ -40,7 +40,7 @@
 
   document.body.insertAdjacentHTML('beforeend',
     '<a class="dm' + (WA ? '' : ' ig') + '" href="' + CANAL.url + '" target="_blank" rel="noopener" aria-label="Escribinos por ' + CANAL.nombre + '">' + icono(CANAL.ico) + '</a>' +
-    '<button class="barra" id="barra">' + icono('i-bolsa') + '<span id="barraTxt">Ver pedido (0)</span></button>' +
+    '<button class="barra" id="barra"><span class="mini"><img id="barraImg" alt="" width="52" height="52"><span class="badge" id="barraN"></span></span><span><b id="barraTit"></b><small id="barraTxt"></small></span><span class="ver">Ver mi pedido</span></button>' +
     '<div class="velo" id="velo"></div>' +
     '<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" data-lenis-prevent>' +
       '<div class="panel-cab"><h2 id="panelT">Tu pedido</h2><button class="cerrar" id="cerrar" aria-label="Cerrar el pedido">' + icono('i-x') + '</button></div>' +
@@ -115,7 +115,7 @@
 
   // ---------- carrito ----------
   var items = $('items'), form = $('form'), badge = $('badge'), botPedido = $('abrirPedido');
-  function pintar(cambio) {
+  function pintar(cambio, agregado) {
     document.querySelectorAll('[data-ctrl]').forEach(function (el) {
       var id = el.getAttribute('data-ctrl'), tenia = el.querySelector('.contador') !== null, tiene = (pedido[id] || 0) > 0;
       if (tenia && tiene) el.querySelector('output').textContent = pedido[id];
@@ -131,8 +131,16 @@
     $('total').hidden = !suma;
     $('total').innerHTML = '<span>' + (faltan ? 'Total parcial, falta confirmar precios' : 'Total') + '</span><b>' + plata(suma) + '</b>';
     document.body.classList.toggle('con-pedido', n > 0);
-    badge.textContent = n; badge.hidden = !n; botPedido.setAttribute('aria-label', 'Ver tu pedido, ' + n + (n === 1 ? ' producto' : ' productos')); $('barraTxt').textContent = 'Ver pedido (' + n + ')';
-    if (cambio) mostrarCab();
+    badge.textContent = n; badge.hidden = !n; botPedido.setAttribute('aria-label', 'Ver tu pedido, ' + n + (n === 1 ? ' producto' : ' productos'));
+    if (n) {
+      var ult = agregado || ids[ids.length - 1];
+      $('barraImg').src = foto(porId[ult].img);
+      $('barraTit').innerHTML = agregado ? '<i>Agregaste </i>' + esc(porId[agregado].nombre) : 'Tu pedido';
+      $('barraN').textContent = n;
+      $('barraTxt').innerHTML = suma && !faltan ? '<i>Total </i>' + plata(suma) : n + (n === 1 ? ' producto' : ' productos');
+      $('barra').classList.remove('late');
+      if (agregado) { void $('barra').offsetWidth; $('barra').classList.add('late'); }
+    }
     if (cambio && !quieto) { botPedido.classList.remove('salta'); void botPedido.offsetWidth; botPedido.classList.add('salta'); }
     armarLink(suma, faltan);
   }
@@ -154,7 +162,7 @@
     var caja = e.target.closest('[data-ctrl]'), enPanel = e.target.closest('#items');
     pedido[sku] = (pedido[sku] || 0) + (mas ? 1 : -1);
     if (pedido[sku] <= 0) delete pedido[sku];
-    guardar(); pintar(true);
+    guardar(); pintar(true, mas ? sku : null);
     if (mas && caja) volar(caja.closest('[data-prod]').querySelector('img'));
     $('listo').classList.remove('ver');
     // el botón tocado se vuelve a dibujar: el foco no se pierde
@@ -165,13 +173,12 @@
   // la foto viaja al pedido: confirma que se agregó, dura medio segundo
   function volar(img) {
     if (quieto || !img.animate) return;
-    var a = img.getBoundingClientRect(), barra = $('barra'), dest = barra.offsetParent !== null || getComputedStyle(barra).display !== 'none' ? barra : botPedido, b = dest.getBoundingClientRect();
-    // la cabecera puede estar entrando: se apunta a donde va a quedar
-    var bTop = dest === botPedido ? b.top - cab.getBoundingClientRect().top : b.top;
+    // va a la foto de la tarjeta. offset* da el lugar final aunque la tarjeta todavía esté subiendo
+    var a = img.getBoundingClientRect(), barra = $('barra'), bx = barra.getBoundingClientRect().left + 36, by = barra.offsetTop + barra.offsetHeight / 2;
     var t = Math.min(a.width, 170), c = img.cloneNode(); c.className = 'vuela'; c.alt = ''; c.removeAttribute('loading');
     c.style.cssText = 'width:' + t + 'px;height:' + t + 'px;left:' + (a.left + a.width / 2 - t / 2) + 'px;top:' + (a.top + a.height / 2 - t / 2) + 'px';
     document.body.appendChild(c);
-    c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (bTop + b.height / 2 - a.top - a.height / 2) + 'px) rotate(200deg) scale(.14)', opacity: .5 }],
+    c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (bx - a.left - a.width / 2) + 'px,' + (by - a.top - a.height / 2) + 'px) rotate(200deg) scale(' + 52 / t + ')', opacity: .6 }],
       { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () { c.remove(); };
   }
 
@@ -267,21 +274,17 @@
   // ---------- portada ----------
   var video = $('videoHero');
   if (video) {
-    var hero = video.closest('.hero'), deshelar = function () { hero.classList.add('deshelada'); };
-    setTimeout(deshelar, 2500);
-    if (quieto) deshelar();
-    else {
+    if (!quieto) {
       video.muted = true;
       video.src = 'video/portada-' + (window.matchMedia('(max-width:860px)').matches ? 'v' : 'h') + '.mp4';
-      video.addEventListener('playing', deshelar, { once: true });
       // el video solo corre mientras se ve la portada
       new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { var pr = video.play(); if (pr) pr.catch(deshelar); } else video.pause();
-      }).observe(hero);
+        if (en[0].isIntersecting) { var pr = video.play(); if (pr) pr.catch(function () {}); } else video.pause();
+      }).observe(video.closest('.hero'));
     }
-    var esc1 = hero.querySelector('.escarcha');
-    esc1.addEventListener('animationend', function () { esc1.remove(); });
   }
+  // si la foto de la entrada tarda, se abre igual
+  setTimeout(function () { $('intro').classList.add('va'); }, 1500);
 
   // en el celular, el WhatsApp flotante no tapa los botones de agregar ni el de la reserva
   var viendo = {}, ioM = new IntersectionObserver(function (en) {

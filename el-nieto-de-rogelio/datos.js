@@ -33,12 +33,12 @@ window.NIETO = {
   // color: el del nombre en su etiqueta.
   // precio: número sin puntos (ej.: 12500). Con null dice "Consultá el precio".
   productos: [
-    { id: 'especial', cat: 'pizzas', color: '#C8D25A', nombre: 'Especial', desc: 'Salsa, jamón, mozzarella, morrones y aceitunas.', precio: null, img: 'pizza-especial', recorte: 'recorte-especial' },
-    { id: 'mozzarella', cat: 'pizzas', color: '#F0B238', nombre: 'Mozzarella', desc: 'Salsa, mozzarella y aceitunas.', precio: null, img: 'pizza-mozzarella', recorte: 'recorte-mozzarella' },
-    { id: 'pepperoni', cat: 'pizzas', color: '#FF5A4A', nombre: 'Pepperoni', desc: 'Salsa, mozzarella, pepperoni y aceitunas.', precio: null, img: 'pizza-pepperoni', recorte: 'recorte-pepperoni' },
-    { id: 'cuatro-quesos', cat: 'pizzas', color: '#74B3F0', nombre: 'Cuatro quesos', desc: 'Salsa, mozzarella, provolone, roquefort, sardo y aceitunas.', precio: null, img: 'pizza-cuatro-quesos', recorte: 'recorte-cuatro-quesos' },
-    { id: 'panceta', cat: 'pizzas', color: '#DB97E6', nombre: 'Panceta', desc: 'Salsa, mozzarella, panceta ahumada y aceitunas.', precio: null, img: 'pizza-panceta', recorte: 'recorte-panceta' },
-    { id: 'fugazzeta', cat: 'pizzas', color: '#F8DC58', nombre: 'Fugazzeta', desc: 'Salsa, mozzarella, cebolla dorada y aceitunas.', precio: null, img: 'pizza-fugazzeta', recorte: 'recorte-fugazzeta' },
+    { id: 'especial', cat: 'pizzas', color: '#C8D25A', nombre: 'Especial', desc: 'Salsa, jamón, mozzarella, morrones y aceitunas.', precio: 21900, img: 'pizza-especial', recorte: 'recorte-especial' },
+    { id: 'mozzarella', cat: 'pizzas', color: '#F0B238', nombre: 'Mozzarella', desc: 'Salsa, mozzarella y aceitunas.', precio: 17000, img: 'pizza-mozzarella', recorte: 'recorte-mozzarella' },
+    { id: 'pepperoni', cat: 'pizzas', color: '#FF5A4A', nombre: 'Pepperoni', desc: 'Salsa, mozzarella, pepperoni y aceitunas.', precio: 21900, img: 'pizza-pepperoni', recorte: 'recorte-pepperoni' },
+    { id: 'cuatro-quesos', cat: 'pizzas', color: '#74B3F0', nombre: 'Cuatro quesos', desc: 'Salsa, mozzarella, provolone, roquefort, sardo y aceitunas.', precio: 21900, img: 'pizza-cuatro-quesos', recorte: 'recorte-cuatro-quesos' },
+    { id: 'panceta', cat: 'pizzas', color: '#DB97E6', nombre: 'Panceta', desc: 'Salsa, mozzarella, panceta ahumada y aceitunas.', precio: 21900, img: 'pizza-panceta', recorte: 'recorte-panceta' },
+    { id: 'fugazzeta', cat: 'pizzas', color: '#F8DC58', nombre: 'Fugazzeta', desc: 'Salsa, mozzarella, cebolla dorada y aceitunas.', precio: 20900, img: 'pizza-fugazzeta', recorte: 'recorte-fugazzeta' },
 
     { id: 'chipa-clasico', cat: 'chipa', color: '#F5A63A', nombre: 'Chipá clásico', desc: 'Extra grande, extra queso.', variantes: [
       { id: 'chipa-clasico-6', unidades: 6, gramos: 240, precio: null, img: 'chipa-clasico-6' },

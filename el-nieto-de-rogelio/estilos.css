@@ -92,14 +92,23 @@ h2.ancha{font-size:clamp(30px, 3.9vw, 54px)}
 .hero p{font-size:clamp(17px, 1.5vw, 21px);max-width:36ch;margin:0 0 30px}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .hero .ctas a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-color:rgba(255,254,251,.5)}
-@property --deshielo{syntax:"<percentage>";inherits:false;initial-value:-25%}
-.escarcha{position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:rgba(234,241,243,.24);
-  -webkit-backdrop-filter:blur(18px) saturate(.55) brightness(1.12);backdrop-filter:blur(18px) saturate(.55) brightness(1.12);
-  -webkit-mask-image:radial-gradient(circle at 66% 46%, transparent var(--deshielo), #000 calc(var(--deshielo) + 22%));
-  mask-image:radial-gradient(circle at 66% 46%, transparent var(--deshielo), #000 calc(var(--deshielo) + 22%));
-  animation:deshielo 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;animation-play-state:paused}
-.hero.deshelada .escarcha{animation-play-state:running}
-@keyframes deshielo{to{--deshielo:130%}}
+
+/* ---------- entrada: la pizza llega rodando y abre la web. Dura 1,3 s y no frena los toques ---------- */
+@property --hueco{syntax:"<length>";inherits:false;initial-value:0px}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:var(--naranja);
+  -webkit-mask-image:radial-gradient(circle, transparent var(--hueco), #000 calc(var(--hueco) + 1px));mask-image:radial-gradient(circle, transparent var(--hueco), #000 calc(var(--hueco) + 1px))}
+.intro img{width:min(58vw, 340px);height:auto;transform:translateX(-100vw) rotate(-420deg)}
+.intro.va{animation:abre .55s cubic-bezier(.7,0,.3,1) .75s forwards}
+.intro.va img{animation:llega .7s cubic-bezier(.25,.6,.3,1) forwards, sale .3s ease-in .75s forwards}
+@keyframes llega{to{transform:none}}
+@keyframes sale{to{transform:scale(1.35);opacity:0}}
+@keyframes abre{to{--hueco:120vmax;visibility:hidden}}
+html:not(.sin-intro) .hero .wrap > *{animation:sube .6s var(--ease-out) 1s backwards}
+html:not(.sin-intro) .hero .wrap > :nth-child(2){animation-delay:1.07s}
+html:not(.sin-intro) .hero .wrap > :nth-child(3){animation-delay:1.14s}
+html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
+@keyframes sube{from{transform:translateY(34px);opacity:0}}
+.sin-intro .intro{display:none}
 
 /* ---------- pizzas: las seis a la vista ---------- */
 .pizzas{padding:64px 0 96px}
@@ -212,14 +221,34 @@ footer{background:var(--carbon);color:var(--papel);padding:84px 0 56px}
 @media (hover:hover) and (pointer:fine){.dm:hover{transform:scale(1.07)}}
 
 /* ---------- carrito ---------- */
-.barra{display:none}
+/* tarjeta "Ver mi pedido": aparece al agregar y queda mientras haya algo */
+.barra{position:fixed;left:50%;bottom:max(20px, env(safe-area-inset-bottom));z-index:60;width:min(470px, 100% - 24px);margin:0;translate:-50% 0;padding:10px;border:0;border-radius:var(--r);
+  background:var(--papel);color:var(--carbon);display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;cursor:pointer;
+  box-shadow:0 0 0 2px var(--carbon), 0 22px 44px -12px rgba(31,20,5,.6);
+  transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .3s ease-in, visibility 0s .3s}
+body.con-pedido .barra{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
+.barra img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--naranja)}
+.barra .mini{position:relative}
+.barra .badge{position:absolute;top:-6px;right:-7px;box-shadow:0 0 0 2px var(--papel)}
+.barra b,.barra small{display:block;line-height:1.2}
+.barra i{font-style:normal}
+.barra small{white-space:nowrap}
+.barra b{font-size:16px;font-weight:700}
+.barra small{font-size:15px;color:var(--gris);font-variant-numeric:tabular-nums}
+.barra .ver{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:var(--naranja);font-weight:800;font-size:16px;white-space:nowrap;transition:background-color .2s ease, color .2s ease}
+.barra:active .ver{scale:.96}
+@media (hover:hover) and (pointer:fine){.barra:hover .ver{background:var(--carbon);color:var(--papel)}}
+.barra.late .ver{animation:late .5s var(--ease-out) .42s}
+@keyframes late{40%{transform:scale(1.1)}}
 @media (max-width:720px){
-  .barra{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:60;height:58px;border-radius:999px;border:0;
-    background:var(--papel);color:var(--carbon);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;cursor:pointer;
-    box-shadow:0 0 0 2px var(--carbon), 0 14px 30px -8px rgba(31,20,5,.7);
-    opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .22s var(--ease-out), transform .22s var(--ease-out)}
-  body.con-pedido .barra{opacity:1;transform:none;pointer-events:auto}
+  .barra{bottom:max(12px, env(safe-area-inset-bottom))}
+  .barra i{display:none}
   body.con-pedido .dm,body.en-menu .dm{opacity:0;pointer-events:none;visibility:hidden}
+}
+@media (max-width:380px){
+  .barra{grid-template-columns:44px minmax(0,1fr) auto;gap:9px}
+  .barra img{width:44px;height:44px}
+  .barra .ver{padding:0 14px;font-size:15px}
 }
 .velo{position:fixed;inset:0;z-index:70;background:rgba(31,28,25,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .velo.abierto{opacity:1;pointer-events:auto}
@@ -277,7 +306,7 @@ html.lenis,html.lenis body{height:auto}
 .items .contador{--c:var(--carbon);--c-texto:var(--papel);height:42px}
 .items .contador button{width:40px;height:42px}
 .total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;color:var(--carbon);margin:0}
-.total b{font-size:22px;font-variant-numeric:tabular-nums}
+.total b{white-space:nowrap;font-size:22px;font-variant-numeric:tabular-nums}
 
 @media (max-width:1080px){
   .pizzas-lista{gap:36px 24px}
@@ -285,6 +314,12 @@ html.lenis,html.lenis body{height:auto}
   .pizza > img{left:-62px;width:176px;height:176px;margin-top:-88px}
   .chipas-lista{grid-template-columns:1fr 1fr}
   .chipa .foto{aspect-ratio:1}
+}
+@media (min-width:861px) and (max-width:1000px){
+  .pizza .precio.hay{font-size:20px}
+  .pizza .sumar{width:46px;padding:0;justify-content:center}
+  .pizza .sumar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pizza .contador button{width:35px}
 }
 @media (max-width:860px){
   .wrap{width:calc(100% - 32px)}
@@ -299,7 +334,7 @@ html.lenis,html.lenis body{height:auto}
   .hero-fondo::after{background:linear-gradient(rgba(18,14,10,.6),rgba(18,14,10,.5) 40%,rgba(18,14,10,.88))}
   .pizzas{padding:44px 0 72px}
   .sec-cab{margin-bottom:34px}
-  .pizzas-lista{grid-template-columns:1fr;gap:22px}
+  .pizzas-lista{grid-template-columns:minmax(0,1fr);gap:22px}
   .chipas,.eventos,.quien,.donde{padding:72px 0}
   .eventos .wrap{grid-template:none / minmax(0,1fr)}
   .ev-form{grid-column:auto;grid-row:auto;margin-top:28px;padding:24px 20px}
@@ -320,7 +355,8 @@ html.lenis,html.lenis body{height:auto}
   .pizza .sumar,.chipa .sumar{width:46px;padding:0;justify-content:center}
   .pizza .sumar span,.chipa .sumar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .precio{font-size:14.5px}
-  .chipas-lista{grid-template-columns:1fr;gap:14px}
+  .precio.hay{font-size:21px}
+  .chipas-lista{grid-template-columns:minmax(0,1fr);gap:14px}
   .chipa{display:grid;grid-template-columns:122px minmax(0,1fr)}
   .chipa .foto{aspect-ratio:auto;height:100%}
   .chipa .foto img{position:relative;object-fit:cover}
@@ -331,9 +367,22 @@ html.lenis,html.lenis body{height:auto}
   .ev-dos input{padding-inline:11px}
   .contador button{width:40px}
 }
+@media (max-width:400px){
+  .pizza{margin-left:30px;padding:15px 12px 13px 94px}
+  .pizza > img{left:-30px;width:122px;height:122px;margin-top:-61px}
+  .pizza .pie{gap:8px;flex-wrap:wrap}
+  .pizza .precio.hay{font-size:19px}
+  .pizza .contador button{width:37px}
+}
+@media (max-width:340px){
+  .pizza .precio.hay{font-size:18px}
+  .pizza .contador button{width:31px}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .hero video,.escarcha{display:none}
+  .hero video,.intro{display:none}
+  .barra,body.con-pedido .barra{transition:none}
+  .barra.late .ver{animation:none}
   .hero h1 svg{animation:none;clip-path:none}
   .por-entrar .pizza > img,.entran .pizza > img{animation:none;transform:none;opacity:1}
   .salta{animation:none}
