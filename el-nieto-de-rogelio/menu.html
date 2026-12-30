@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú | El nieto de Rogelio, Bahía Blanca</title>
+<meta name="description" content="Todas las pizzas y los chipá de El nieto de Rogelio: especial, mozzarella, pepperoni, cuatro quesos, panceta, fugazzeta y más. Armá tu pedido.">
+<link rel="canonical" href="https://elnietoderogelio.vercel.app/menu.html">
+<meta name="theme-color" content="#EE8A12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="El nieto de Rogelio">
+<meta property="og:title" content="Menú | El nieto de Rogelio, Bahía Blanca">
+<meta property="og:description" content="Todas las pizzas y los chipá de El nieto de Rogelio: especial, mozzarella, pepperoni, cuatro quesos, panceta, fugazzeta y más. Armá tu pedido.">
+<meta property="og:url" content="https://elnietoderogelio.vercel.app/menu.html">
+<meta property="og:image" content="https://elnietoderogelio.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="head solida" id="head">
+  <div class="wrap">
+    <a class="marca" href="index.html" aria-label="El nieto de Rogelio, inicio">
+      <img src="img/logo.jpg" alt="" width="46" height="46">
+      <div><b>El nieto de Rogelio</b><span>Pizzas y chipá artesanales</span></div>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="menu.html" aria-current="page">Menú</a>
+      <a href="index.html#quien-soy">Quién soy</a>
+      <a href="index.html#eventos">Reserva para eventos</a>
+      <a href="index.html#donde">Dónde estamos</a>
+      <a class="btn btn-carbon" data-chat href="https://ig.me/m/elnietoderogelio" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Escribinos</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir navegación"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil" data-lenis-prevent>
+  <a href="menu.html" aria-current="page">Menú</a>
+  <a href="index.html#quien-soy">Quién soy</a>
+  <a href="index.html#eventos">Reserva para eventos</a>
+  <a href="index.html#donde">Dónde estamos</a>
+  <a class="btn btn-carbon" data-chat href="https://ig.me/m/elnietoderogelio" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Escribinos</a>
+</div>
+
+<main>
+  <section class="menu-cab papel">
+    <div class="wrap">
+      <h1>Menú</h1>
+      <p>Agregá lo que quieras al pedido y mandanoslo por mensaje. Lo retirás en Donado 695.</p>
+    </div>
+  </section>
+  <nav class="cats" aria-label="Categorías"><div class="wrap"><a href="#m-pizzas" class="aca">Pizzas</a><a href="#m-chipa">Chipá</a></div></nav>
+  <section class="menu-sec" id="m-pizzas">
+    <div class="wrap">
+      <h2 class="titulo">Pizzas</h2>
+      <p class="bajada">Masa fermentada en frío durante 48 horas. Van al horno a 300°, de 10 a 15 minutos.</p>
+      <div class="grilla" data-cat="pizzas"></div>
+    </div>
+  </section>
+  <section class="menu-sec clara" id="m-chipa">
+    <div class="wrap">
+      <h2 class="titulo">Chipá</h2>
+      <p class="bajada">Para horno o freidora de aire, de 200 a 220°. Listos en 15 minutos.</p>
+      <div class="grilla de-4" data-cat="chipa"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="https://www.instagram.com/elnietoderogelio/" target="_blank" rel="noopener">
+      <img src="img/logo.jpg" alt="" width="46" height="46" loading="lazy">
+      <div><b>El nieto de Rogelio</b><span>@elnietoderogelio</span></div>
+    </a>
+    <nav aria-label="Pie de página">
+      <a href="menu.html">Menú</a>
+      <a href="index.html#quien-soy">Quién soy</a>
+      <a href="index.html#eventos">Reserva para eventos</a>
+      <a href="index.html#donde">Dónde estamos</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
