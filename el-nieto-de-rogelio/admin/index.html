@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel | El nieto de Rogelio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#171411">
+<link rel="icon" href="../img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<!-- las rutas van con ../admin/ para que ande con y sin la barra final (/admin y /admin/) -->
+<link rel="stylesheet" href="../admin/panel.css">
+</head>
+<body>
+<p class="prueba" id="prueba" hidden><b>Modo de prueba.</b> Todavía no está conectado: tocá tranquilo, los cambios quedan solo en este navegador.</p>
+
+<main class="entrar" id="vistaEntrar" hidden>
+  <form id="formEntrar" novalidate>
+    <img src="../img/logo.webp" alt="" width="84" height="84">
+    <h1>Precios y stock</h1>
+    <p>Panel de El nieto de Rogelio</p>
+    <label for="mail">Mail</label>
+    <input id="mail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+    <label for="clave">Contraseña</label>
+    <div class="clave"><input id="clave" type="password" autocomplete="current-password" required><button type="button" id="verClave" aria-pressed="false">Mostrar</button></div>
+    <p class="error" id="errorEntrar" role="alert"></p>
+    <button class="boton" id="botonEntrar">Entrar</button>
+  </form>
+</main>
+
+<div id="vistaPanel" hidden>
+  <header class="arriba">
+    <div class="ancho">
+      <img src="../img/logo.webp" alt="" width="40" height="40">
+      <b>Panel</b>
+      <a id="verWeb" href="../" target="_blank">Ver la web</a>
+      <button type="button" id="salir">Salir</button>
+    </div>
+  </header>
+  <main class="ancho">
+    <h1>Precios y stock</h1>
+    <p class="resumen" id="resumen" role="status"></p>
+    <dl class="ayuda">
+      <div><dt class="venta">En venta</dt><dd>Se ve y se puede pedir.</dd></div>
+      <div><dt class="sin_stock">Sin stock</dt><dd>Se ve apagada y no se puede pedir.</dd></div>
+      <div><dt class="oculta">No mostrar</dt><dd>No aparece en la web.</dd></div>
+    </dl>
+    <div id="lista" aria-busy="true"></div>
+  </main>
+</div>
+
+<main class="entrar" id="vistaAviso" hidden>
+  <div class="caja"><h1 id="avisoTitulo"></h1><p id="avisoTexto"></p><button class="boton" type="button" id="avisoBoton"></button></div>
+</main>
+
+<div class="nota" id="nota" role="status"><span id="notaTexto"></span><button type="button" id="deshacer">Deshacer</button></div>
+
+<noscript>Para usar el panel hace falta activar JavaScript.</noscript>
+<script src="../datos.js"></script>
+<script src="../supabase.js"></script>
+<script src="../admin/panel.js"></script>
+</body>
+</html>

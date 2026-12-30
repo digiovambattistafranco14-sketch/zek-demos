@@ -44,7 +44,7 @@
     '<div class="velo" id="velo"></div>' +
     '<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" data-lenis-prevent>' +
       '<div class="panel-cab"><h2 id="panelT">Tu pedido</h2><button class="cerrar" id="cerrar" aria-label="Cerrar el pedido">' + icono('i-x') + '</button></div>' +
-      '<div class="panel-cuerpo"><ul class="items" id="items"></ul>' +
+      '<div class="panel-cuerpo"><p class="aviso-stock" id="avisoStock" role="status" hidden></p><ul class="items" id="items"></ul>' +
         '<div class="vacio" id="vacio">' + icono('i-pizza') + '<p>Todavía no agregaste nada. Elegí lo que más te guste.</p><a class="btn btn-linea" href="#menu" id="irCarta">Ver menú</a></div>' +
         '<form class="form" id="form" novalidate>' +
           '<div class="campo"><label for="nombre">Nombre <span>(opcional)</span></label><input id="nombre" autocomplete="name"></div>' +
@@ -60,22 +60,57 @@
 
   document.querySelectorAll('[data-enviar]').forEach(function (b) { b.innerHTML = icono(CANAL.ico) + 'Enviar ' + b.getAttribute('data-enviar') + ' por ' + CANAL.nombre; });
 
+  // ---------- precios y stock: vienen de Supabase (los cambia el dueño en /admin). Si no responde, valen los de datos.js ----------
+  var BASE = window.NIETO_BASE || {}, CONECTADA = /^https:\/\/[^/]+$/.test(BASE.url || '') && /^(sb_publishable_|eyJ)/.test(BASE.clave || '');
+  // sin conectar, "Ver la web" desde el panel de prueba muestra esos cambios solo en ese navegador
+  var PRUEBA = !CONECTADA && /[?&]prueba\b/.test(location.search), GUARDADO = PRUEBA ? 'nieto-panel-prueba' : 'nieto-base';
+  function aplicar(filas) {
+    var m = {}, cambio = false;
+    if (Array.isArray(filas)) filas.forEach(function (f) { m[f.id] = f; });
+    D.productos.forEach(function (p) {
+      (p.variantes || [p]).forEach(function (x) {
+        var f = m[x.id]; if (!f) return;
+        if (x.precio !== f.precio || estado(x) !== f.estado) { x.precio = f.precio; x.estado = f.estado; cambio = true; }
+      });
+    });
+    return cambio;
+  }
+  function estado(x) { return x.estado || 'venta'; }
+  if (CONECTADA || PRUEBA) try { aplicar(JSON.parse(localStorage.getItem(GUARDADO) || '[]')); } catch (e) {}
+
   // ---------- productos ----------
   var porId = {}, prods = {};
-  D.productos.forEach(function (p) {
-    prods[p.id] = p;
-    if (p.variantes) {
-      p.variantes.forEach(function (v) { porId[v.id] = { nombre: p.nombre + ' x ' + v.unidades, precio: v.precio, img: v.img }; });
-    } else porId[p.id] = { nombre: p.nombre, precio: p.precio, img: p.img };
-  });
+  function indexar() {
+    D.productos.forEach(function (p) {
+      prods[p.id] = p;
+      if (p.variantes) p.variantes.forEach(function (v) { porId[v.id] = { nombre: p.nombre + ' x ' + v.unidades, precio: v.precio, img: v.img, estado: estado(v) }; });
+      else porId[p.id] = { nombre: p.nombre, precio: p.precio, img: p.img, estado: estado(p) };
+    });
+  }
+  indexar();
   function precioDe(id) { var n = porId[id].precio; return n ? '<span class="precio hay">' + plata(n) + '</span>' : '<span class="precio">Consultá el precio</span>'; }
 
   var pedido = {};
   try { pedido = JSON.parse(localStorage.getItem('nieto-pedido') || '{}') || {}; } catch (e) { pedido = {}; }
   Object.keys(pedido).forEach(function (k) { if (!porId[k] || !(pedido[k] > 0)) delete pedido[k]; });
+  var sacados = sacarAgotados();
   function guardar() { try { localStorage.setItem('nieto-pedido', JSON.stringify(pedido)); } catch (e) {} }
 
+  // lo que se quedó sin stock sale del pedido, y se avisa
+  function sacarAgotados() {
+    var fuera = Object.keys(pedido).filter(function (k) { return porId[k].estado !== 'venta'; });
+    fuera.forEach(function (k) { delete pedido[k]; });
+    if (fuera.length) guardar();
+    return fuera;
+  }
+  function avisarSacados(ids) {
+    if (!ids.length) return;
+    $('avisoStock').textContent = 'Sacamos de tu pedido: ' + ids.map(function (k) { return porId[k].nombre; }).join(', ') + '. Por ahora no hay stock.';
+    $('avisoStock').hidden = false;
+  }
+
   function control(id) {
+    if (porId[id].estado !== 'venta') return '<span class="agotado">Sin stock</span>';
     var n = pedido[id] || 0, nom = esc(porId[id].nombre);
     if (!n) return '<button class="sumar" data-mas="' + id + '" aria-label="Agregar ' + nom + ' al pedido">' + icono('i-mas') + '<span>Agregar</span></button>';
     return '<span class="contador"><button data-menos="' + id + '" aria-label="Sacar ' + nom + '">' + icono('i-menos') + '</button>' +
@@ -85,19 +120,30 @@
   function pie(id) { return precioDe(id) + '<span data-ctrl="' + id + '">' + control(id) + '</span>'; }
   function peso(v) { return v.unidades + ' unidades, ' + v.gramos + ' g'; }
 
-  function de(cat) { return D.productos.filter(function (p) { return p.cat === cat; }); }
+  // lo oculto no se dibuja; de un chipá con tamaños se muestran los que quedan
+  function de(cat) {
+    return D.productos.filter(function (p) { return p.cat === cat && (p.variantes || [p]).some(function (x) { return estado(x) !== 'oculta'; }); });
+  }
+  function hayDe(p) { return (p.variantes || [p]).some(function (x) { return estado(x) === 'venta'; }); }
+  function nada(que) { return '<p class="sin-nada">Por ahora no hay ' + que + '.</p>'; }
 
-  $('listaPizzas').innerHTML = de('pizzas').map(function (p, i) {
-    return '<article class="pizza" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
-      '<h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></article>';
-  }).join('');
+  var elegida = {};
+  function dibujarMenu() {
+    $('listaPizzas').innerHTML = de('pizzas').map(function (p, i) {
+      return '<article class="pizza' + (hayDe(p) ? '' : ' sin-stock') + '" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
+        '<h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></article>';
+    }).join('') || nada('pizzas');
 
-  $('listaChipa').innerHTML = de('chipa').map(function (p) {
-    var v = p.variantes[0], tam = p.variantes.length < 2 ? '' :
-      '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + p.variantes.map(function (x, i) { return '<button data-var="' + x.id + '" aria-pressed="' + (i === 0) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>';
-    return '<article class="chipa" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
-      '<div class="cuerpo"><h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p>' + tam + '<span class="peso">' + peso(v) + '</span><div class="pie">' + pie(v.id) + '</div></div></article>';
-  }).join('');
+    $('listaChipa').innerHTML = de('chipa').map(function (p) {
+      var vs = p.variantes.filter(function (x) { return estado(x) !== 'oculta'; });
+      var v = vs.filter(function (x) { return x.id === elegida[p.id]; })[0] || vs.filter(function (x) { return estado(x) === 'venta'; })[0] || vs[0];
+      var tam = vs.length < 2 ? '' :
+        '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + vs.map(function (x) { return '<button data-var="' + x.id + '" aria-pressed="' + (x === v) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>';
+      return '<article class="chipa' + (hayDe(p) ? '' : ' sin-stock') + '" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
+        '<div class="cuerpo"><h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p>' + tam + '<span class="peso">' + peso(v) + '</span><div class="pie">' + pie(v.id) + '</div></div></article>';
+    }).join('') || nada('chipá');
+  }
+  dibujarMenu();
 
   // ---------- cabecera: se esconde al bajar y vuelve al subir ----------
   var cab = $('cab'), yAntes = window.scrollY;
@@ -150,6 +196,7 @@
     if (va) {
       var art = va.closest('[data-prod]'), p = prods[art.getAttribute('data-prod')], id = va.getAttribute('data-var');
       var v = p.variantes.filter(function (x) { return x.id === id; })[0];
+      elegida[p.id] = id;
       art.querySelectorAll('[data-var]').forEach(function (b) { b.setAttribute('aria-pressed', b === va); });
       art.querySelector('.foto img').src = foto(v.img);
       art.querySelector('.peso').textContent = peso(v);
@@ -162,6 +209,7 @@
     var caja = e.target.closest('[data-ctrl]'), enPanel = e.target.closest('#items');
     pedido[sku] = (pedido[sku] || 0) + (mas ? 1 : -1);
     if (pedido[sku] <= 0) delete pedido[sku];
+    $('avisoStock').hidden = true;
     guardar(); pintar(true, mas ? sku : null);
     if (mas && caja) volar(caja.closest('[data-prod]').querySelector('img'));
     $('listo').classList.remove('ver');
@@ -185,6 +233,7 @@
   var panel = $('panel'), velo = $('velo'), ultimoFoco = null;
   function abrir() {
     ultimoFoco = document.activeElement;
+    traer();
     panel.classList.add('abierto'); velo.classList.add('abierto');
     if (window.lenisInst) window.lenisInst.stop();
     setTimeout(function () { $('cerrar').focus(); }, 60);
@@ -256,7 +305,25 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   $('enviarPedido').addEventListener('click', function () { armarLink(); avisar(textoPedido, $('listo'), 'tu pedido'); });
 
-  pintar(false);
+  pintar(false); avisarSacados(sacados);
+
+  // pide lo último al entrar, al volver a la pestaña y al abrir el pedido (como mucho una vez por minuto)
+  var ultimaVez = 0;
+  function traer() {
+    if (!CONECTADA || Date.now() - ultimaVez < 6e4) return;
+    ultimaVez = Date.now();
+    fetch(BASE.url + '/rest/v1/productos?select=id,precio,estado', { headers: { apikey: BASE.clave }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (filas) {
+        try { localStorage.setItem(GUARDADO, JSON.stringify(filas)); } catch (e) {}
+        if (!aplicar(filas)) return;
+        indexar(); $('listaPizzas').classList.remove('entran'); dibujarMenu();
+        var fuera = sacarAgotados(); pintar(false); avisarSacados(fuera);
+      })
+      .catch(function () { ultimaVez = 0; });
+  }
+  traer();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) traer(); });
 
   // ---------- navegación del celular ----------
   var menuBtn = $('menuBtn'), menu = $('menuMovil');

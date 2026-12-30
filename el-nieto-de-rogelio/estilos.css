@@ -154,6 +154,14 @@ html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
   .pizza:hover > img{transform:rotate(16deg) scale(1.05)}
   .sumar:hover{background:var(--papel)}
 }
+/* sin stock: se ve, pero no se puede pedir */
+.agotado{display:inline-flex;align-items:center;height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #5d554c;color:#DDD6CD;font-weight:700;font-size:15px;white-space:nowrap}
+.sin-stock .sabor{color:#A79E94}
+.pizza.sin-stock > img{filter:grayscale(1) brightness(.6)}
+.sin-stock .foto img{filter:grayscale(1) brightness(.75)}
+.pizza.sin-stock:hover > img{transform:none}
+.sin-nada{grid-column:1 / -1;margin:0;font-size:19px;font-weight:600;color:var(--carbon)}
+.aviso-stock{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--claro);color:var(--carbon);font-size:15px}
 /* entran rodando una sola vez */
 .por-entrar .pizza > img{transform:translateX(-70px) rotate(-100deg);opacity:0}
 .entran .pizza > img{animation:rueda .7s var(--ease-out) backwards;animation-delay:calc(var(--i) * 55ms)}
@@ -218,8 +226,11 @@ html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
 .horas li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px}
 .horas b{color:var(--carbon)}
 .horas i{font-style:normal;white-space:nowrap}
-.mapa{border-radius:var(--r);overflow:hidden;aspect-ratio:16/11;background:var(--claro-borde)}
-.mapa iframe{width:100%;height:100%;border:0;display:block}
+/* el mapa es una imagen que se toca para abrir Google Maps: no atrapa la rueda ni el dedo al bajar */
+.mapa{position:relative;border-radius:var(--r);overflow:hidden;height:380px;background:var(--claro-borde)}
+.mapa iframe{position:absolute;left:0;bottom:0;width:100%;height:calc(100% + 135px);border:0;pointer-events:none} /* lo que sobra arriba esconde el cartel de Google, que tapaba medio mapa en el celular */
+.mapa a{position:absolute;inset:0;border-radius:inherit}
+.mapa a:focus-visible{outline-offset:-5px}
 
 /* ---------- pie: los links, en grande ---------- */
 footer{background:var(--carbon);color:var(--papel);padding:84px 0 56px}
@@ -360,7 +371,7 @@ html.lenis,html.lenis body{height:auto}
   .resenas{padding-bottom:72px}
   .quien .wrap,.donde .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
   .quien-fotos{height:auto;aspect-ratio:1/1.05}
-  .mapa{aspect-ratio:4/3.4}
+  .mapa{height:230px}
   footer{padding:64px 0 110px}
   .links{flex-direction:column;margin-bottom:48px}
 }
