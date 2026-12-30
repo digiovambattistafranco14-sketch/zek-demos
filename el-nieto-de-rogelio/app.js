@@ -7,6 +7,9 @@
   var IG_DM = 'https://ig.me/m/' + D.instagram;
   var CANAL = WA ? { nombre: 'WhatsApp', ico: 'i-wa', url: 'https://wa.me/' + WA } : { nombre: 'Instagram', ico: 'i-ig', url: IG_DM };
 
+  // en el celular WhatsApp se abre en la misma pestaña: así pasa directo a la app y nadie lo bloquea
+  var TACTIL = window.matchMedia('(pointer:coarse)').matches, DESTINO = TACTIL ? '' : ' target="_blank" rel="noopener"';
+
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function icono(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function plata(n) { return '$ ' + Number(n).toLocaleString('es-AR'); }
@@ -44,15 +47,14 @@
       '<div class="panel-cuerpo"><ul class="items" id="items"></ul>' +
         '<div class="vacio" id="vacio">' + icono('i-pizza') + '<p>Todavía no agregaste nada. Elegí lo que más te guste.</p><a class="btn btn-linea" href="#menu" id="irCarta">Ver menú</a></div>' +
         '<form class="form" id="form" novalidate>' +
-          '<div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required><span class="err">Poné tu nombre así sabemos de quién es el pedido.</span></div>' +
-          '<div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 291 555 1234" required><span class="err">Poné un teléfono para poder avisarte.</span></div>' +
+          '<div class="campo"><label for="nombre">Nombre <span>(opcional)</span></label><input id="nombre" autocomplete="name"></div>' +
           '<div class="campo"><label for="cuando">¿Cuándo pasás a buscarlo? <span>(opcional)</span></label><input id="cuando" placeholder="Ej.: mañana a la tarde"></div>' +
           '<div class="campo"><label for="notas">Aclaraciones <span>(opcional)</span></label><textarea id="notas" placeholder="Ej.: si no hay Especial, cambiala por Mozzarella"></textarea></div>' +
           '<p class="retiro">' + icono('i-pin') + 'Retirás en Donado 695, Bahía Blanca.</p>' +
-          '<p class="listo" id="listo" role="status"></p>' +
         '</form></div>' +
       '<div class="panel-pie" id="panelPie"><p class="total" id="total" hidden></p>' +
-        '<button class="btn btn-carbon" type="submit" form="form" data-enviar="pedido"></button>' +
+        '<p class="listo" id="listo" role="status"></p>' +
+        '<a class="btn btn-carbon" id="enviarPedido" href="' + CANAL.url + '"' + DESTINO + ' data-enviar="pedido"></a>' +
         '<p class="alt">' + (WA ? 'Se abre el chat con el pedido escrito.' : 'Copiamos el pedido y se abre el chat.') + ' También podés llamar al <a href="tel:+542914539072">0291 453-9072</a>.</p></div>' +
     '</aside>');
 
@@ -132,7 +134,7 @@
     badge.textContent = n; badge.hidden = !n; botPedido.setAttribute('aria-label', 'Ver tu pedido, ' + n + (n === 1 ? ' producto' : ' productos')); $('barraTxt').textContent = 'Ver pedido (' + n + ')';
     if (cambio) mostrarCab();
     if (cambio && !quieto) { botPedido.classList.remove('salta'); void botPedido.offsetWidth; botPedido.classList.add('salta'); }
-    return { suma: suma, faltan: faltan };
+    armarLink(suma, faltan);
   }
 
   document.addEventListener('click', function (e) {
@@ -195,7 +197,7 @@
   });
 
   // datos de la persona, guardados para la próxima
-  ['nombre', 'tel', 'cuando', 'notas'].forEach(function (k) {
+  ['nombre', 'cuando', 'notas'].forEach(function (k) {
     var el = $(k);
     try { var v = localStorage.getItem('nieto-' + k); if (v) el.value = v; } catch (e) {}
     el.addEventListener('input', function () { try { localStorage.setItem('nieto-' + k, el.value); } catch (e) {} });
@@ -221,26 +223,31 @@
     if (malo) malo.focus();
     return !malo;
   }
-  function mandar(txt, aviso, que) {
-    window.open(WA ? CANAL.url + '?text=' + encodeURIComponent(txt) : IG_DM, '_blank', 'noopener');
+  function link(txt) { return WA ? CANAL.url + '?text=' + encodeURIComponent(txt) : IG_DM; }
+  function avisar(txt, aviso, que) {
     if (!WA) copiar(txt);
-    aviso.textContent = WA ? 'Se abrió WhatsApp con ' + que + '. Solo falta que lo mandes.' : 'Copiamos ' + que + '. Pegalo en el chat de Instagram que se abrió y mandalo.';
+    aviso.textContent = WA ? 'Te abrimos WhatsApp con ' + que + '. Solo falta que lo mandes.' : 'Copiamos ' + que + '. Pegalo en el chat de Instagram que se abrió y mandalo.';
     aviso.classList.add('ver');
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nombre = $('nombre'), tel = $('tel');
-    if (!validar([[nombre, !nombre.value.trim()], [tel, tel.value.replace(/\D/g, '').length < 6]])) return;
-    var t = pintar(false), l = ['¡Hola! Quiero hacer un pedido:'];
+  // El botón del pedido es un link común que ya tiene el mensaje: no depende de ventanas emergentes ni de datos obligatorios
+  var textoPedido = '', total = [0, false];
+  function armarLink(suma, faltan) {
+    if (suma !== undefined) total = [suma, faltan];
+    var l = ['¡Hola! Quiero hacer un pedido:'];
     Object.keys(pedido).forEach(function (id) { var p = porId[id]; l.push('- ' + pedido[id] + ' de ' + p.nombre + (p.precio ? ' (' + plata(p.precio * pedido[id]) + ')' : '')); });
-    if (t.suma) l.push((t.faltan ? 'Total parcial: ' : 'Total: ') + plata(t.suma));
-    l.push('', 'Nombre: ' + nombre.value.trim(), 'Teléfono: ' + tel.value.trim());
-    var cuando = $('cuando').value.trim(), notas = $('notas').value.trim();
+    if (total[0]) l.push((total[1] ? 'Total parcial: ' : 'Total: ') + plata(total[0]));
+    var nombre = $('nombre').value.trim(), cuando = $('cuando').value.trim(), notas = $('notas').value.trim();
+    l.push('');
+    if (nombre) l.push('Nombre: ' + nombre);
     l.push('Retiro en Donado 695' + (cuando ? ': ' + cuando : ''));
     if (notas) l.push('Aclaraciones: ' + notas);
-    mandar(l.join('\n'), $('listo'), 'tu pedido');
-  });
+    textoPedido = l.join('\n');
+    $('enviarPedido').href = link(textoPedido);
+  }
+  form.addEventListener('input', function () { armarLink(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  $('enviarPedido').addEventListener('click', function () { armarLink(); avisar(textoPedido, $('listo'), 'tu pedido'); });
 
   pintar(false);
 
@@ -318,7 +325,10 @@
       if (!bien) return;
       var l = ['¡Hola! Quiero reservar para un evento:', 'Nombre: ' + n.value.trim(), 'Fecha: ' + fecha.value.split('-').reverse().join('/'), 'Personas: ' + per.value];
       if (notas) l.push('Me gustaría: ' + notas);
-      mandar(l.join('\n'), $('listoEvento'), 'tu reserva');
+      var txt = l.join('\n'), w = null;
+      avisar(txt, $('listoEvento'), 'tu reserva');
+      if (!TACTIL) { w = window.open(link(txt), '_blank'); if (w) w.opener = null; }
+      if (!w) location.href = link(txt); // celular, o ventana bloqueada
     });
   }
 

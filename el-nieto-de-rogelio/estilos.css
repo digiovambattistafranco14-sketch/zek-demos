@@ -256,6 +256,7 @@ footer{background:var(--carbon);color:var(--papel);padding:84px 0 56px}
 .retiro .ico{width:20px;height:20px;margin-top:2px}
 .panel-pie{padding:16px 20px max(16px, env(safe-area-inset-bottom));border-top:1px solid var(--hielo-borde);display:grid;gap:10px}
 .panel-pie .btn{width:100%}
+.panel-pie .listo{margin:0}
 .panel-pie .alt{font-size:14px;color:var(--gris);text-align:center;margin:0}
 .panel-pie .alt a{color:var(--carbon);font-weight:700}
 .listo{display:none;background:#EEF6E0;border:1.5px solid #9DB04A;color:#33400F;border-radius:14px;padding:12px 14px;font-size:15px}
