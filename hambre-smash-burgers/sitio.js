@@ -2,28 +2,40 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const WA = '5492914409132';
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// scroll suave solo con mouse: en el celu el scroll nativo es más liviano
 let lenis = null;
-if (!quieto && window.Lenis) lenis = new Lenis({ lerp: .1, autoRaf: true });
+if (!quieto && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js';
+  sc.onload = () => { lenis = new Lenis({ lerp: .1, autoRaf: true }); };
+  document.head.append(sc);
+}
 const irA = y => lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' });
 const plata = n => '$' + n.toLocaleString('es-AR');
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const tramo = (p, a, b) => { const t = lim((p - a) / (b - a)); return t * t * (3 - 2 * t); };
-const mix = (a, b, t) => a + (b - a) * t;
 
 /* ---------- menú y anclas ---------- */
 const menu = $('#menu'), menuBtn = $('#menuBtn'), cab = $('#cab');
 function abrirMenu(v) {
   menu.classList.toggle('abierto', v); menu.inert = !v;
   menuBtn.setAttribute('aria-expanded', v); menuBtn.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú');
+  document.documentElement.classList.toggle('sin-scroll', v);
   if (lenis) v ? lenis.stop() : lenis.start();
 }
 menuBtn.addEventListener('click', () => abrirMenu(!menu.classList.contains('abierto')));
+// la sección en la que estás queda marcada en el encabezado
+const links = $$('.cab-nav a');
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(a => a.hash === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['inicio', 'como', 'carta', 'nosotros', 'pedir'].forEach(id => io.observe(document.getElementById(id)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); menuBtn.focus(); } });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const el = document.getElementById(a.hash.slice(1)); if (!el) return;
   e.preventDefault(); abrirMenu(false);
-  irA(el.id === 'inicio' ? 0 : el.getBoundingClientRect().top + scrollY - (el.id === 'smash' ? 0 : 20));
+  irA(el.id === 'inicio' ? 0 : el.getBoundingClientRect().top + scrollY - 10);
 });
 
 /* ---------- ¿hoy hay ritual? ---------- */
@@ -36,62 +48,6 @@ const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   else if (d === 3) t.textContent = 'Mañana jueves hay ritual';
   else { const f = (4 - d + 7) % 7; t.textContent = `Faltan ${f} días para el ritual del jueves`; }
 })();
-
-/* ---------- el smash ---------- */
-const smash = $('#smash'), zona = $('#zona'), palabra = $('#palabra'), prensa = $('#prensa'), queso = $('#queso'),
-  pasos = $$('.paso'), barra = $('#barra'), mapa = $('#bordeMapa');
-let G = null, pasoAct = -1, bordeAct = -1;
-const quesoP = $('#quesoP'); let quesoE = -1;
-// la feta: cuadrada al caer, después se aplana, se ensancha y gotea
-const GOTAS = [[8, 9, 5], [31, 16, 6], [55, 24, 7], [79, 12, 5], [95, 7, 4]];
-function feta(e) {
-  const arriba = mix(0, 60, e), base = mix(100, 74, e), abre = mix(0, 7, e), pts = [];
-  for (let x = 0; x <= 100; x += 2.5) {
-    const g = GOTAS.reduce((s, [c, l, a]) => s + l * Math.exp(-((x - c) ** 2) / (2 * a * a)), 0);
-    pts.push(`${(mix(0, 100, x / 100) + (x / 50 - 1) * abre).toFixed(1)} ${(base + g * e).toFixed(1)}`);
-  }
-  const r = mix(4, 2, e);
-  return `M${-abre + r} ${arriba}H${100 + abre - r}Q${100 + abre} ${arriba} ${100 + abre} ${arriba + r}L${pts.reverse().join(' L')}L${-abre} ${arriba + r}Q${-abre} ${arriba} ${-abre + r} ${arriba}Z`;
-}
-let SY0 = 3.4; const SY1 = .6;
-function medir() {
-  const W = zona.clientWidth, H = zona.clientHeight;
-  palabra.style.fontSize = '100px'; palabra.style.setProperty('--w', 150); palabra.style.setProperty('--sy', 1);
-  const w150 = palabra.offsetWidth;
-  const fs = W * .97 * 100 / w150; SY0 = Math.min(3.8, H * .82 / (.72 * fs));
-  palabra.style.fontSize = fs + 'px';
-  const suelo = H * (innerWidth < 861 ? .12 : .16); zona.style.setProperty('--suelo', suelo + 'px');
-  palabra.style.setProperty('--w', 50); const ancho0 = palabra.offsetWidth;
-  zona.style.setProperty('--pw', Math.max(ancho0 * 1.15, 90) + 'px');
-  G = { W, H, fs, piso: H - suelo, alto: fs * .7, ancho: w150 * fs / 100, pH: prensa.offsetHeight };
-  queso.style.setProperty('--qw', G.ancho * .56 + 'px');
-}
-function pintarSmash() {
-  if (!G) return;
-  const r = smash.getBoundingClientRect(), H = innerHeight;
-  if (r.bottom < -100 || r.top > H + 100) return;
-  const p = quieto ? .95 : lim(-r.top / (smash.offsetHeight - H));
-  const a = tramo(p, .04, .2), b = tramo(p, .22, .48), c = tramo(p, .5, .6), d = tramo(p, .58, .7), e = tramo(p, .7, .86);
-  const sy = mix(SY0, SY1, b), w = mix(50, 150, b), tope = G.piso - G.alto * sy;
-  palabra.style.setProperty('--w', w.toFixed(1)); palabra.style.setProperty('--sy', sy.toFixed(3));
-  const crudo = [216, 128, 126], dorado = [122, 63, 36];
-  palabra.style.color = `rgb(${crudo.map((v, i) => Math.round(mix(v, dorado[i], b))).join(' ')})`;
-  const borde = Math.round(b * 4);
-  if (borde !== bordeAct) { bordeAct = borde; mapa.setAttribute('scale', borde); palabra.style.filter = borde ? 'url(#borde)' : ''; }
-  // la prensa baja, aplasta y se va
-  const arriba = -G.pH - 30, abajo = c > 0 ? mix(tope, arriba, c) : mix(arriba, tope, a);
-  prensa.style.setProperty('--py', (abajo - G.pH) + 'px');
-  // el cheddar cae y se derrite
-  const qw = G.ancho * .56;
-  queso.style.setProperty('--qo', d > 0 ? 1 : 0);
-  const u = qw / 100, apoyo = mix(100, 66, e);   // en qué altura de la feta queda la carne
-  queso.style.setProperty('--qy', mix(-qw * 1.4, tope - apoyo * u + 3, d) + 'px');
-  queso.style.setProperty('--qr', mix(14, 0, e) + 'deg');
-  if (Math.abs(e - quesoE) > .004) { quesoE = e; quesoP.setAttribute('d', feta(e)); }
-  barra.parentElement.style.setProperty('--p', p.toFixed(3));
-  const n = p < .2 ? 0 : p < .5 ? 1 : p < .72 ? 2 : 3;
-  if (n !== pasoAct) { pasoAct = n; pasos.forEach((el, k) => el.classList.toggle('ver', k === n)); }
-}
 
 /* ---------- carta y pedido ---------- */
 const PLATOS = [
@@ -173,10 +129,8 @@ function alMover() {
   const rp = pedir.getBoundingClientRect(), enPedir = rp.top < innerHeight * .75 && rp.bottom > innerHeight * .25;
   wa.classList.toggle('ver', y > innerHeight * .6 && !enPedir);
   bolsita.classList.toggle('ver', unidades() > 0 && !enPedir && !menu.classList.contains('abierto'));
-  pintarSmash();
 }
 addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alMover); } }, { passive: true });
-addEventListener('resize', () => { medir(); alMover(); });
-document.fonts?.ready.then(() => { medir(); pintarSmash(); });
-medir(); pintarSumar(); pintarTicket();
+addEventListener('resize', alMover, { passive: true });
+pintarSumar(); pintarTicket();
 })();

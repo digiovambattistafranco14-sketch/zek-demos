@@ -21,30 +21,36 @@
 <link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.webp">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..80,800..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-m.webp 820w, img/hero.webp 1600w" imagesizes="(max-width:860px) 100vw, 50vw" fetchpriority="high">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="saltar" href="#pedir">Ir a armar el pedido</a>
 
 <header class="cab" id="cab">
-  <a class="cab-logo" href="#inicio" aria-label="HAMBRE Smash Burgers, ir al inicio"><img src="img/logo-papel.svg" alt="" width="150" height="84"></a>
-  <nav class="cab-nav" aria-label="Secciones">
-    <a href="#smash">Cómo la hacemos</a>
-    <a href="#carta">La carta</a>
-    <a href="#nosotros">Quiénes somos</a>
-  </nav>
-  <a class="btn btn-queso cab-cta" href="#pedir">Reservá la tuya</a>
-  <button class="cab-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  <div class="cab-in">
+    <a class="cab-logo" href="#inicio" aria-label="HAMBRE Smash Burgers, ir al inicio"><img src="img/logo-papel.svg" alt="" width="150" height="84"></a>
+    <nav class="cab-nav" aria-label="Secciones">
+      <a href="#como">Cómo la hacemos</a>
+      <a href="#carta">La carta</a>
+      <a href="#nosotros">Quiénes somos</a>
+    </nav>
+    <a class="btn btn-queso cab-cta" href="#pedir">Reservá la tuya</a>
+    <button class="cab-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
 </header>
 <div class="menu" id="menu" inert>
   <nav aria-label="Menú">
-    <a href="#smash">Cómo la hacemos</a>
+    <a href="#como">Cómo la hacemos</a>
     <a href="#carta">La carta</a>
     <a href="#nosotros">Quiénes somos</a>
+    <a href="#pedir">Armá tu pedido</a>
   </nav>
-  <a class="btn btn-queso" href="#pedir">Reservá la tuya</a>
+  <div class="menu-pie">
+    <p>Jueves y viernes, hasta agotar stock.<br>Barrio Universitario, Bahía Blanca.</p>
+    <a class="btn btn-wa" href="https://wa.me/5492914409132?text=Hola%20HAMBRE%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos por WhatsApp</a>
+  </div>
 </div>
 
 <main>
@@ -59,29 +65,22 @@
       </div>
     </div>
     <figure class="hero-foto">
-      <img src="img/hero.webp" width="1600" height="1600" alt="Primer plano de una burger de HAMBRE: doble carne smash con cheddar derretido y salsa" fetchpriority="high">
+      <img src="img/hero.webp" width="1600" height="1600" srcset="img/hero-m.webp 820w, img/hero.webp 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Primer plano de una burger de HAMBRE: doble carne smash con cheddar derretido y salsa" fetchpriority="high">
     </figure>
   </section>
   <div class="damero" aria-hidden="true"></div>
 
-  <!-- El smash: la palabra se aplasta como la carne en la plancha -->
-  <section class="smash" id="smash" aria-labelledby="smash-t">
-    <div class="smash-escena" id="escena">
-      <h2 class="smash-t" id="smash-t">Así se hace una smash</h2>
-      <div class="zona" id="zona" aria-hidden="true">
-        <div class="prensa" id="prensa"><span class="prensa-mango"></span><span class="prensa-disco"></span></div>
-        <svg class="queso" id="queso" viewBox="-10 0 120 130" preserveAspectRatio="none"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd451"/><stop offset=".6" stop-color="#ffc21a"/><stop offset="1" stop-color="#f2ae00"/></linearGradient></defs><path id="quesoP" fill="url(#gq)"/></svg>
-        <p class="palabra" id="palabra">SMASH</p>
-        <div class="plancha"></div>
-      </div>
-      <ol class="pasos" id="pasos">
-        <li class="paso"><figure><img src="img/bolitas.webp" alt="Bolitas de carne sobre la plancha caliente" width="1440" height="1085"></figure><p><strong>Bolitas de 100 g</strong> sobre la plancha bien caliente.</p></li>
-        <li class="paso"><figure><img src="img/prensa.webp" alt="La prensa aplastando una bolita de carne en la plancha" width="1432" height="1440" loading="lazy"></figure><p><strong>Las aplastamos fuerte</strong> para que se dore toda la carne.</p></li>
-        <li class="paso"><figure><img src="img/cheddar.webp" alt="Una feta de cheddar derritiéndose sobre la carne" width="1431" height="1440" loading="lazy"></figure><p><strong>Cheddar arriba,</strong> que se derrita con el calor.</p></li>
-        <li class="paso"><figure><img src="img/burger.webp" alt="Una burger de HAMBRE terminada, sobre su papel" width="1280" height="1547" loading="lazy"></figure><p><strong>Doble carne en pan de papa</strong> con salsa HAMBRE. Y sale con papas.</p></li>
-      </ol>
-      <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <section class="como" id="como" aria-labelledby="como-t">
+    <div class="como-cab">
+      <h2 id="como-t">Así se hace una smash</h2>
+      <p>Cuatro pasos en la plancha, los mismos para cada burger que sale los jueves y viernes.</p>
     </div>
+    <ol class="pasos" tabindex="0" aria-label="Los cuatro pasos de una smash">
+      <li class="paso"><figure><img src="img/bolitas-m.webp" srcset="img/bolitas-m.webp 720w, img/bolitas.webp 1300w" sizes="(max-width:860px) 78vw, 25vw" alt="Bolitas de carne sobre la plancha caliente" width="1300" height="980" loading="lazy" decoding="async"></figure><p><strong>Bolitas de 100 g</strong> sobre la plancha bien caliente.</p></li>
+      <li class="paso"><figure><img src="img/prensa-m.webp" srcset="img/prensa-m.webp 720w, img/prensa.webp 1200w" sizes="(max-width:860px) 78vw, 25vw" alt="La prensa aplastando una bolita de carne en la plancha" width="1200" height="1207" loading="lazy" decoding="async"></figure><p><strong>Las aplastamos fuerte</strong> para que se dore toda la carne.</p></li>
+      <li class="paso"><figure><img src="img/cheddar-m.webp" srcset="img/cheddar-m.webp 720w, img/cheddar.webp 1200w" sizes="(max-width:860px) 78vw, 25vw" alt="Una feta de cheddar derritiéndose sobre la carne" width="1200" height="1208" loading="lazy" decoding="async"></figure><p><strong>Cheddar arriba,</strong> que se derrita con el calor.</p></li>
+      <li class="paso"><figure><img src="img/burger-m.webp" srcset="img/burger-m.webp 720w, img/burger.webp 1100w" sizes="(max-width:860px) 78vw, 25vw" alt="Una burger de HAMBRE terminada, sobre su papel" width="1100" height="1329" loading="lazy" decoding="async"></figure><p><strong>Doble carne en pan de papa</strong> con salsa HAMBRE. Y sale con papas.</p></li>
+    </ol>
   </section>
 
   <section class="carta" id="carta" aria-labelledby="carta-t">
@@ -130,12 +129,12 @@
       <p>Cambiamos el packaging porque no estaba a la altura de lo que hacemos. Ahora te das cuenta de que es HAMBRE antes de probarla.</p>
     </div>
     <div class="nos-fotos">
-      <figure class="f-pablo"><img src="img/pablo.webp" alt="Pablo aplastando las bolitas de carne en la plancha" width="1440" height="1080" loading="lazy"></figure>
-      <figure class="f-bolsa"><img src="img/bolsa.webp" alt="La bolsa de HAMBRE con la frase Posta que HAMBRE y el damero verde" width="1400" height="1400" loading="lazy"></figure>
-      <figure class="f-remera"><img src="img/remera.webp" alt="La remera del equipo: Siempre es buen momento para combatir el hambre" width="1300" height="1300" loading="lazy"></figure>
+      <figure class="f-pablo"><img src="img/pablo-m.webp" srcset="img/pablo-m.webp 720w, img/pablo.webp 1440w" sizes="(max-width:860px) 100vw, 50vw" decoding="async" alt="Pablo aplastando las bolitas de carne en la plancha" width="1440" height="1080" loading="lazy"></figure>
+      <figure class="f-bolsa"><img src="img/bolsa-m.webp" srcset="img/bolsa-m.webp 720w, img/bolsa.webp 1400w" sizes="(max-width:860px) 50vw, 25vw" decoding="async" alt="La bolsa de HAMBRE con la frase Posta que HAMBRE y el damero verde" width="1400" height="1400" loading="lazy"></figure>
+      <figure class="f-remera"><img src="img/remera-m.webp" srcset="img/remera-m.webp 720w, img/remera.webp 1300w" sizes="(max-width:860px) 50vw, 25vw" decoding="async" alt="La remera del equipo: Siempre es buen momento para combatir el hambre" width="1300" height="1300" loading="lazy"></figure>
     </div>
     <div class="noche">
-      <figure><img src="img/noche.webp" alt="Una mesa larga llena de gente en una noche de El Nieto de Arias con HAMBRE" width="1440" height="1440" loading="lazy"></figure>
+      <figure><img src="img/noche-m.webp" srcset="img/noche-m.webp 720w, img/noche.webp 1440w" sizes="(max-width:860px) 100vw, 60vw" decoding="async" alt="Una mesa larga llena de gente en una noche de El Nieto de Arias con HAMBRE" width="1440" height="1440" loading="lazy"></figure>
       <p>Algunos viernes cocinamos en <strong>El Nieto de Arias</strong>. La última vez explotó todo.</p>
     </div>
   </section>
@@ -202,9 +201,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 256 256"><path fill="currentColor" d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
-  <filter id="borde" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7"/><feDisplacementMap id="bordeMapa" in="SourceGraphic" scale="0"/></filter>
 </svg>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script src="sitio.js" defer></script>
 </body>
 </html>
