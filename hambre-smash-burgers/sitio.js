@@ -14,6 +14,11 @@ const irA = y => lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: 
 const plata = n => '$' + n.toLocaleString('es-AR');
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+/* ---------- entrada ---------- */
+const intro = $('#intro');
+if (document.documentElement.classList.contains('entra')) setTimeout(() => intro.remove(), 1800);
+else intro.remove();
+
 /* ---------- menú y anclas ---------- */
 const menu = $('#menu'), menuBtn = $('#menuBtn'), cab = $('#cab');
 function abrirMenu(v) {

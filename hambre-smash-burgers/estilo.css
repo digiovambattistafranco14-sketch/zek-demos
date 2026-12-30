@@ -39,6 +39,25 @@ button{cursor:pointer}
 /* damero de la bolsa */
 .damero{height:26px;background:conic-gradient(var(--verde) 25%,var(--papel) 0 50%,var(--verde) 0 75%,var(--papel) 0) 0 0/26px 26px}
 
+/* entrada: el logo aparece y la pantalla sube como persiana con el damero de la bolsa */
+.intro{display:none}
+.entra .intro{display:grid;place-items:center;position:fixed;inset:0 0 -26px;z-index:100;background:var(--verde);pointer-events:none;
+  animation:introSube .7s cubic-bezier(.76,0,.24,1) .85s forwards}
+.entra .intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:conic-gradient(var(--verde) 25%,var(--papel) 0 50%,var(--verde) 0 75%,var(--papel) 0) 0 0/26px 26px}
+.entra .intro img{width:clamp(170px,22vw,260px);animation:introLogo .6s var(--sale) .1s both}
+@keyframes introLogo{from{clip-path:inset(100% 0 0 0);transform:translateY(24px)}to{clip-path:inset(0);transform:none}}
+@keyframes introSube{to{transform:translateY(-100%);visibility:hidden}}
+.entra .cab-in{animation:baja .7s var(--sale) 1.3s both}
+.entra .estado{animation:sube .6s var(--sale) 1.15s both}
+.entra .hero h1{animation:asoma .8s var(--sale) 1.2s both}
+.entra .hero-baja{animation:sube .7s var(--sale) 1.35s both}
+.entra .hero-btns{animation:sube .7s var(--sale) 1.45s both}
+.entra .hero-foto img{animation:acerca 1.3s var(--sale) .9s both}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+@keyframes asoma{from{clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{clip-path:inset(-20%)}}
+@keyframes baja{from{opacity:0;transform:translateY(-24px)}}
+@keyframes acerca{from{transform:scale(1.14)}}
+
 /* encabezado: barra flotante */
 .cab{position:fixed;z-index:40;top:12px;left:0;right:0;padding:0 max(12px,calc((100vw - 1240px)/2));pointer-events:none;transition:transform .45s var(--sale)}
 .cab.oculta{transform:translateY(calc(-100% - 16px))}
@@ -84,7 +103,7 @@ button{cursor:pointer}
 .hero h1{font-size:clamp(62px,min(11.5vw,17.5svh),200px);line-height:.84;font-variation-settings:"wdth" 56;letter-spacing:-.005em}
 .hero-baja{margin-top:24px;font-size:clamp(18px,1.4vw,21px);line-height:1.45;max-width:36ch;color:#dfe8de}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.hero-foto{position:relative;margin:0}
+.hero-foto{position:relative;margin:0;overflow:clip}
 .hero-foto::after{content:"";position:absolute;inset:0 0 auto;height:140px;background:linear-gradient(rgba(6,26,11,.55),transparent);pointer-events:none}
 .hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:0 0 0 clamp(40px,6vw,96px)}
 @media (max-width:860px){
