@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var D = window.NIETO, root = document.documentElement;
+  var D = window.NIETO;
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
   var WA = String(D.whatsapp || '').replace(/\D/g, '');
@@ -24,6 +24,7 @@
     'i-menu': 'M4 6l16 0|M4 12l16 0|M4 18l16 0',
     'i-menu-carta': 'M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3',
     'i-flecha': 'M5 12l14 0|M13 18l6 -6|M13 6l6 6',
+    'i-abajo': 'M12 5l0 14|M18 13l-6 6|M6 13l6 6',
     'i-estrella': 'M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z',
     'i-pizza': 'M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983z|M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479|M13 11.01v-.01|M11 14v-.01',
     'i-heladera': 'M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z|M5 10h14|M9 13v3|M9 6v1',
@@ -35,15 +36,13 @@
     }).join('') + '</svg>');
 
   document.body.insertAdjacentHTML('beforeend',
-    '<a class="dm' + (WA ? ' wa' : '') + '" href="' + CANAL.url + '" target="_blank" rel="noopener" aria-label="Escribinos por ' + CANAL.nombre + '">' + icono(CANAL.ico) +
-      '<span class="tip" aria-hidden="true">¿Te ayudamos? Escribinos<small>por ' + CANAL.nombre + '</small></span></a>' +
-    '<button class="carro-flot" id="carroFlot" aria-label="Ver tu pedido">' + icono('i-bolsa') + '<span class="badge" id="badge">0</span></button>' +
+    '<a class="dm' + (WA ? '' : ' ig') + '" href="' + CANAL.url + '" target="_blank" rel="noopener" aria-label="Escribinos por ' + CANAL.nombre + '">' + icono(CANAL.ico) + '</a>' +
     '<button class="barra" id="barra">' + icono('i-bolsa') + '<span id="barraTxt">Ver pedido (0)</span></button>' +
     '<div class="velo" id="velo"></div>' +
     '<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" data-lenis-prevent>' +
       '<div class="panel-cab"><h2 id="panelT">Tu pedido</h2><button class="cerrar" id="cerrar" aria-label="Cerrar el pedido">' + icono('i-x') + '</button></div>' +
       '<div class="panel-cuerpo"><ul class="items" id="items"></ul>' +
-        '<div class="vacio" id="vacio">' + icono('i-pizza') + '<p>Todavía no agregaste nada. Elegí del menú lo que más te guste.</p><a class="btn btn-linea" href="menu.html" id="irCarta">Ver menú</a></div>' +
+        '<div class="vacio" id="vacio">' + icono('i-pizza') + '<p>Todavía no agregaste nada. Elegí lo que más te guste.</p><a class="btn btn-linea" href="#menu" id="irCarta">Ver menú</a></div>' +
         '<form class="form" id="form" novalidate>' +
           '<div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required><span class="err">Poné tu nombre así sabemos de quién es el pedido.</span></div>' +
           '<div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 291 555 1234" required><span class="err">Poné un teléfono para poder avisarte.</span></div>' +
@@ -58,14 +57,12 @@
     '</aside>');
 
   document.querySelectorAll('[data-enviar]').forEach(function (b) { b.innerHTML = icono(CANAL.ico) + 'Enviar ' + b.getAttribute('data-enviar') + ' por ' + CANAL.nombre; });
-  document.querySelectorAll('[data-chat]').forEach(function (a) { a.href = CANAL.url; a.innerHTML = icono(CANAL.ico) + 'Escribinos'; });
 
   // ---------- productos ----------
-  var porId = {}, prods = {}, elegida = {};
+  var porId = {}, prods = {};
   D.productos.forEach(function (p) {
     prods[p.id] = p;
     if (p.variantes) {
-      elegida[p.id] = p.variantes[0].id;
       p.variantes.forEach(function (v) { porId[v.id] = { nombre: p.nombre + ' x ' + v.unidades, precio: v.precio, img: v.img }; });
     } else porId[p.id] = { nombre: p.nombre, precio: p.precio, img: p.img };
   });
@@ -78,7 +75,7 @@
 
   function control(id) {
     var n = pedido[id] || 0, nom = esc(porId[id].nombre);
-    if (!n) return '<button class="btn btn-linea sumar" data-mas="' + id + '" aria-label="Agregar ' + nom + ' al pedido">' + icono('i-mas') + 'Agregar</button>';
+    if (!n) return '<button class="sumar" data-mas="' + id + '" aria-label="Agregar ' + nom + ' al pedido">' + icono('i-mas') + '<span>Agregar</span></button>';
     return '<span class="contador"><button data-menos="' + id + '" aria-label="Sacar ' + nom + '">' + icono('i-menos') + '</button>' +
       '<output aria-live="polite" aria-label="Cantidad de ' + nom + '">' + n + '</output>' +
       '<button data-mas="' + id + '" aria-label="Sumar ' + nom + '">' + icono('i-mas') + '</button></span>';
@@ -86,20 +83,36 @@
   function pie(id) { return precioDe(id) + '<span data-ctrl="' + id + '">' + control(id) + '</span>'; }
   function peso(v) { return v.unidades + ' unidades, ' + v.gramos + ' g'; }
 
-  document.querySelectorAll('[data-cat]').forEach(function (caja) {
-    var cat = caja.getAttribute('data-cat'), nivel = 'h3';
-    caja.innerHTML = D.productos.filter(function (p) { return p.cat === cat; }).map(function (p) {
-      var v = p.variantes && p.variantes[0], sku = v ? v.id : p.id;
-      var tam = !v ? '' : (p.variantes.length > 1
-        ? '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + p.variantes.map(function (x, i) { return '<button data-var="' + x.id + '" aria-pressed="' + (i === 0) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>'
-        : '') + '<span class="peso">' + peso(v) + '</span>';
-      return '<article class="item" data-prod="' + p.id + '"><div class="foto"><img src="' + foto(v ? v.img : p.img) + '" alt="' + esc(p.nombre) + ', envasado y listo para hornear" width="720" height="960" loading="lazy"></div>' +
-        '<div class="cuerpo"><' + nivel + '>' + esc(p.nombre) + '</' + nivel + '><p>' + esc(p.desc) + '</p>' + tam + '<div class="pie">' + pie(sku) + '</div></div></article>';
-    }).join('');
-  });
+  function de(cat) { return D.productos.filter(function (p) { return p.cat === cat; }); }
+
+  $('listaPizzas').innerHTML = de('pizzas').map(function (p, i) {
+    return '<article class="pizza" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
+      '<h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></article>';
+  }).join('');
+
+  $('listaChipa').innerHTML = de('chipa').map(function (p) {
+    var v = p.variantes[0], tam = p.variantes.length < 2 ? '' :
+      '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + p.variantes.map(function (x, i) { return '<button data-var="' + x.id + '" aria-pressed="' + (i === 0) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>';
+    return '<article class="chipa" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
+      '<div class="cuerpo"><h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p>' + tam + '<span class="peso">' + peso(v) + '</span><div class="pie">' + pie(v.id) + '</div></div></article>';
+  }).join('');
+
+  // ---------- cabecera: se esconde al bajar y vuelve al subir ----------
+  var cab = $('cab'), yAntes = window.scrollY;
+  function mostrarCab() { cab.classList.remove('oculta'); cab.classList.toggle('solida', window.scrollY > 8 || $('menuMovil').classList.contains('abierto')); }
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (y <= 8) { yAntes = y; mostrarCab(); return; }
+    if (Math.abs(y - yAntes) < 6) return;
+    if (y < yAntes) mostrarCab();
+    else if (y > 80 && !$('menuMovil').classList.contains('abierto')) cab.classList.add('oculta');
+    yAntes = y;
+  }, { passive: true });
+  cab.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) mostrarCab(); });
+  mostrarCab();
 
   // ---------- carrito ----------
-  var items = $('items'), form = $('form'), badge = $('badge');
+  var items = $('items'), form = $('form'), badge = $('badge'), botPedido = $('abrirPedido');
   function pintar(cambio) {
     document.querySelectorAll('[data-ctrl]').forEach(function (el) {
       var id = el.getAttribute('data-ctrl'), tenia = el.querySelector('.contador') !== null, tiene = (pedido[id] || 0) > 0;
@@ -116,8 +129,9 @@
     $('total').hidden = !suma;
     $('total').innerHTML = '<span>' + (faltan ? 'Total parcial, falta confirmar precios' : 'Total') + '</span><b>' + plata(suma) + '</b>';
     document.body.classList.toggle('con-pedido', n > 0);
-    badge.textContent = n; $('barraTxt').textContent = 'Ver pedido (' + n + ')';
-    if (cambio && !quieto) { badge.classList.remove('salta'); void badge.offsetWidth; badge.classList.add('salta'); }
+    badge.textContent = n; badge.hidden = !n; botPedido.setAttribute('aria-label', 'Ver tu pedido, ' + n + (n === 1 ? ' producto' : ' productos')); $('barraTxt').textContent = 'Ver pedido (' + n + ')';
+    if (cambio) mostrarCab();
+    if (cambio && !quieto) { botPedido.classList.remove('salta'); void botPedido.offsetWidth; botPedido.classList.add('salta'); }
     return { suma: suma, faltan: faltan };
   }
 
@@ -139,11 +153,25 @@
     pedido[sku] = (pedido[sku] || 0) + (mas ? 1 : -1);
     if (pedido[sku] <= 0) delete pedido[sku];
     guardar(); pintar(true);
+    if (mas && caja) volar(caja.closest('[data-prod]').querySelector('img'));
     $('listo').classList.remove('ver');
     // el botón tocado se vuelve a dibujar: el foco no se pierde
     var f = caja ? caja.querySelector('[data-mas]') : enPanel && (items.querySelector((mas ? '[data-mas="' : '[data-menos="') + sku + '"]') || $('cerrar'));
     if (f) f.focus({ preventScroll: true });
   });
+
+  // la foto viaja al pedido: confirma que se agregó, dura medio segundo
+  function volar(img) {
+    if (quieto || !img.animate) return;
+    var a = img.getBoundingClientRect(), barra = $('barra'), dest = barra.offsetParent !== null || getComputedStyle(barra).display !== 'none' ? barra : botPedido, b = dest.getBoundingClientRect();
+    // la cabecera puede estar entrando: se apunta a donde va a quedar
+    var bTop = dest === botPedido ? b.top - cab.getBoundingClientRect().top : b.top;
+    var t = Math.min(a.width, 170), c = img.cloneNode(); c.className = 'vuela'; c.alt = ''; c.removeAttribute('loading');
+    c.style.cssText = 'width:' + t + 'px;height:' + t + 'px;left:' + (a.left + a.width / 2 - t / 2) + 'px;top:' + (a.top + a.height / 2 - t / 2) + 'px';
+    document.body.appendChild(c);
+    c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (bTop + b.height / 2 - a.top - a.height / 2) + 'px) rotate(200deg) scale(.14)', opacity: .5 }],
+      { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () { c.remove(); };
+  }
 
   var panel = $('panel'), velo = $('velo'), ultimoFoco = null;
   function abrir() {
@@ -157,7 +185,7 @@
     if (window.lenisInst) window.lenisInst.start();
     if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
   }
-  $('carroFlot').addEventListener('click', abrir); $('barra').addEventListener('click', abrir);
+  botPedido.addEventListener('click', abrir); $('barra').addEventListener('click', abrir);
   $('cerrar').addEventListener('click', cerrar); $('irCarta').addEventListener('click', cerrar); velo.addEventListener('click', cerrar);
   panel.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
@@ -216,16 +244,16 @@
 
   pintar(false);
 
-  // ---------- encabezado y navegación ----------
-  var head = $('head'), arriba = $('arriba');
-  if (arriba) new IntersectionObserver(function (en) { head.classList.toggle('solida', !en[0].isIntersecting); }).observe(arriba);
+  // ---------- navegación del celular ----------
   var menuBtn = $('menuBtn'), menu = $('menuMovil');
   function menuToggle(si) {
     menu.classList.toggle('abierto', si);
     menuBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', si ? 'Cerrar navegación' : 'Abrir navegación');
+    if (si || window.scrollY <= 8) mostrarCab();
   }
   menuBtn.addEventListener('click', function () { menuToggle(!menu.classList.contains('abierto')); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#menuMovil,#menuBtn')) menuToggle(false); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menuToggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; menuToggle(false); if (panel.classList.contains('abierto')) cerrar(); });
 
@@ -237,7 +265,7 @@
     if (quieto) deshelar();
     else {
       video.muted = true;
-      video.src = 'video/portada-' + (window.matchMedia('(max-width:900px)').matches ? 'v' : 'h') + '.mp4';
+      video.src = 'video/portada-' + (window.matchMedia('(max-width:860px)').matches ? 'v' : 'h') + '.mp4';
       video.addEventListener('playing', deshelar, { once: true });
       // el video solo corre mientras se ve la portada
       new IntersectionObserver(function (en) {
@@ -248,59 +276,35 @@
     esc1.addEventListener('animationend', function () { esc1.remove(); });
   }
 
+  // en el celular, el WhatsApp flotante no tapa los botones de agregar ni el de la reserva
+  var viendo = {}, ioM = new IntersectionObserver(function (en) {
+    en.forEach(function (x) { viendo[x.target.id] = x.isIntersecting; });
+    document.body.classList.toggle('en-menu', !!(viendo.menu || viendo.chipa || viendo.eventos));
+  }, { rootMargin: '-60% 0px 0px 0px' });
+  ioM.observe($('menu')); ioM.observe($('chipa')); ioM.observe($('eventos'));
+
   // ---------- links ----------
   var links = $('links');
   if (links) {
-    var L = [];
+    var L = [['#menu', 'i-menu-carta', 'Menú']];
     if (WA) L.push([CANAL.url, 'i-wa', 'WhatsApp']);
-    L.push(['menu.html', 'i-menu-carta', 'Menú', 'principal']);
     L.push(['https://www.instagram.com/' + D.instagram + '/', 'i-ig', 'Instagram']);
     if (D.pedidosya) L.push([D.pedidosya, 'i-moto', 'PedidosYa']);
-    if (L.length < 4) L.push(['https://www.google.com/maps/search/?api=1&query=Donado+695+Bah%C3%ADa+Blanca', 'i-pin', 'Cómo llegar']);
-    if (L.length < 4) L.push(['tel:+542914539072', 'i-tel', 'Llamar']);
     links.innerHTML = L.map(function (x) {
-      return '<li><a href="' + esc(x[0]) + '"' + (/^http/.test(x[0]) ? ' target="_blank" rel="noopener"' : '') + (x[3] ? ' class="principal"' : '') + '>' + icono(x[1]) + x[2] + '</a></li>';
+      return '<li><a href="' + esc(x[0]) + '"' + (/^http/.test(x[0]) ? ' target="_blank" rel="noopener"' : '') + '>' + icono(x[1]) + x[2] + '</a></li>';
     }).join('');
   }
 
-  // ---------- secciones que siguen el scroll ----------
-  // un solo ciclo de cuadros, que corre únicamente mientras alguna de estas secciones está a la vista
-  var activas = [], corriendo = false;
-  function ciclo() { activas.forEach(function (s) { s.f(avance(s.el)); }); if (activas.length) requestAnimationFrame(ciclo); else corriendo = false; }
-  function avance(el) { var r = el.getBoundingClientRect(), t = r.height - window.innerHeight; return t > 0 ? Math.min(1, Math.max(0, -r.top / t)) : 1; }
-  function seguir(el, f) {
-    var s = { el: el, f: f }; f(avance(el));
-    new IntersectionObserver(function (en) {
-      var i = activas.indexOf(s);
-      if (en[0].isIntersecting && i < 0) { activas.push(s); if (!corriendo) { corriendo = true; requestAnimationFrame(ciclo); } }
-      else if (!en[0].isIntersecting && i >= 0) { activas.splice(i, 1); f(avance(el)); }
-    }).observe(el);
+  // ---------- las pizzas entran rodando, una sola vez y sin frenar a nadie ----------
+  var lp = $('listaPizzas');
+  if (!quieto && lp.getBoundingClientRect().top > window.innerHeight * .9) {
+    lp.classList.add('por-entrar');
+    var ioP = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      ioP.disconnect(); lp.classList.remove('por-entrar'); lp.classList.add('entran');
+    }, { rootMargin: '0px 0px -8% 0px' });
+    ioP.observe(lp);
   }
-
-  var vid = document.querySelector('.vidriera');
-  if (vid) {
-    var P = D.productos.filter(function (p) { return p.recorte; }), giro = $('vidGiro'), lis = $('vidLista'), actual = -1;
-    vid.style.setProperty('--n', P.length);
-    giro.innerHTML = P.map(function (p) { return '<img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860" loading="lazy" decoding="async">'; }).join('');
-    lis.innerHTML = P.map(function (p, i) {
-      return '<li><button class="vid-nombre" data-ir="' + i + '">' + esc(p.nombre) + '</button><div class="vid-det"><div><p>' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></div></div></li>';
-    }).join('');
-    seguir(vid, function (p) {
-      var x = p * P.length, i = Math.min(P.length - 1, Math.floor(x));
-      giro.style.setProperty('--giro', Math.min(1, x - i).toFixed(3));
-      if (i === actual) return;
-      actual = i;
-      [].forEach.call(giro.children, function (im, k) { im.className = k === i ? 'activa' : k < i ? 'antes' : ''; im.setAttribute('aria-hidden', k !== i); });
-      [].forEach.call(lis.children, function (li, k) { li.classList.toggle('activa', k === i); li.firstChild.setAttribute('aria-expanded', k === i); });
-    });
-    lis.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-ir]'); if (!b) return;
-      var y = vid.getBoundingClientRect().top + window.scrollY + (vid.offsetHeight - window.innerHeight) * ((+b.getAttribute('data-ir') + .5) / P.length);
-      if (window.lenisInst) window.lenisInst.scrollTo(y, { duration: .9 }); else window.scrollTo(0, y);
-    });
-  }
-  var taller = document.querySelector('.taller');
-  if (taller && !quieto) seguir(taller, function (p) { taller.style.setProperty('--p', Math.min(1, p / .8).toFixed(4)); });
 
   // ---------- reserva para eventos ----------
   var fe = $('formEvento');
@@ -310,7 +314,8 @@
     fe.addEventListener('submit', function (e) {
       e.preventDefault();
       var n = $('evNombre'), per = $('evPersonas'), notas = $('evNotas').value.trim();
-      if (!validar([[n, !n.value.trim()], [fecha, !fecha.value || fecha.value < iso], [per, !(+per.value >= 1)]])) return;
+      var bien = validar([[n, !n.value.trim()], [per, !(+per.value >= 1)], [fecha, !fecha.value || fecha.value < iso]]);
+      if (!bien) return;
       var l = ['¡Hola! Quiero reservar para un evento:', 'Nombre: ' + n.value.trim(), 'Fecha: ' + fecha.value.split('-').reverse().join('/'), 'Personas: ' + per.value];
       if (notas) l.push('Me gustaría: ' + notas);
       mandar(l.join('\n'), $('listoEvento'), 'tu reserva');
@@ -327,17 +332,8 @@
     if (D.resenasLink) { $('resLink').href = D.resenasLink; $('resLink').hidden = false; }
   }
   if ($('horas') && D.horarios.length) {
-    $('horas').innerHTML = D.horarios.map(function (h) { return '<li><b>' + esc(h.dia) + '</b><span>' + esc(h.horas) + '</span></li>'; }).join('');
+    $('horas').innerHTML = D.horarios.map(function (h) { return '<li><b>' + esc(h.dia) + '</b><span>' + esc(h.horas).split(' y ').map(function (t) { return '<i>' + t + '</i>'; }).join(' y ') + '</span></li>'; }).join('');
     $('horas').hidden = false; $('avisoHoras').hidden = true;
-  }
-
-  // ---------- categorías del menú ----------
-  var cats = document.querySelectorAll('.cats a');
-  if (cats.length) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) cats.forEach(function (a) { a.classList.toggle('aca', a.getAttribute('href') === '#' + x.target.id); }); });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    document.querySelectorAll('.menu-sec').forEach(function (s) { io.observe(s); });
   }
 
   // ---------- scroll suave: Lenis 1.3.26, lerp 0.09, autoRaf ----------

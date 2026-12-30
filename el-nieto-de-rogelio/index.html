@@ -20,165 +20,125 @@
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="video/portada-v.jpg" media="(max-width:900px)">
-<link rel="preload" as="image" href="video/portada-h.jpg" media="(min-width:900.1px)">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Smythe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Stint+Ultra+Condensed&text=L&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/portada-v.jpg" media="(max-width:860px)">
+<link rel="preload" as="image" href="video/portada-h.jpg" media="(min-width:860.1px)">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header class="head clara" id="head">
+<header class="cab" id="cab">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="El nieto de Rogelio, inicio">
-      <img src="img/logo.jpg" alt="" width="46" height="46">
-      <div><b>El nieto de Rogelio</b><span>Pizzas y chipá artesanales</span></div>
-    </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="menu.html">Menú</a>
-      <a href="#quien-soy">Quién soy</a>
+    <a class="marca" href="#inicio" aria-label="El nieto de Rogelio, inicio"><img src="img/logo.webp" alt="" width="40" height="40">El nieto de Rogelio</a>
+    <nav aria-label="Secciones">
+      <a href="#menu">Menú</a>
       <a href="#eventos">Reserva para eventos</a>
       <a href="#donde">Dónde estamos</a>
-      <a class="btn btn-carbon" data-chat href="https://ig.me/m/elnietoderogelio" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Escribinos</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir navegación"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="cab-pedido" id="abrirPedido"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span class="cab-txt">Pedido</span><span class="badge" id="badge" hidden>0</span></button>
+    <button class="cab-menu" id="menuBtn" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir navegación"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="desplegable" id="menuMovil">
+    <a href="#menu">Menú</a>
+    <a href="#chipa">Chipá</a>
+    <a href="#eventos">Reserva para eventos</a>
+    <a href="#quien-soy">¿Quién soy?</a>
+    <a href="#donde">Dónde estamos</a>
   </div>
 </header>
-<div class="menu-movil" id="menuMovil" data-lenis-prevent>
-  <a href="menu.html">Menú</a>
-  <a href="#quien-soy">Quién soy</a>
-  <a href="#eventos">Reserva para eventos</a>
-  <a href="#donde">Dónde estamos</a>
-  <a class="btn btn-carbon" data-chat href="https://ig.me/m/elnietoderogelio" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Escribinos</a>
-</div>
 
 <main>
-  <div id="arriba" style="position:absolute;top:0;height:24px;width:1px" aria-hidden="true"></div>
-
   <section class="hero" id="inicio">
     <div class="hero-fondo" aria-hidden="true">
-      <picture><source media="(max-width:900px)" srcset="video/portada-v.jpg"><img src="video/portada-h.jpg" alt=""></picture>
+      <picture><source media="(max-width:860px)" srcset="video/portada-v.jpg"><img src="video/portada-h.jpg" alt=""></picture>
       <video muted loop playsinline preload="metadata" id="videoHero"></video>
     </div>
     <div class="escarcha" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>Freezer lleno, corazón contento.</h1>
-      <p>Pizzas y chipá artesanales, listos para hornear. Hechos en Bahía Blanca.</p>
+      <h1 class="ancha">Freezer lleno, <span>corazón contento.<svg viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 15C150 5 400 3 596 9"/></svg></span></h1>
+      <p>Pizzas y chipá artesanales, listos para hornear. Pedí por WhatsApp y retirá en Donado 695.</p>
       <div class="ctas">
-        <a class="btn btn-papel" href="menu.html"><svg class="ico" aria-hidden="true"><use href="#i-menu-carta"/></svg>Ver menú</a>
-        <a class="btn btn-linea-papel" href="https://www.google.com/maps/search/?api=1&amp;query=Donado+695+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+        <a class="btn btn-naranja btn-grande" href="#menu">Armar mi pedido</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Donado+695+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pizzas papel" id="menu">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <h2 class="ancha">Elegí tu pizza</h2>
+          <p>Masa fermentada en frío 48 horas. Van al horno a 300°, de 10 a 15 minutos.</p>
+        </div>
+        <a class="ir" href="#chipa">Ver los chipá<svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
+      </div>
+      <div class="pizzas-lista" id="listaPizzas"></div>
+    </div>
+  </section>
+
+  <section class="chipas" id="chipa">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <h2 class="ancha">Chipá extra grande, extra queso</h2>
+          <p>Para horno o freidora de aire, de 200 a 220°. Listos en 15 minutos.</p>
+        </div>
+      </div>
+      <div class="chipas-lista" id="listaChipa"></div>
+    </div>
+  </section>
+
+  <section class="eventos" id="eventos">
+    <div class="wrap">
+      <div class="ev-texto">
+        <h2 class="ancha">Reserva para eventos</h2>
+        <p>Decinos qué día es y cuántos son. Te respondemos por mensaje.</p>
+      </div>
+      <form class="ev-form" id="formEvento" novalidate>
+        <div class="campo"><label for="evNombre">Nombre</label><input id="evNombre" autocomplete="name" aria-describedby="evNombreErr" required><span class="err" id="evNombreErr">Poné tu nombre.</span></div>
+        <div class="ev-dos">
+          <div class="campo"><label for="evFecha">Fecha</label><input id="evFecha" type="date" aria-describedby="evFechaErr" required><span class="err" id="evFechaErr">Elegí una fecha de hoy en adelante.</span></div>
+          <div class="campo"><label for="evPersonas">Personas</label><input id="evPersonas" type="number" inputmode="numeric" min="1" placeholder="Ej.: 20" aria-describedby="evPersonasErr" required><span class="err" id="evPersonasErr">Poné cuántos son.</span></div>
+        </div>
+        <div class="campo"><label for="evNotas">¿Qué te gustaría pedir? <span>(opcional)</span></label><textarea id="evNotas" placeholder="Ej.: pizzas variadas y chipá"></textarea></div>
+        <button class="btn btn-naranja btn-grande" type="submit" data-enviar="reserva"></button>
+        <p class="listo" id="listoEvento" role="status"></p>
+      </form>
+      <div class="ev-pizzas" aria-hidden="true">
+        <img src="img/recorte-cuatro-quesos.webp" alt="" width="860" height="860" loading="lazy">
+        <img src="img/recorte-especial.webp" alt="" width="860" height="860" loading="lazy">
       </div>
     </div>
   </section>
 
   <section class="quien" id="quien-soy">
     <div class="wrap">
+      <div>
+        <h2 class="ancha">¿Quién soy?</h2>
+        <p>Soy el nieto de Rogelio. Amaso a mano, rallo el queso en el taller y armo cada pizza una por una.</p>
+        <p>Vos la guardás en el freezer y la horneás cuando no hay ganas de cocinar.</p>
+      </div>
       <div class="quien-fotos">
-        <img class="grande" src="img/rallado.webp" alt="El nieto de Rogelio rallando el queso en su taller" width="1000" height="1302" loading="lazy">
-        <img class="chica" src="img/masa.webp" alt="Bollo de masa recién hecho sobre una asadera" width="800" height="1418" loading="lazy">
+        <img src="img/rallado.webp" alt="El nieto de Rogelio rallando el queso en su taller" width="1000" height="1302" loading="lazy">
+        <img src="img/masa.webp" alt="Bollo de masa recién hecho sobre una asadera" width="800" height="1418" loading="lazy">
+        <img src="img/equipo.webp" alt="Dos personas preparando la masa en la mesa de trabajo" width="900" height="1072" loading="lazy">
       </div>
-      <div class="quien-texto">
-        <h2 class="titulo">Soy el nieto de Rogelio</h2>
-        <p>Hago pizzas y chipá artesanales en Bahía Blanca, para que siempre tengas algo rico en el freezer.</p>
-        <p>Amaso a mano, rallo el queso en el taller y armo cada pizza una por una. Vos solo tenés que hornearla.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="links" aria-label="Links">
-    <div class="wrap"><ul id="links"></ul></div>
-  </section>
-
-  <section class="vidriera" id="pizzas" aria-labelledby="pizzasT">
-    <div class="vid-fija papel">
-      <div class="wrap">
-        <div class="vid-disco"><div class="vid-giro" id="vidGiro"></div></div>
-        <div class="vid-texto">
-          <h2 class="titulo" id="pizzasT">Nuestras pizzas</h2>
-          <ul class="vid-lista" id="vidLista"></ul>
-          <a class="link-menu" href="menu.html">Ver menú completo<svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chipas" id="chipa">
-    <div class="wrap">
-      <h2 class="titulo">Chipá, listo para hornear</h2>
-      <p class="bajada">Clásico, con pepperoni, con roquefort o mixto. Elegí la bolsa que te convenga.</p>
-      <div class="grilla de-4" data-cat="chipa"></div>
-      <p class="mas-menu"><a class="btn btn-carbon" href="menu.html">Ver menú completo<svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a></p>
-    </div>
-  </section>
-
-  <section class="taller" id="como-se-hacen">
-    <div class="tal-fija">
-      <div class="tal-foto"><picture><source media="(max-width:900px)" srcset="img/masa.webp"><img src="img/masa-ancha.webp" alt="Manos dándole forma a un bollo de masa" width="1444" height="895" loading="lazy"></picture></div>
-      <div class="tal-texto">
-        <h2>Inteligencia artesanal</h2>
-        <p>La masa fermenta en frío durante 48 horas. No tiene apuro, y se nota.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="resolver" aria-labelledby="resolverT">
-    <div class="wrap">
-      <h2 class="titulo" id="resolverT">¿Cómo resolver tus comidas?</h2>
-      <p class="bajada">Tranqui, nosotros lo resolvemos.</p>
-      <ol class="pasos">
-        <li><span class="circ"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg></span><div><h3>Elegís tus sabores</h3><p>Pasás por Donado 695 o nos mandás el pedido.</p></div></li>
-        <li><span class="circ"><svg class="ico" aria-hidden="true"><use href="#i-heladera"/></svg></span><div><h3>Los guardás en el freezer</h3><p>Siempre tenés algo a mano para cuando no hay ganas de cocinar.</p></div></li>
-        <li><span class="circ"><svg class="ico" aria-hidden="true"><use href="#i-fuego"/></svg></span><div><h3>Al horno y a la mesa</h3><p><strong>Pizzas:</strong> a 300°, de 10 a 15 minutos.</p><p><strong>Chipá:</strong> de 200 a 220°, 15 minutos, en horno o freidora de aire.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="eventos papel" id="eventos">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="titulo">Reserva para eventos</h2>
-        <p>¿Se viene un cumpleaños, una juntada o algo del trabajo? Reservá con anticipación y llegá con la comida resuelta.</p>
-        <p>Contanos la fecha y cuántos son. Te respondemos por mensaje.</p>
-      </div>
-      <form class="form" id="formEvento" novalidate>
-        <div class="campo">
-          <label for="evNombre">Nombre</label>
-          <input id="evNombre" autocomplete="name" required>
-          <span class="err">Poné tu nombre.</span>
-        </div>
-        <div class="dos">
-          <div class="campo">
-            <label for="evFecha">Fecha</label>
-            <input id="evFecha" type="date" required>
-            <span class="err">Elegí una fecha a futuro.</span>
-          </div>
-          <div class="campo">
-            <label for="evPersonas">Personas</label>
-            <input id="evPersonas" type="number" inputmode="numeric" min="1" required>
-            <span class="err">Poné cuántos son.</span>
-          </div>
-        </div>
-        <div class="campo">
-          <label for="evNotas">¿Qué te gustaría? <span>(opcional)</span></label>
-          <textarea id="evNotas" placeholder="Ej.: pizzas variadas y chipá para picar"></textarea>
-        </div>
-        <button class="btn btn-carbon" type="submit" data-enviar="reserva"></button>
-        <p class="listo" id="listoEvento" role="status"></p>
-      </form>
     </div>
   </section>
 
   <section class="resenas" id="resenas" hidden>
     <div class="wrap">
-      <div class="res-cab"><h2 class="titulo">Lo que dicen los que ya probaron</h2><a class="link-menu" id="resLink" target="_blank" rel="noopener" hidden>Ver en Google<svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
-      <ul class="res-lista" id="resLista" tabindex="0" aria-label="Reseñas" data-lenis-prevent-horizontal></ul>
+      <div class="sec-cab"><h2 class="ancha">Lo que dicen los que ya probaron</h2><a class="ir" id="resLink" target="_blank" rel="noopener" hidden>Ver en Google<svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+      <ul class="res-lista" id="resLista" tabindex="0" aria-label="Reseñas"></ul>
     </div>
   </section>
 
   <section class="donde" id="donde">
     <div class="wrap">
       <div>
-        <h2 class="titulo">Conseguilas en Donado 695</h2>
-        <p class="dir">Donado 695, Bahía Blanca</p>
-        <p>Nos encontrás en Rogelio Pastas Frescas Artesanales.</p>
+        <h2 class="ancha">Donado 695, Bahía Blanca</h2>
+        <p>Retirás en Rogelio Pastas Frescas Artesanales.</p>
         <ul class="horas" id="horas" hidden></ul>
         <div class="acciones">
           <a class="btn btn-carbon" href="https://www.google.com/maps/search/?api=1&amp;query=Donado+695+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
@@ -195,16 +155,8 @@
 
 <footer>
   <div class="wrap">
-    <a class="marca" href="https://www.instagram.com/elnietoderogelio/" target="_blank" rel="noopener">
-      <img src="img/logo.jpg" alt="" width="46" height="46" loading="lazy">
-      <div><b>El nieto de Rogelio</b><span>@elnietoderogelio</span></div>
-    </a>
-    <nav aria-label="Pie de página">
-      <a href="menu.html">Menú</a>
-      <a href="#quien-soy">Quién soy</a>
-      <a href="#eventos">Reserva para eventos</a>
-      <a href="#donde">Dónde estamos</a>
-    </nav>
+    <ul class="links" id="links"></ul>
+    <div class="firma"><img src="img/logo.webp" alt="" width="52" height="52" loading="lazy"><div><b>El nieto de Rogelio</b>Pizzas y chipá artesanales, Bahía Blanca</div></div>
   </div>
 </footer>
 
