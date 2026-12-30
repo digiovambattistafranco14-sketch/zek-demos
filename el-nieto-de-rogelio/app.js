@@ -110,7 +110,6 @@
   }
 
   function control(id) {
-    if (porId[id].estado !== 'venta') return '<span class="agotado">Sin stock</span>';
     var n = pedido[id] || 0, nom = esc(porId[id].nombre);
     if (!n) return '<button class="sumar" data-mas="' + id + '" aria-label="Agregar ' + nom + ' al pedido">' + icono('i-mas') + '<span>Agregar</span></button>';
     return '<span class="contador"><button data-menos="' + id + '" aria-label="Sacar ' + nom + '">' + icono('i-menos') + '</button>' +
@@ -120,26 +119,26 @@
   function pie(id) { return precioDe(id) + '<span data-ctrl="' + id + '">' + control(id) + '</span>'; }
   function peso(v) { return v.unidades + ' unidades, ' + v.gramos + ' g'; }
 
-  // lo oculto no se dibuja; de un chipá con tamaños se muestran los que quedan
+  // lo que no tiene stock no se dibuja; de un chipá con tamaños se muestran los que quedan
   function de(cat) {
-    return D.productos.filter(function (p) { return p.cat === cat && (p.variantes || [p]).some(function (x) { return estado(x) !== 'oculta'; }); });
+    return D.productos.filter(function (p) { return p.cat === cat && (p.variantes || [p]).some(hay); });
   }
-  function hayDe(p) { return (p.variantes || [p]).some(function (x) { return estado(x) === 'venta'; }); }
+  function hay(x) { return estado(x) === 'venta'; }
   function nada(que) { return '<p class="sin-nada">Por ahora no hay ' + que + '.</p>'; }
 
   var elegida = {};
   function dibujarMenu() {
     $('listaPizzas').innerHTML = de('pizzas').map(function (p, i) {
-      return '<article class="pizza' + (hayDe(p) ? '' : ' sin-stock') + '" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
+      return '<article class="pizza" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
         '<h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></article>';
     }).join('') || nada('pizzas');
 
     $('listaChipa').innerHTML = de('chipa').map(function (p) {
-      var vs = p.variantes.filter(function (x) { return estado(x) !== 'oculta'; });
-      var v = vs.filter(function (x) { return x.id === elegida[p.id]; })[0] || vs.filter(function (x) { return estado(x) === 'venta'; })[0] || vs[0];
+      var vs = p.variantes.filter(hay);
+      var v = vs.filter(function (x) { return x.id === elegida[p.id]; })[0] || vs[0];
       var tam = vs.length < 2 ? '' :
         '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + vs.map(function (x) { return '<button data-var="' + x.id + '" aria-pressed="' + (x === v) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>';
-      return '<article class="chipa' + (hayDe(p) ? '' : ' sin-stock') + '" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
+      return '<article class="chipa" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
         '<div class="cuerpo"><h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p>' + tam + '<span class="peso">' + peso(v) + '</span><div class="pie">' + pie(v.id) + '</div></div></article>';
     }).join('') || nada('chipá');
   }

@@ -5,7 +5,7 @@
   var B = window.NIETO_BASE || {}, CONECTADA = !!(B.url && B.clave);
   var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
   var LIB_HASH = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
-  var ESTADOS = { venta: 'En venta', sin_stock: 'Sin stock', oculta: 'No mostrar' };
+  var ESTADOS = { venta: 'En venta', sin_stock: 'Sin stock' };
 
   // con la web conectada, se entra siempre por el link principal: ahí queda guardada la sesión
   if (CONECTADA && /\.github\.io$/.test(location.hostname)) { location.replace('https://elnietoderogelio.vercel.app/admin/'); return; }
@@ -130,13 +130,12 @@
   }
   function cuantas(k) { return items.filter(function (i) { return i.estado === k; }).length; }
   function resumir() {
-    var s = cuantas('sin_stock'), o = cuantas('oculta'), p = items.filter(function (i) { return !i.precio && i.estado !== 'oculta'; }).length;
+    var s = cuantas('sin_stock'), p = items.filter(function (i) { return !i.precio && i.estado === 'venta'; }).length;
     var t = [cuantas('venta') + ' en venta'];
     if (s) t.push(s + ' sin stock');
-    if (o) t.push(o + ' sin mostrar');
     $('resumen').textContent = t.join(', ') + '.' + (p ? ' ' + p + ' sin precio: la web dice "Consultá el precio".' : '');
   }
-  function tomar(f) { var it = porId[f.id]; if (it) { it.precio = f.precio; it.estado = ESTADOS[f.estado] ? f.estado : 'venta'; } }
+  function tomar(f) { var it = porId[f.id]; if (it) { it.precio = f.precio; it.estado = f.estado === 'venta' ? 'venta' : 'sin_stock'; } }
 
   function abrirPanel() {
     ver('vistaPanel');
@@ -177,7 +176,7 @@
   function cerrarNota() { clearTimeout(reloj); $('nota').classList.remove('ver'); volver = null; }
   $('deshacer').addEventListener('click', function () { var v = volver; cerrarNota(); if (v) v(); });
 
-  var DICE = { venta: 'está en venta', sin_stock: 'quedó sin stock', oculta: 'ya no aparece en la web' };
+  var DICE = { venta: 'volvió a la web', sin_stock: 'ya no aparece en la web' };
   function cambiarEstado(it, nuevo, esVuelta) {
     var antes = it.estado; if (nuevo === antes) return;
     var li = liDe(it.id); if (!li.classList.contains('cambiada')) pie(li, '');

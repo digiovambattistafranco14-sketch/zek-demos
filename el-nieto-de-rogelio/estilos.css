@@ -154,12 +154,6 @@ html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
   .pizza:hover > img{transform:rotate(16deg) scale(1.05)}
   .sumar:hover{background:var(--papel)}
 }
-/* sin stock: se ve, pero no se puede pedir */
-.agotado{display:inline-flex;align-items:center;height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #5d554c;color:#DDD6CD;font-weight:700;font-size:15px;white-space:nowrap}
-.sin-stock .sabor{color:#A79E94}
-.pizza.sin-stock > img{filter:grayscale(1) brightness(.6)}
-.sin-stock .foto img{filter:grayscale(1) brightness(.75)}
-.pizza.sin-stock:hover > img{transform:none}
 .sin-nada{grid-column:1 / -1;margin:0;font-size:19px;font-weight:600;color:var(--carbon)}
 .aviso-stock{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--claro);color:var(--carbon);font-size:15px}
 /* entran rodando una sola vez */
@@ -170,7 +164,7 @@ html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
 
 /* ---------- chipá ---------- */
 .chipas{padding:96px 0;background:var(--papel)}
-.chipas-lista{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:20px}
+.chipas-lista{display:grid;grid-template-columns:repeat(auto-fit, calc((100% - 60px) / 4));justify-content:center;gap:20px}
 .chipa{display:flex;flex-direction:column;border-radius:var(--r);background:var(--carbon);color:var(--papel);overflow:hidden}
 .chipa .foto{aspect-ratio:3/4;overflow:hidden;background:#f1efee}
 .chipa .foto img{width:100%;height:100%;object-fit:cover}
@@ -344,6 +338,10 @@ html.lenis,html.lenis body{height:auto}
   .chipas-lista{grid-template-columns:1fr 1fr}
   .chipa .foto{aspect-ratio:1}
 }
+/* si falta alguno por stock, el que queda solo va al centro */
+@media (min-width:861px){.pizza:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 113px)}}
+@media (min-width:861px) and (max-width:1080px){.pizza:last-child:nth-child(odd){width:calc(50% - 74px)}}
+@media (min-width:561px) and (max-width:1080px){.chipa:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}}
 @media (min-width:861px) and (max-width:1000px){
   .pizza .precio.hay{font-size:20px}
   .pizza .sumar{width:46px;padding:0;justify-content:center}
