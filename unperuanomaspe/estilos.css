@@ -85,9 +85,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes entrada-sale {
   to { transform: translateY(-100%); visibility: hidden; }
 }
-.con-entrada .portada-cap, .con-entrada .trio, .con-entrada .portada-pie {
+.con-entrada .marca, .con-entrada .portada-cap, .con-entrada .trio, .con-entrada .portada-pie {
   animation: subir .7s var(--suave) both;
 }
+.con-entrada .marca { animation-delay: 1.1s; }
 .con-entrada .portada-cap { animation-delay: 1.15s; }
 .con-entrada .trio { animation-delay: 1.25s; }
 .con-entrada .portada-pie { animation-delay: 1.35s; }
@@ -105,11 +106,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   max-width: 1080px; margin: 0 auto; height: 60px;
   display: flex; align-items: center; gap: 10px;
   padding: 0 8px 0 14px;
-  background: rgba(0, 0, 0, .86);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: 999px; color: var(--blanco);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
+  background: var(--blanco);
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 999px; color: var(--negro);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, .45);
 }
 .cab-marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1rem; letter-spacing: -.01em; margin-right: auto; white-space: nowrap; min-width: 0; }
 .cta-largo { display: none; }
@@ -117,14 +117,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .cab-links { display: none; position: relative; }
 .cab-links a {
   position: relative; z-index: 1; display: block; padding: 9px 16px; border-radius: 999px;
-  text-decoration: none; font-weight: 600; font-size: .95rem; color: rgba(255,255,255,.78);
+  text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--texto-2);
   transition: color .2s;
 }
-.cab-links a:hover, .cab-links a.activo { color: var(--blanco); }
+.cab-links a:hover { color: var(--negro); }
+.cab-links a.activo { color: var(--blanco); }
 .cab-marcador {
   position: absolute; z-index: 0; top: 0; height: 100%; left: 0; width: 0;
-  border-radius: 999px; background: rgba(255,255,255,.14);
-  box-shadow: inset 0 -3px 0 var(--rojo);
+  border-radius: 999px; background: var(--negro);
   opacity: 0; transition: transform .4s var(--suave), width .4s var(--suave), opacity .25s;
 }
 .cab-cta {
@@ -134,7 +134,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .cab-cta:hover { background: var(--rojo-osc); }
 .cab-menu {
-  width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.12);
+  width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--negro);
   display: grid; place-content: center; gap: 6px; cursor: pointer;
 }
 .cab-menu span { display: block; width: 18px; height: 2.5px; border-radius: 2px; background: var(--blanco); transition: transform .3s var(--suave); }
@@ -164,12 +164,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .menu-movil .btn { margin-top: 10px; }
 .menu-ig { color: rgba(255,255,255,.7); font-weight: 600; text-align: center; }
 
+/* header blanco: el botón del menú va en negro */
+.cab-barra { height: 64px; }
+
 /* ---------- Portada ---------- */
 .portada { background: var(--negro); color: var(--blanco); padding: 96px 0 52px; overflow: hidden; }
 .portada-in { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; display: grid; gap: 28px; justify-items: center; text-align: center; }
 .portada-cap {
-  font-weight: 800; font-size: clamp(1.6rem, 6.6vw, 3.5rem); line-height: 1.12; letter-spacing: -.02em;
-  max-width: 17ch; text-wrap: balance;
+  font-weight: 900; font-size: clamp(2.5rem, 11.5vw, 3.4rem); line-height: .98; letter-spacing: -.04em;
+  max-width: 12ch; text-wrap: balance;
 }
 .trio { display: flex; align-items: center; justify-content: center; gap: 0; width: 100%; padding: 8px 0 4px; }
 .trio-pill {
@@ -194,7 +197,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .trio-pill:hover { transform: rotate(-10deg) translateY(-8px); }
 }
 .portada-pie { display: grid; justify-items: center; gap: 18px; }
-.marca { width: min(44vw, 190px); height: auto; margin-bottom: -4px; }
+.marca { width: min(34vw, 140px); height: auto; margin-bottom: -14px; }
 .portada-bajada { color: rgba(255,255,255,.74); max-width: 40ch; font-size: 1.05rem; }
 .portada-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; }
 .portada-datos li {
@@ -209,15 +212,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 900px) {
   .portada { padding: 132px 0 88px; }
   .portada-in {
-    grid-template-columns: 1fr 1fr; grid-template-areas: "cap trio" "pie trio";
-    align-items: start; justify-items: start; text-align: left; column-gap: 48px; row-gap: 30px;
+    grid-template-columns: 1.1fr 1fr; grid-template-areas: "marca trio" "cap trio" "pie trio";
+    align-items: start; justify-items: start; text-align: left; column-gap: 48px; row-gap: 26px;
   }
-  .portada-cap { grid-area: cap; font-size: clamp(2.6rem, 4.3vw, 3.75rem); max-width: 15ch; align-self: end; }
+  .portada-cap { grid-area: cap; font-size: clamp(3.4rem, 5.6vw, 5rem); max-width: 11ch; }
   .trio { grid-area: trio; align-self: center; }
   .portada-pie { grid-area: pie; justify-items: start; }
   .trio-pill { width: 160px; }
   .trio-pill.t2 { width: 220px; margin: 0 -14px; }
-  .marca { width: 210px; margin-left: -10px; }
+  .marca { grid-area: marca; width: 170px; margin: 0 0 -10px -8px; align-self: end; }
   .portada-datos { max-width: 440px; }
   .portada-botones { justify-content: flex-start; }
 }
