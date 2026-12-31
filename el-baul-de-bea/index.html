@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Baúl de Bea · Punto de cruz hecho a mano en Bilbao</title>
+<meta name="description" content="Marcapáginas, llaveros y bolsas bordadas en punto de cruz, ropa de bebé de punto y encargos a medida, hechos a mano por Bea en Bilbao. Pedidos por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="El Baúl de Bea · Punto de cruz hecho a mano en Bilbao">
+<meta property="og:description" content="Marcapáginas, llaveros, bolsas bordadas y encargos a medida, hechos a mano por Bea. Haz tu pedido por WhatsApp.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo.webp">
+<link rel="preload" href="fuentes/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/marcapaginas-arcoiris-s.webp" imagesrcset="img/marcapaginas-arcoiris-s.webp 560w, img/marcapaginas-arcoiris-l.webp 1040w" imagesizes="(min-width: 900px) 30vw, 56vw">
+<link rel="stylesheet" href="estilos.css?v=1">
+<script>
+  // Entrada corta: una vez por visita y nunca con "reducir movimiento"
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducir && !sessionStorage.getItem('baul-entrada')) d.classList.add('con-entrada');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="entrada" id="entrada" aria-hidden="true">
+  <div class="entrada__centro">
+    <svg class="entrada__corazon" id="corazon" viewBox="0 0 90 80" width="180" height="160"></svg>
+    <p class="entrada__nombre">El Baúl de Bea</p>
+  </div>
+</div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <div class="barra__dentro">
+    <a class="marca" href="#inicio" aria-label="El Baúl de Bea, ir al inicio">
+      <img src="img/logo.webp" width="44" height="44" alt="">
+      <span class="marca__texto">
+        <span class="marca__nombre">El Baúl de Bea</span>
+        <span class="marca__lugar">Punto de cruz en Bilbao</span>
+      </span>
+    </a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#baul" data-seccion="baul">El baúl</a>
+      <a href="#mar" data-seccion="mar">Cosas del mar</a>
+      <a href="#encargos" data-seccion="encargos">Encargos</a>
+      <a href="#contacto" data-seccion="contacto">Contacto</a>
+    </nav>
+    <button class="btn-pedido" type="button" id="abrirPedido" aria-haspopup="dialog" aria-controls="pedido">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h16l-1.4 10.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="btn-pedido__txt">Tu pedido</span>
+      <span class="btn-pedido__n" id="pedidoN" aria-label="productos en tu pedido">0</span>
+    </button>
+    <button class="btn-menu" type="button" id="abrirMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú">
+    <a href="#baul">El baúl</a>
+    <a href="#mar">Cosas del mar</a>
+    <a href="#encargos">Encargos a medida</a>
+    <a href="#ig">Instagram</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="menu__pie">
+    <a class="btn btn--wa" href="https://wa.me/34605621317?text=%C2%A1Hola%20Bea!%20Quiero%20hacer%20un%20pedido%20de%20El%20Ba%C3%BAl%20de%20Bea" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>Escríbeme por WhatsApp</a>
+    <p>605 62 13 17 · @el.baul.de.bea</p>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <!-- PORTADA -->
+  <section class="portada" id="inicio">
+    <div class="portada__dentro">
+      <div class="portada__texto">
+        <h1>Hecho a mano por Bea, con mucho cariño</h1>
+        <p class="portada__bajada">Marcapáginas, llaveros y bolsas bordadas en punto de cruz. Y lo que imagines, por encargo.</p>
+        <div class="portada__botones">
+          <a class="btn btn--granate" href="#baul">Ver lo que hay en el baúl</a>
+          <a class="btn btn--linea" href="#encargos">Hacer un encargo</a>
+        </div>
+        <ul class="portada__datos">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.7"/></svg>Envío a toda España por 3,90 €</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>En Bilbao, recogida gratis</li>
+        </ul>
+      </div>
+
+      <div class="portada__fotos">
+        <figure class="foto foto--alta">
+          <img src="img/marcapaginas-arcoiris-s.webp" srcset="img/marcapaginas-arcoiris-s.webp 560w, img/marcapaginas-arcoiris-l.webp 1040w" sizes="(min-width: 900px) 30vw, 56vw" width="1040" height="1700" alt="Marcapáginas de corazones del rojo al azul en punto de cruz, con borla de hilos" fetchpriority="high">
+          <figcaption><span>El que más se vende</span><b>Marcapáginas con borla · 9 €</b></figcaption>
+        </figure>
+        <figure class="foto foto--posavasos">
+          <img src="img/posavasos-lauburu-s.webp" srcset="img/posavasos-lauburu-s.webp 560w, img/posavasos-lauburu-l.webp 833w" sizes="(min-width: 900px) 22vw, 40vw" width="833" height="554" alt="Cuatro posavasos de punto de cruz: el lauburu en rojo, en verde y en negro, y la ikurriña">
+        </figure>
+        <figure class="foto foto--llaveros">
+          <img src="img/llaveros-lauburu-fresa-b-s.webp" srcset="img/llaveros-lauburu-fresa-b-s.webp 560w, img/llaveros-lauburu-fresa-b-l.webp 833w" sizes="(min-width: 900px) 22vw, 40vw" width="833" height="555" alt="Tres llaveros bordados: el lauburu, una fresa y la letra B, con su etiqueta de El Baúl de Bea">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINTA -->
+  <div class="cinta" role="list" aria-label="Cómo trabajo">
+    <span role="listitem">Hecho uno a uno</span>
+    <span role="listitem">Pedidos por WhatsApp</span>
+    <span role="listitem">Envío a toda España 3,90 €</span>
+    <span role="listitem">Recogida gratis en Bilbao</span>
+  </div>
+
+  <!-- EL BAÚL -->
+  <section class="baul" id="baul" aria-labelledby="t-baul">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2 id="t-baul">Lo que hay en el baúl</h2>
+        <p>Todo está hecho a mano por mí, uno a uno. Elige lo que te guste, añádelo a tu pedido y me lo mandas por WhatsApp con el mensaje ya escrito.</p>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Categorías" id="pestanas"></div>
+      <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+      <p class="baul__pie">Todo lo hago uno a uno, así que el tiempo de entrega depende del encargo. Envío por 3,90 € o recogida gratis en Bilbao.</p>
+    </div>
+  </section>
+
+  <!-- MAR -->
+  <section class="mar" id="mar" aria-labelledby="t-mar">
+    <div class="envoltura mar__dentro">
+      <div class="mar__texto">
+        <h2 id="t-mar">Faros, veleros y cosas del mar</h2>
+        <p>Para los nostálgicos del mar: faros, veleros, conchas y estrellas de mar en punto de cruz. En bolsas, en cuadros o donde tú quieras.</p>
+        <a class="btn btn--claro" href="https://wa.me/34605621317?text=Hola%20Bea%2C%20quiero%20algo%20marinero%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>Quiero algo marinero</a>
+      </div>
+      <div class="mar__fotos" tabindex="0" aria-label="Fotos de bordados del mar">
+        <figure><img src="img/faro-tira-s.webp" srcset="img/faro-tira-s.webp 560w, img/faro-tira-l.webp 697w" sizes="(min-width: 900px) 22vw, 62vw" width="697" height="780" loading="lazy" alt="Faro naranja y amarillo bordado en punto de cruz"><figcaption>El faro de mi capazo</figcaption></figure>
+        <figure><img src="img/velero-tira-s.webp" srcset="img/velero-tira-s.webp 560w, img/velero-tira-l.webp 697w" sizes="(min-width: 900px) 22vw, 62vw" width="697" height="820" loading="lazy" alt="Velero de velas roja y azul bordado en punto de cruz sobre tela Aida"><figcaption>Y su velero</figcaption></figure>
+        <figure><img src="img/concha-s.webp" srcset="img/concha-s.webp 560w, img/concha-l.webp 1093w" sizes="(min-width: 900px) 22vw, 62vw" width="1093" height="1092" loading="lazy" alt="Concha de mar azul en punto de cruz"><figcaption>Concha de mar</figcaption></figure>
+        <figure><img src="img/estrella-s.webp" srcset="img/estrella-s.webp 560w, img/estrella-l.webp 893w" sizes="(min-width: 900px) 22vw, 62vw" width="893" height="892" loading="lazy" alt="Estrella de mar azul en punto de cruz"><figcaption>Estrella de mar</figcaption></figure>
+        <figure><img src="img/faro-cuadro-s.webp" srcset="img/faro-cuadro-s.webp 560w, img/faro-cuadro-l.webp 900w" sizes="(min-width: 900px) 22vw, 62vw" width="900" height="1189" loading="lazy" alt="Cuadro de punto de cruz de un faro azul y blanco"><figcaption>Faro en cuadro</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCARGOS -->
+  <section class="encargos" id="encargos" aria-labelledby="t-enc">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2 id="t-enc">¿Tienes una idea? ¡La bordamos!</h2>
+        <p>Un nombre, una inicial, el dibujo que te gusta, un detalle para la profe… Cada pieza la hago especialmente para ti.</p>
+      </div>
+
+      <div class="encargos__grid">
+        <ol class="pasos">
+          <li><b>Escríbeme por WhatsApp</b><span>Cuéntame tu idea. Si tienes una foto o un dibujo, mándamelo.</span></li>
+          <li><b>Lo hablamos</b><span>Te digo el precio y el tiempo: cada encargo va a su ritmo.</span></li>
+          <li><b>Lo hago a mano</b><span>Puntada a puntada. Así se hacen las cosas bonitas.</span></li>
+          <li><b>Te lo mando</b><span>Envío por 3,90 €. Si eres de Bilbao, lo recoges gratis.</span></li>
+        </ol>
+
+        <form class="idea" id="idea" novalidate>
+          <h3>Cuéntame tu idea</h3>
+          <fieldset>
+            <legend>¿Qué te gustaría?</legend>
+            <div class="chips" data-grupo="que">
+              <label><input type="radio" name="que" value="un marcapáginas"><span>Marcapáginas</span></label>
+              <label><input type="radio" name="que" value="un llavero"><span>Llavero</span></label>
+              <label><input type="radio" name="que" value="una bolsa"><span>Bolsa</span></label>
+              <label><input type="radio" name="que" value="un cuadro o un cojín"><span>Cuadro o cojín</span></label>
+              <label><input type="radio" name="que" value="ropa de bebé"><span>Ropa de bebé</span></label>
+              <label><input type="radio" name="que" value="otra cosa"><span>Otra cosa</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Para quién es?</legend>
+            <div class="chips" data-grupo="para">
+              <label><input type="radio" name="para" value="Es para regalar"><span>Para regalar</span></label>
+              <label><input type="radio" name="para" value="Es para mí"><span>Para mí</span></label>
+              <label><input type="radio" name="para" value="Es para una boda, un bautizo o una comunión"><span>Boda, bautizo o comunión</span></label>
+            </div>
+          </fieldset>
+          <label class="campo">
+            <span>Tu idea</span>
+            <textarea name="texto" rows="3" placeholder="Por ejemplo: un marcapáginas con setas y el nombre de mi sobrina"></textarea>
+          </label>
+          <label class="campo">
+            <span>¿Para cuándo lo necesitas? <i>(si tienes fecha)</i></span>
+            <input type="text" name="fecha" placeholder="Por ejemplo: para el 14 de febrero">
+          </label>
+          <p class="idea__aviso" id="ideaAviso" role="status"></p>
+          <button class="btn btn--wa btn--ancho" type="submit">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>Enviar mi idea por WhatsApp</button>
+          <p class="idea__nota">Si tienes una foto o un dibujo, me lo mandas después en el chat.</p>
+        </form>
+      </div>
+
+      <div class="invitados">
+        <div class="invitados__arte" aria-hidden="true"><svg id="corazonGrande" viewBox="0 0 90 80"></svg></div>
+        <div class="invitados__texto">
+          <h3>Detalles para invitados</h3>
+          <p>Para bodas, bautizos y comuniones: marcapáginas con su tarjetita para tus invitados, a partir de 10 unidades.</p>
+          <p class="invitados__precio"><b>5,50 €</b> la unidad</p>
+          <div class="invitados__calc">
+            <div class="cantidad" aria-label="Cuántos marcapáginas">
+              <button type="button" data-inv="-1" aria-label="Uno menos">−</button>
+              <output id="invN">10</output>
+              <button type="button" data-inv="1" aria-label="Uno más">+</button>
+            </div>
+            <p class="invitados__total"><span id="invTxt">10 marcapáginas</span> <b id="invTotal">55 €</b></p>
+          </div>
+          <a class="btn btn--granate" id="invBtn" href="#" target="_blank" rel="noopener">Pedirlos por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig" id="ig" aria-labelledby="t-ig">
+    <div class="envoltura">
+      <div class="cabeza cabeza--fila">
+        <div>
+          <h2 id="t-ig">Lo que voy bordando</h2>
+          <p>Lo nuevo que sale del baúl lo enseño primero en Instagram.</p>
+        </div>
+        <a class="btn btn--linea" href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-ig"/></svg>@el.baul.de.bea</a>
+      </div>
+      <div class="ig__grid">
+        <a href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener"><img src="img/ig-02.webp" width="480" height="640" loading="lazy" alt="Mi progreso de 2026: marcapáginas, llaveros y una tira con veleros y un faro"></a>
+        <a href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener"><img src="img/ig-05.webp" width="480" height="640" loading="lazy" alt="Una rosa roja bordada en punto de cruz, enmarcada"></a>
+        <a href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener"><img src="img/ig-09.webp" width="640" height="640" loading="lazy" alt="Llaveros bordados a mano: un reno y un corazón"></a>
+        <a href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener"><img src="img/ig-03.webp" width="480" height="640" loading="lazy" alt="Cuaderno con los precios de bolsas, marcapáginas y llaveros"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto" aria-labelledby="t-con">
+    <div class="envoltura contacto__grid">
+      <div>
+        <h2 id="t-con">Escríbeme</h2>
+        <p class="contacto__bajada">Los pedidos y los encargos van por WhatsApp. También me puedes escribir por Instagram o por correo.</p>
+        <a class="contacto__wa" href="https://wa.me/34605621317?text=%C2%A1Hola%20Bea!%20Quiero%20hacer%20un%20pedido%20de%20El%20Ba%C3%BAl%20de%20Bea" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span><small>WhatsApp</small>605 62 13 17</span>
+        </a>
+        <ul class="contacto__otros">
+          <li><a href="https://www.instagram.com/el.baul.de.bea/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-ig"/></svg>@el.baul.de.bea</a></li>
+          <li><a href="mailto:beacolecha27@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>beacolecha27@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="etiqueta">
+        <h3>Estoy en Bilbao</h3>
+        <p>Te lo envío por <b>3,90 €</b>. Si eres de Bilbao, lo puedes recoger gratis: lo hablamos por WhatsApp.</p>
+        <p>Todo está hecho a mano y uno a uno, así que el tiempo de entrega depende del encargo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie__dentro">
+    <a class="marca marca--pie" href="#inicio">
+      <img src="img/logo.webp" width="44" height="44" alt="" loading="lazy">
+      <span class="marca__nombre">El Baúl de Bea</span>
+    </a>
+    <p>Punto de cruz, costura y punto, hechos a mano por Bea en Bilbao.</p>
+    <p class="pie__chico">© 2026 El Baúl de Bea</p>
+  </div>
+</footer>
+
+<a class="wa-flota" id="waFlota" href="https://wa.me/34605621317?text=%C2%A1Hola%20Bea!%20Quiero%20hacer%20un%20pedido%20de%20El%20Ba%C3%BAl%20de%20Bea" target="_blank" rel="noopener" aria-label="Escribir a Bea por WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<!-- PEDIDO -->
+<div class="velo" id="velo" hidden></div>
+<aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="t-pedido" hidden>
+  <div class="pedido__cabeza">
+    <h2 id="t-pedido">Tu pedido</h2>
+    <button type="button" class="cerrar" id="cerrarPedido" aria-label="Cerrar tu pedido">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="pedido__cuerpo" id="pedidoCuerpo"></div>
+  <div class="pedido__pie" id="pedidoPie"></div>
+</aside>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.31a8.2 8.2 0 1 1 7 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.3 2.8 2.8 0 0 0-.86 2.08c0 1.22.89 2.4 1.01 2.57.12.16 1.75 2.67 4.24 3.74 1.57.68 2.19.74 2.97.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
