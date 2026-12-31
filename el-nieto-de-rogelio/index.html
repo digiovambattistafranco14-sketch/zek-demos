@@ -6,7 +6,7 @@
 <title>El nieto de Rogelio | Pizzas y chipá artesanales en Bahía Blanca</title>
 <meta name="description" content="Pizzas y chipá artesanales, listos para hornear. Masa fermentada en frío 48 horas. Mirá el menú y armá tu pedido. Donado 695, Bahía Blanca.">
 <link rel="canonical" href="https://elnietoderogelio.vercel.app/">
-<meta name="theme-color" content="#EE8A12">
+<meta name="theme-color" content="#171411">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="El nieto de Rogelio">
@@ -25,56 +25,63 @@
       sessionStorage.setItem('nieto-intro', '1');
       document.documentElement.classList.add('con-intro');
       var introFoto = new Image(); introFoto.fetchPriority = 'high'; introFoto.alt = '';
-      introFoto.src = 'img/intro' + (matchMedia('(max-width:860px)').matches ? '-m' : '') + '.webp';
+      introFoto.src = 'img/entrada' + (matchMedia('(max-width:860px)').matches ? '-m' : '') + '.webp';
     }
   } catch (e) {}
 </script>
 <style>
-/* Entrada: la pizza cae apenas llega la foto y espera a que la web esté lista; ahí se corta en seis y las porciones se abren.
+/* Entrada: horno prendido, cae la pizza apenas llega la foto y espera a que la web esté lista; ahí se corta en seis, las porciones
+   se abren hacia el que mira, abajo aparece el logo y vuela a su lugar en la cabecera.
    Va acá y no en estilos.css para que se vea antes que nada. No frena los toques y solo mueve transform y opacity.
-   Clases que pone el script de abajo: con-intro, cae (llegó la foto), va (se corta) y tarde (la foto no llegó: se saltea) */
-.intro{display:none;--p:min(84vw, 66vh, 600px);--foto:url(img/intro.webp);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
+   Clases que pone el script de abajo: con-intro, cae (llegó la foto), va (se corta) y tarde (la foto no llegó, o tocaron: se saltea) */
+.intro{display:none;--p:min(88vw, 68vh, 620px);--foto:url(img/entrada.webp);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
 .con-intro .intro{display:block}
-.intro > *{position:absolute;inset:0}
-.entera{display:grid;place-items:center;background:#EE8A12}
-.entera img{width:var(--p);height:var(--p);opacity:0}
-.gajo{will-change:transform;animation:separa .66s both paused}
-.gajo::before{content:"";position:absolute;inset:0;background:#EE8A12 var(--foto) center/var(--p) var(--p) no-repeat}
-.gajo:nth-of-type(1){--x:0.707;--y:0.707;--g:14deg;animation-delay:0.340s}
-.gajo:nth-of-type(1)::before{clip-path:polygon(50% 50%, calc(50% + 86.9vmax) calc(50% + 23.3vmax), calc(50% + 23.3vmax) calc(50% + 86.9vmax))}
-.gajo:nth-of-type(2){--x:-0.259;--y:0.966;--g:-12deg;animation-delay:0.406s}
-.gajo:nth-of-type(2)::before{clip-path:polygon(50% 50%, calc(50% + 23.3vmax) calc(50% + 86.9vmax), calc(50% + -63.6vmax) calc(50% + 63.6vmax))}
-.gajo:nth-of-type(3){--x:-0.966;--y:0.259;--g:16deg;animation-delay:0.362s}
-.gajo:nth-of-type(3)::before{clip-path:polygon(50% 50%, calc(50% + -63.6vmax) calc(50% + 63.6vmax), calc(50% + -86.9vmax) calc(50% + -23.3vmax))}
-.gajo:nth-of-type(4){--x:-0.707;--y:-0.707;--g:-14deg;animation-delay:0.428s}
-.gajo:nth-of-type(4)::before{clip-path:polygon(50% 50%, calc(50% + -86.9vmax) calc(50% + -23.3vmax), calc(50% + -23.3vmax) calc(50% + -86.9vmax))}
-.gajo:nth-of-type(5){--x:0.259;--y:-0.966;--g:12deg;animation-delay:0.384s}
-.gajo:nth-of-type(5)::before{clip-path:polygon(50% 50%, calc(50% + -23.3vmax) calc(50% + -86.9vmax), calc(50% + 63.6vmax) calc(50% + -63.6vmax))}
-.gajo:nth-of-type(6){--x:0.966;--y:-0.259;--g:-16deg;animation-delay:0.450s}
-.gajo:nth-of-type(6)::before{clip-path:polygon(50% 50%, calc(50% + 63.6vmax) calc(50% + -63.6vmax), calc(50% + 86.9vmax) calc(50% + 23.3vmax))}
-.intro .corte{inset:calc(50% - 2.5px) auto auto calc(50% - 75vmax);width:150vmax;height:5px}
-.corte::before{content:"";display:block;height:100%;background:#171411;transform:scaleX(0);transform-origin:0 50%}
-.corte:nth-of-type(1){rotate:15deg}
-.corte:nth-of-type(2){rotate:255deg}
-.corte:nth-of-type(3){rotate:135deg}
-.va .entera{animation:fuera 0s .34s forwards}
-.cae .entera img{animation:cae .44s cubic-bezier(.23,1,.32,1) forwards}
-.va .entera img{animation:cae .44s cubic-bezier(.23,1,.32,1) forwards, golpe .3s linear}
-.va .corte{animation:borra .14s linear .4s forwards}
-.va .corte::before{animation:corta .16s cubic-bezier(.77,0,.175,1) forwards}
-.va .corte:nth-of-type(2)::before{animation-delay:.09s}
-.va .corte:nth-of-type(3)::before{animation-delay:.18s}
+.intro > *{position:absolute;left:calc(50% - var(--p)/2);top:calc(50% - var(--p)/2);width:var(--p);height:var(--p)}
+.intro .noche{inset:0;width:auto;height:auto;background:#171411}
+.brasa{scale:2;background:radial-gradient(closest-side,#F39A2B 0,#D9720D 30%,rgba(168,72,8,.55) 52%,rgba(90,38,8,.22) 74%,transparent);opacity:.5}
+.golpe{border-radius:50%;background:radial-gradient(closest-side,transparent 62%,rgba(255,236,205,.75) 84%,transparent);opacity:0}
+.intro .sello{--l:calc(var(--p) * .5);left:calc(50% - var(--l)/2);top:calc(50% - var(--l)/2);width:var(--l);height:var(--l);border-radius:50%;background:url(img/logo-g.webp) center/cover;opacity:0;will-change:transform}
+.pizza-e{perspective:1000px;opacity:0;will-change:transform}
+.pizza-e > *{position:absolute;inset:0}
+.entera img{display:block;width:100%;height:100%}
+.gajo{background:var(--foto) center/100% 100% no-repeat;will-change:transform;animation:parte .3s both paused, abre .62s forwards paused}
+.gajo:nth-of-type(1){--x:.71;--y:.71;--ny:-.71;--g:18deg;--x1:4.83px;--y1:-1.29px;--x2:3.54px;--y2:3.54px;--x3:7.07px;--y3:7.07px;clip-path:polygon(50% 50%, 127.27% 70.71%, 70.71% 127.27%);animation-delay:0s,.46s}
+.gajo:nth-of-type(2){--x:-.26;--y:.97;--ny:-.97;--g:-14deg;--x1:-4.83px;--y1:1.29px;--x2:-6.12px;--y2:6.12px;--x3:-2.59px;--y3:9.66px;clip-path:polygon(50% 50%, 70.71% 127.27%, -6.57% 106.57%);animation-delay:0s,.48s}
+.gajo:nth-of-type(3){--x:-.97;--y:.26;--ny:-.26;--g:18deg;--x1:-4.83px;--y1:1.29px;--x2:-6.12px;--y2:6.12px;--x3:-9.66px;--y3:2.59px;clip-path:polygon(50% 50%, -6.57% 106.57%, -27.27% 29.29%);animation-delay:0s,.36s}
+.gajo:nth-of-type(4){--x:-.71;--y:-.71;--ny:.71;--g:-14deg;--x1:-4.83px;--y1:1.29px;--x2:-3.54px;--y2:-3.54px;--x3:-7.07px;--y3:-7.07px;clip-path:polygon(50% 50%, -27.27% 29.29%, 29.29% -27.27%);animation-delay:0s,.39s}
+.gajo:nth-of-type(5){--x:.26;--y:-.97;--ny:.97;--g:18deg;--x1:4.83px;--y1:-1.29px;--x2:6.12px;--y2:-6.12px;--x3:2.59px;--y3:-9.66px;clip-path:polygon(50% 50%, 29.29% -27.27%, 106.57% -6.57%);animation-delay:0s,.41s}
+.gajo:nth-of-type(6){--x:.97;--y:-.26;--ny:.26;--g:-14deg;--x1:4.83px;--y1:-1.29px;--x2:6.12px;--y2:-6.12px;--x3:9.66px;--y3:-2.59px;clip-path:polygon(50% 50%, 106.57% -6.57%, 127.27% 70.71%);animation-delay:0s,.43s}
+.filo{overflow:hidden;opacity:0;inset:calc(50% - 2px) 0 auto !important;height:4px}
+.filo::before{content:"";display:block;height:100%;border-radius:50%;background:linear-gradient(90deg,transparent,#FFF6E4 60%,#fff 92%,transparent);transform:translateX(-101%)}
+.filo:nth-of-type(1){rotate:75deg}
+.filo:nth-of-type(2){rotate:195deg}
+.filo:nth-of-type(3){rotate:315deg}
+.cae .pizza-e{animation:cae .56s both}
+.cae .golpe{animation:onda .5s cubic-bezier(.23,1,.32,1) .36s}
+.cae .brasa{animation:prende .7s cubic-bezier(.23,1,.32,1) .2s both}
+.va .entera{visibility:hidden}
 .va .gajo{animation-play-state:running}
+.va .filo{opacity:1}
+.va .filo::before{animation:corta .17s linear forwards}
+.va .filo:nth-of-type(2)::before{animation-delay:.1s}
+.va .filo:nth-of-type(3)::before{animation-delay:.2s}
+.va .sello{animation:sale .4s cubic-bezier(.23,1,.32,1) .44s both, vuela .54s cubic-bezier(.65,0,.2,1) .84s forwards}
+.va .noche{animation:apaga .42s ease .82s forwards}
+.va .brasa{animation:prende .7s cubic-bezier(.23,1,.32,1) .2s both, apaga .4s ease .76s forwards}
 .tarde .intro{opacity:0;transition:opacity .25s ease}
-@keyframes cae{from{transform:scale(1.3) rotate(-75deg);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
-@keyframes golpe{16%,50%,84%{scale:.982}0%,33%,67%,100%{scale:1}}
-@keyframes corta{to{transform:none}}
-@keyframes borra{to{opacity:0}}
-@keyframes fuera{to{visibility:hidden}}
-@keyframes separa{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}
-  34%{transform:translate(calc(var(--x) * 12px), calc(var(--y) * 12px));animation-timing-function:cubic-bezier(.6,0,.3,1)}
-  100%{transform:translate(calc(var(--x) * 88vmax), calc(var(--y) * 88vmax)) rotate(var(--g))}}
-@media (max-width:860px){.intro{--foto:url(img/intro-m.webp)}}
+@keyframes cae{0%{transform:perspective(1000px) translateY(-34%) rotateX(58deg) rotate(-150deg) scale(1.75);opacity:0;animation-timing-function:cubic-bezier(.3,.1,.6,1)}
+  22%{opacity:1}66%{transform:perspective(1000px) rotateX(0) rotate(-6deg) scale(.965);opacity:1;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  100%{transform:perspective(1000px) rotateX(0) rotate(0) scale(1);opacity:1}}
+@keyframes onda{from{transform:scale(.86);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes prende{from{opacity:.5}40%{opacity:1}to{opacity:.85}}
+@keyframes apaga{to{opacity:0}}
+@keyframes corta{to{transform:translateX(101%)}}
+@keyframes parte{0%,14%{transform:none}30%,46%{transform:translate(var(--x1),var(--y1))}62%,80%{transform:translate(var(--x2),var(--y2))}100%{transform:translate(var(--x3),var(--y3))}}
+@keyframes abre{from{transform:translate3d(var(--x3),var(--y3),0) rotate3d(var(--ny),var(--x),0,0deg);animation-timing-function:cubic-bezier(.6,0,.35,1)}
+  to{transform:translate3d(calc(var(--x) * 74vmax),calc(var(--y) * 74vmax),260px) rotate3d(var(--ny),var(--x),0,62deg) rotate(var(--g))}}
+@keyframes sale{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes vuela{from{transform:none;opacity:1}to{transform:translate(var(--dx,0),var(--dy,0)) scale(var(--e,.2));opacity:1}}
+@media (max-width:860px){.intro{--foto:url(img/entrada-m.webp)}}
 </style>
 <link rel="preload" as="image" href="video/portada-v.webp" media="(max-width:860px)">
 <link rel="preload" as="image" href="video/portada-h.webp" media="(min-width:860.1px)">
@@ -82,26 +89,38 @@
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
-  <i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i>
-  <div class="entera" id="entera"></div>
-  <b class="corte"></b><b class="corte"></b><b class="corte"></b>
+  <div class="noche"></div><div class="brasa"></div><div class="golpe"></div><div class="sello" id="sello"></div>
+  <div class="pizza-e">
+    <i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i>
+    <div class="entera" id="entera"></div>
+    <b class="filo"></b><b class="filo"></b><b class="filo"></b>
+  </div>
 </div>
 <script>
   (function () {
     var raiz = document.documentElement, intro = document.getElementById('intro'), cayo = 0, web = false, fin = false;
     if (!window.introFoto) { intro.remove(); return; }
     document.getElementById('entera').appendChild(introFoto);
+    function saltear() { fin = true; raiz.classList.add('tarde'); setTimeout(function () { intro.remove(); }, 300); }
     function abrir(como) {
       if (fin) return;
-      fin = true; raiz.classList.add(como);
-      setTimeout(function () { intro.remove(); }, 1900); // libera la memoria del teléfono
+      fin = true;
+      // a dónde vuela el logo: al de la cabecera
+      var s = document.getElementById('sello'), a = document.querySelector('.marca img').getBoundingClientRect(), b = s.getBoundingClientRect();
+      s.style.setProperty('--dx', (a.left + a.width / 2 - b.left - b.width / 2) + 'px');
+      s.style.setProperty('--dy', (a.top + a.height / 2 - b.top - b.height / 2) + 'px');
+      s.style.setProperty('--e', a.width / b.width);
+      raiz.classList.add(como);
+      setTimeout(function () { intro.remove(); }, 1500); // libera la memoria del teléfono
     }
-    function seguir() { if (cayo && web) setTimeout(function () { abrir('va'); }, Math.max(0, 300 - (performance.now() - cayo))); }
+    function seguir() { if (cayo && web) setTimeout(function () { abrir('va'); }, Math.max(0, 440 - (performance.now() - cayo))); }
     introFoto.decode().then(function () { if (fin) return; cayo = performance.now(); raiz.classList.add('cae'); seguir(); }, function () {});
     document.addEventListener('DOMContentLoaded', function () {
       web = true; seguir();
       setTimeout(function () { if (!cayo) abrir('tarde'); }, 350); // la web ya está y la foto no: no se espera
     });
+    // si alguien toca o desliza, no se lo hace esperar
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, function () { if (web && document.getElementById('intro')) saltear(); }, { once: true, passive: true }); });
   })();
 </script>
 <link rel="stylesheet" href="estilos.css">
