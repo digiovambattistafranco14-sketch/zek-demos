@@ -118,7 +118,7 @@
 
   // ---------- la lista ----------
   function fila(it) {
-    return '<li class="fila" data-id="' + it.id + '" data-estado="' + it.estado + '"><img src="../img/' + it.img + '.webp" alt="" width="60" height="60" loading="lazy">' +
+    return '<li class="fila" data-id="' + it.id + '" data-estado="' + it.estado + '"><img src="../img/' + it.img + '-mini.webp" alt="" width="60" height="60" loading="lazy">' +
       '<h3 id="n-' + it.id + '">' + esc(it.nombre) + '</h3>' +
       '<div class="plata"><span aria-hidden="true">$</span><input inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Sin precio" value="' + miles(it.precio) + '" aria-label="Precio de ' + esc(it.nombre) + '"></div>' +
       '<div class="estados" role="group" aria-labelledby="n-' + it.id + '">' + Object.keys(ESTADOS).map(function (k) {

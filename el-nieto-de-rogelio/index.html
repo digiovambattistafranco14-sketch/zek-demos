@@ -18,24 +18,45 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Smythe&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Stint+Ultra+Condensed&text=L&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="video/portada-v.jpg" media="(max-width:860px)">
-<link rel="preload" as="image" href="video/portada-h.jpg" media="(min-width:860.1px)">
-<link rel="stylesheet" href="estilos.css">
 <script>
-  // la entrada se ve una vez por visita, y no si se llega directo a una sección
-  try { if (location.hash.length > 1 || sessionStorage.getItem('nieto-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sin-intro'); else sessionStorage.setItem('nieto-intro', '1'); } catch (e) {}
+  // la entrada se ve una vez por visita, y no si se llega directo a una sección. La foto se pide ya, antes que nada
+  try {
+    if (!(location.hash.length > 1 || sessionStorage.getItem('nieto-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      sessionStorage.setItem('nieto-intro', '1');
+      document.documentElement.classList.add('con-intro');
+      var introFoto = new Image(); introFoto.fetchPriority = 'high'; introFoto.alt = '';
+      introFoto.src = 'img/intro' + (matchMedia('(max-width:860px)').matches ? '-m' : '') + '.webp';
+    }
+  } catch (e) {}
 </script>
+<link rel="stylesheet" href="estilos.css">
+<link rel="preload" as="font" type="font/woff2" href="letras/archivo-ancha.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="letras/archivo.woff2" crossorigin>
+<link rel="preload" as="image" href="video/portada-v.webp" media="(max-width:860px)">
+<link rel="preload" as="image" href="video/portada-h.webp" media="(min-width:860.1px)">
+<link rel="preconnect" href="https://hhvtyzgaldfpctvrjxwh.supabase.co" crossorigin>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="entera"><img src="img/intro.webp" alt="" width="760" height="760" fetchpriority="high" onload="document.getElementById('intro').classList.add('va')"></div>
   <i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i><i class="gajo"></i>
+  <div class="entera" id="entera"></div>
   <b class="corte"></b><b class="corte"></b><b class="corte"></b>
 </div>
+<script>
+  (function () {
+    var raiz = document.documentElement, intro = document.getElementById('intro');
+    if (!window.introFoto) { intro.remove(); return; }
+    document.getElementById('entera').appendChild(introFoto);
+    function abrir(como) {
+      if (raiz.classList.contains('va') || raiz.classList.contains('tarde')) return;
+      raiz.classList.add(como);
+      setTimeout(function () { intro.remove(); }, 2200); // libera la memoria del teléfono
+    }
+    introFoto.decode().then(function () { abrir('va'); }, function () { abrir('tarde'); });
+    // con internet muy lento no se espera la foto: se muestra la web y listo
+    setTimeout(function () { abrir('tarde'); }, 900);
+  })();
+</script>
 <header class="cab" id="cab">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="El nieto de Rogelio, inicio"><img src="img/logo.webp" alt="" width="40" height="40">El nieto de Rogelio</a>
@@ -59,8 +80,8 @@
 <main>
   <section class="hero" id="inicio">
     <div class="hero-fondo" aria-hidden="true">
-      <picture><source media="(max-width:860px)" srcset="video/portada-v.jpg"><img src="video/portada-h.jpg" alt=""></picture>
-      <video muted loop playsinline preload="metadata" id="videoHero"></video>
+      <picture><source media="(max-width:860px)" srcset="video/portada-v.webp"><img src="video/portada-h.webp" alt="" fetchpriority="high"></picture>
+      <video muted loop playsinline preload="none" id="videoHero"></video>
     </div>
     <div class="wrap">
       <h1 class="ancha">Freezer lleno, <span>corazón contento.<svg viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 15C150 5 400 3 596 9"/></svg></span></h1>
@@ -114,8 +135,8 @@
         <p class="listo" id="listoEvento" role="status"></p>
       </form>
       <div class="ev-pizzas" aria-hidden="true">
-        <img src="img/recorte-cuatro-quesos.webp" alt="" width="860" height="860" loading="lazy">
-        <img src="img/recorte-especial.webp" alt="" width="860" height="860" loading="lazy">
+        <img src="img/recorte-cuatro-quesos.webp" srcset="img/recorte-cuatro-quesos-m.webp 400w, img/recorte-cuatro-quesos.webp 860w" sizes="350px" alt="" width="860" height="860" loading="lazy">
+        <img src="img/recorte-especial.webp" srcset="img/recorte-especial-m.webp 400w, img/recorte-especial.webp 860w" sizes="350px" alt="" width="860" height="860" loading="lazy">
       </div>
     </div>
   </section>
@@ -128,9 +149,9 @@
         <p>Vos la guardás en el freezer y la horneás cuando no hay ganas de cocinar.</p>
       </div>
       <div class="quien-fotos">
-        <img src="img/rallado.webp" alt="El nieto de Rogelio rallando el queso en su taller" width="1000" height="1302" loading="lazy">
-        <img src="img/masa.webp" alt="Bollo de masa recién hecho sobre una asadera" width="800" height="1418" loading="lazy">
-        <img src="img/equipo.webp" alt="Dos personas preparando la masa en la mesa de trabajo" width="900" height="1072" loading="lazy">
+        <img src="img/rallado.webp" srcset="img/rallado-m.webp 600w, img/rallado.webp 1000w" sizes="(max-width:860px) 50vw, 390px" alt="El nieto de Rogelio rallando el queso en su taller" width="1000" height="1302" loading="lazy">
+        <img src="img/masa.webp" srcset="img/masa-m.webp 480w, img/masa.webp 800w" sizes="(max-width:860px) 40vw, 390px" alt="Bollo de masa recién hecho sobre una asadera" width="800" height="1418" loading="lazy">
+        <img src="img/equipo.webp" srcset="img/equipo-m.webp 480w, img/equipo.webp 900w" sizes="(max-width:860px) 40vw, 390px" alt="Dos personas preparando la masa en la mesa de trabajo" width="900" height="1072" loading="lazy">
       </div>
     </div>
   </section>
@@ -155,7 +176,7 @@
         <p class="aviso" id="avisoHoras">Antes de pasar, escribinos y te decimos qué sabores hay y en qué horario.</p>
       </div>
       <div class="mapa">
-        <iframe title="Mapa: Donado 695, Bahía Blanca" src="https://maps.google.com/maps?q=Donado%20695%2C%20Bah%C3%ADa%20Blanca&amp;z=16&amp;output=embed" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="mapa" title="Mapa: Donado 695, Bahía Blanca" data-src="https://maps.google.com/maps?q=Donado%20695%2C%20Bah%C3%ADa%20Blanca&amp;z=16&amp;output=embed" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Donado+695+Bah%C3%ADa+Blanca" target="_blank" rel="noopener" aria-label="Abrir Donado 695 en Google Maps"></a>
       </div>
     </div>

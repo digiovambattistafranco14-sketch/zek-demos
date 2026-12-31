@@ -13,6 +13,7 @@
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function icono(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function plata(n) { return '$ ' + Number(n).toLocaleString('es-AR'); }
+  // de cada foto hay versiones livianas: -m para el celular y -mini para el carrito (las arma achicar.py)
   function foto(n) { return 'img/' + n + '.webp'; }
 
   // ---------- íconos de Tabler Icons (MIT), carrito y botones flotantes: comunes a todas las páginas ----------
@@ -129,7 +130,7 @@
   var elegida = {};
   function dibujarMenu() {
     $('listaPizzas').innerHTML = de('pizzas').map(function (p, i) {
-      return '<article class="pizza" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860">' +
+      return '<article class="pizza" data-prod="' + p.id + '" style="--c:' + p.color + ';--i:' + i + '"><img src="' + foto(p.recorte) + '" srcset="' + foto(p.recorte + '-m') + ' 400w, ' + foto(p.recorte) + ' 860w" sizes="(max-width:560px) 132px, (max-width:1080px) 176px, 238px" alt="Pizza ' + esc(p.nombre) + '" width="860" height="860" loading="lazy" decoding="async">' +
         '<h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pie">' + pie(p.id) + '</div></article>';
     }).join('') || nada('pizzas');
 
@@ -138,7 +139,7 @@
       var v = vs.filter(function (x) { return x.id === elegida[p.id]; })[0] || vs[0];
       var tam = vs.length < 2 ? '' :
         '<div class="tamanos" role="group" aria-label="Unidades por bolsa">' + vs.map(function (x) { return '<button data-var="' + x.id + '" aria-pressed="' + (x === v) + '" aria-label="' + x.unidades + ' unidades">x ' + x.unidades + '</button>'; }).join('') + '</div>';
-      return '<article class="chipa" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy"></div>' +
+      return '<article class="chipa" data-prod="' + p.id + '" style="--c:' + p.color + '"><div class="foto"><picture><source media="(max-width:560px)" srcset="' + foto(v.img + '-m') + '"><img src="' + foto(v.img) + '" alt="Bolsa de ' + esc(p.nombre) + '" width="720" height="960" loading="lazy" decoding="async"></picture></div>' +
         '<div class="cuerpo"><h3 class="sabor">' + esc(p.nombre) + '</h3><p class="desc">' + esc(p.desc) + '</p>' + tam + '<span class="peso">' + peso(v) + '</span><div class="pie">' + pie(v.id) + '</div></div></article>';
     }).join('') || nada('chipá');
   }
@@ -170,7 +171,7 @@
     items.innerHTML = ids.map(function (id) {
       var p = porId[id]; n += pedido[id];
       if (p.precio) suma += p.precio * pedido[id]; else faltan = true;
-      return '<li><img src="' + foto(p.img) + '" alt=""><div><b>' + esc(p.nombre) + '</b><small>' + (p.precio ? plata(p.precio * pedido[id]) : 'Consultá el precio') + '</small></div>' + control(id) + '</li>';
+      return '<li><img src="' + foto(p.img + '-mini') + '" alt=""><div><b>' + esc(p.nombre) + '</b><small>' + (p.precio ? plata(p.precio * pedido[id]) : 'Consultá el precio') + '</small></div>' + control(id) + '</li>';
     }).join('');
     $('vacio').hidden = n > 0; form.hidden = n === 0; $('panelPie').hidden = n === 0;
     $('total').hidden = !suma;
@@ -179,7 +180,7 @@
     badge.textContent = n; badge.hidden = !n; botPedido.setAttribute('aria-label', 'Ver tu pedido, ' + n + (n === 1 ? ' producto' : ' productos'));
     if (n) {
       var ult = agregado || ids[ids.length - 1];
-      $('barraImg').src = foto(porId[ult].img);
+      $('barraImg').src = foto(porId[ult].img + '-mini');
       $('barraTit').innerHTML = agregado ? '<i>Agregaste </i>' + esc(porId[agregado].nombre) : 'Tu pedido';
       $('barraN').textContent = n;
       $('barraTxt').innerHTML = suma && !faltan ? '<i>Total </i>' + plata(suma) : n + (n === 1 ? ' producto' : ' productos');
@@ -197,7 +198,7 @@
       var v = p.variantes.filter(function (x) { return x.id === id; })[0];
       elegida[p.id] = id;
       art.querySelectorAll('[data-var]').forEach(function (b) { b.setAttribute('aria-pressed', b === va); });
-      art.querySelector('.foto img').src = foto(v.img);
+      art.querySelector('.foto source').srcset = foto(v.img + '-m'); art.querySelector('.foto img').src = foto(v.img);
       art.querySelector('.peso').textContent = peso(v);
       art.querySelector('.pie').innerHTML = pie(id);
       return;
@@ -222,7 +223,7 @@
     if (quieto || !img.animate) return;
     // va a la foto de la tarjeta. offset* da el lugar final aunque la tarjeta todavía esté subiendo
     var a = img.getBoundingClientRect(), barra = $('barra'), bx = barra.getBoundingClientRect().left + 36, by = barra.offsetTop + barra.offsetHeight / 2;
-    var t = Math.min(a.width, 170), c = img.cloneNode(); c.className = 'vuela'; c.alt = ''; c.removeAttribute('loading');
+    var t = Math.min(a.width, 170), c = new Image(); c.src = img.currentSrc || img.src; c.className = 'vuela'; c.alt = '';
     c.style.cssText = 'width:' + t + 'px;height:' + t + 'px;left:' + (a.left + a.width / 2 - t / 2) + 'px;top:' + (a.top + a.height / 2 - t / 2) + 'px';
     document.body.appendChild(c);
     c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (bx - a.left - a.width / 2) + 'px,' + (by - a.top - a.height / 2) + 'px) rotate(200deg) scale(' + 52 / t + ')', opacity: .6 }],
@@ -337,20 +338,30 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menuToggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; menuToggle(false); if (panel.classList.contains('abierto')) cerrar(); });
 
-  // ---------- portada ----------
-  var video = $('videoHero');
-  if (video) {
-    if (!quieto) {
-      video.muted = true;
-      video.src = 'video/portada-' + (window.matchMedia('(max-width:860px)').matches ? 'v' : 'h') + '.mp4';
-      // el video solo corre mientras se ve la portada
-      new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { var pr = video.play(); if (pr) pr.catch(function () {}); } else video.pause();
-      }).observe(video.closest('.hero'));
-    }
+  // ---------- portada: el video se pide último, cuando la web ya se ve y se puede usar ----------
+  var video = $('videoHero'), red = navigator.connection || {};
+  function ponerVideo() {
+    video.muted = true;
+    video.src = 'video/portada-' + (window.matchMedia('(max-width:860px)').matches ? 'v' : 'h') + '.mp4';
+    video.addEventListener('loadedmetadata', function () { video.currentTime = .96; }, { once: true }); // el cuadro de la foto: no se nota el cambio
+    video.addEventListener('playing', function () { video.classList.add('corre'); }, { once: true });
+    // solo corre mientras se ve la portada
+    new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { var pr = video.play(); if (pr) pr.catch(function () {}); } else video.pause();
+    }).observe(video.closest('.hero'));
   }
-  // si la foto de la entrada tarda, se abre igual
-  setTimeout(function () { $('intro').classList.add('va'); }, 1500);
+  // con ahorro de datos o internet lento queda la foto
+  if (!quieto && !red.saveData && !/2g|3g/.test(red.effectiveType || '')) {
+    if (document.readyState === 'complete') setTimeout(ponerVideo, 1500);
+    else window.addEventListener('load', function () { setTimeout(ponerVideo, 1500); });
+  }
+
+  // el mapa se pide recién al acercarse
+  var ioMapa = new IntersectionObserver(function (en) {
+    if (!en[0].isIntersecting) return;
+    ioMapa.disconnect(); $('mapa').src = $('mapa').getAttribute('data-src');
+  }, { rootMargin: '700px 0px' });
+  ioMapa.observe($('mapa'));
 
   // en el celular, el WhatsApp flotante no tapa los botones de agregar ni el de la reserva
   var viendo = {}, ioM = new IntersectionObserver(function (en) {
@@ -387,6 +398,7 @@
   if (fe) {
     var hoy = new Date(), iso = new Date(hoy - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), fecha = $('evFecha');
     fecha.min = iso;
+    fecha.addEventListener('input', function () { fecha.classList.toggle('puesta', !!fecha.value); });
     fe.addEventListener('submit', function (e) {
       e.preventDefault();
       var n = $('evNombre'), per = $('evPersonas'), notas = $('evNotas').value.trim();
@@ -411,12 +423,12 @@
     if (D.resenasLink) { $('resLink').href = D.resenasLink; $('resLink').hidden = false; }
   }
   if ($('horas') && D.horarios.length) {
-    $('horas').innerHTML = D.horarios.map(function (h) { return '<li><b>' + esc(h.dia) + '</b><span>' + esc(h.horas).split(' y ').map(function (t) { return '<i>' + t + '</i>'; }).join(' y ') + '</span></li>'; }).join('');
+    $('horas').innerHTML = D.horarios.map(function (h) { return '<li><b>' + esc(h.dia) + '</b><span>' + '<i>' + esc(h.horas).split(' y ').join(' y</i> <i>') + '</i>' + '</span></li>'; }).join('');
     $('horas').hidden = false; $('avisoHoras').hidden = true;
   }
 
-  // ---------- scroll suave: Lenis 1.3.26, lerp 0.09, autoRaf ----------
-  if (!quieto) {
+  // ---------- scroll suave con la rueda: Lenis 1.3.26, lerp 0.09, autoRaf. En el celular ya es suave y no se carga ----------
+  if (!quieto && !TACTIL) {
     var sc = document.createElement('script');
     sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js'; sc.async = true;
     sc.onload = function () {

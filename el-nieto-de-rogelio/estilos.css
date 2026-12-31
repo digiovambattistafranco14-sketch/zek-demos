@@ -1,5 +1,9 @@
 /* El nieto de Rogelio. La idea: la web es su etiqueta.
    Negro de la etiqueta, naranja de papel arrugado y un color por sabor (sale de datos.js). */
+@font-face{font-family:"Archivo";font-weight:400 800;font-stretch:100%;font-display:swap;src:url(letras/archivo.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:800;font-stretch:125%;font-display:swap;src:url(letras/archivo-ancha.woff2) format("woff2")}
+@font-face{font-family:"Smythe";font-display:swap;src:url(letras/smythe.woff2) format("woff2")} /* solo mayúsculas */
+@font-face{font-family:"Stint Ultra Condensed";font-display:swap;unicode-range:U+4C;src:url(data:font/woff2;base64,d09GMgABAAAAAAOMABAAAAAABtQAAAM1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGwwcGAZgADwIGgmCYREICjROCwgAATYCJAMMBCAFhRQHIAwHG9EFyAQeSvfpW0mfTSzD6oB1Z4TPRpLMR0AyUKC/otoglJl0QCX16VIZdHWpfgF6/PEm+lG7vZRaqJRiHSwRSQdqHUMvHqFolNdmqhd8YmqUIYCoaeKm24AO0VLZ00YYPaWL1+LZjx6xJJZAO3Ni+cnYJA4GwkbQ0LomoBA4k+U9EhczWeJIzoXy326DUL74V9l5KTH988A98UkMU689IVu3zjQIMAZFZNAv0DI7fJ9EkvD/8T8hwGsuoZtJPuZb7Xe3vXUwjAeYgd8wFWVnVeSS84EQT9zPhT+r0ts+iOj379lKlEmZaUwr8cBWWpkSJZat9DKZVXp+9oqT60pPeqdrPJmVDZU1ysjPyobKmitObq3nVkjFVadRKq45loq7ZqNUXLuW1rruYVsZedCG1XPhkk2p6Saki97YKlB2Vr5ecMm57KiJtKniade0LJlR319y1Pdp03JdWwWbVyFlZrRxU0OJUCZYYqtw5j1XHRU3Fa7nPZzItdSE55lermsp+H7m5wJDEm9Ten7mczFx6WN8Itcy8VaulWu5puWmbRUpO3vVyaRNS3XaCITvs3J+4NgUnEHZFcDq0TEZ0ArIXTG8nGh4uR7TVohYJCrevTfUMT1qnGhVDZ1Do0MMhHtaJv5cvL/y6P/h2AJM/Pha//p069X7P/jZt9sCKpQPROYNppXzqy+o+Vk/E1CzQ+3p9b+qtCU2i2sVlOuMEOLW/AIhonEN0R2VAGHqZqLXiIDQBrHpxglK+I/TWMFfnM4dZkaN31yALTRxQfaz99sV7AUa6KGHDg5TQQXdVNNFIx30gCmn+7MWymmni3oquEiWc1ylB2Sb7zotSHZRSQqftlFDLW10U0sNNleopZ5eRVamb1BLV2FAlUt2Uc5OP5CgW3z1tApc/llNEQkukuEapynmMLLCUWlNkxaQq+1mJ7vYVf2AssNLoIPBgTDUD9BiSRHVFBfbLqliEEmSMFR2iDwDL1BUoJHuKtP9dNNM6dLW/ASys5OkBY/jlcykOJRZkuVU045bxZQh6aeRHhqQnYZuBLro60xgOdkGQSd0F7BbrdQiyRkOU872Wgu/jjo8fLzZjccAAAA=) format("woff2")} /* solo la L */
 :root{
   --naranja:#EE8A12;
   --naranja-hondo:#D9760A;
@@ -13,6 +17,7 @@
   --hielo-borde:#EADFD0;
   --papel:#FFFEFB;
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
   --r:22px;
   --etiqueta:"Stint Ultra Condensed", "Smythe", "Roboto Serif", Georgia, serif;
@@ -40,10 +45,7 @@ h2.ancha{font-size:clamp(30px, 3.9vw, 54px)}
 /* letra de los sabores, la de sus etiquetas. La L sale de Stint (se pide solo esa letra): la de Smythe tiene un firulete que confunde */
 .sabor{font-family:var(--etiqueta);font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95;margin:0;color:var(--c, var(--papel));-webkit-text-stroke:.7px currentColor;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
 
-.papel{position:relative;background-color:var(--naranja);isolation:isolate}
-.papel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  background-size:600px 600px}
+.papel{background:var(--naranja) url(img/papel.webp)}
 
 /* ---------- botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .14s var(--ease-out), background-color .2s ease, color .2s ease}
@@ -83,6 +85,8 @@ h2.ancha{font-size:clamp(30px, 3.9vw, 54px)}
 .hero{position:relative;min-height:min(84svh, 800px);display:grid;align-items:end;overflow:hidden;background:var(--carbon);color:var(--papel);padding:150px 0 64px;isolation:isolate}
 .hero-fondo,.hero-fondo img,.hero-fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-fondo{z-index:-1}
+.hero-fondo video{opacity:0;transition:opacity .5s ease} /* aparece cuando ya está corriendo */
+.hero-fondo video.corre{opacity:1}
 .hero-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,14,10,.6),transparent 130px),linear-gradient(90deg,rgba(18,14,10,.86),rgba(18,14,10,.62) 48%,rgba(18,14,10,.28)),linear-gradient(transparent 60%,rgba(18,14,10,.6))}
 .hero h1{color:var(--papel);font-size:clamp(33px, 5.1vw, 74px);margin:0 0 30px}
 .hero h1 span{display:block;width:fit-content;position:relative}
@@ -93,40 +97,58 @@ h2.ancha{font-size:clamp(30px, 3.9vw, 54px)}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .hero .ctas a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-color:rgba(255,254,251,.5)}
 
-/* ---------- entrada: la pantalla es la pizza, se corta en seis porciones y al separarse aparece la web.
-   Dura 1,4 s y no frena los toques ---------- */
-.intro{--p:min(84vw, 66vh, 600px);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
+/* ---------- entrada: la pizza cae, se corta en seis y las porciones se van dejando ver la web.
+   Dura 1,4 s, no frena los toques y solo mueve transform y opacity. Las clases (con-intro, va, tarde) las pone index.html ---------- */
+.intro{display:none;--p:min(84vw, 66vh, 600px);--foto:url(img/intro.webp);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
+.con-intro .intro{display:block}
 .intro > *{position:absolute;inset:0}
 .entera{display:grid;place-items:center;background:var(--naranja)}
 .entera img{width:var(--p);height:var(--p);opacity:0}
-.gajo{visibility:hidden;background:var(--naranja) url(img/intro.webp) center/var(--p) var(--p) no-repeat}
-.gajo:nth-of-type(1){clip-path:polygon(50% 50%, calc(50% + 86.93vmax) calc(50% + 23.29vmax), calc(50% + 23.29vmax) calc(50% + 86.93vmax));--x:58.0vmax;--y:58.0vmax}
-.gajo:nth-of-type(2){clip-path:polygon(50% 50%, calc(50% + 23.29vmax) calc(50% + 86.93vmax), calc(50% + -63.64vmax) calc(50% + 63.64vmax));--x:-21.2vmax;--y:79.2vmax}
-.gajo:nth-of-type(3){clip-path:polygon(50% 50%, calc(50% + -63.64vmax) calc(50% + 63.64vmax), calc(50% + -86.93vmax) calc(50% + -23.29vmax));--x:-79.2vmax;--y:21.2vmax}
-.gajo:nth-of-type(4){clip-path:polygon(50% 50%, calc(50% + -86.93vmax) calc(50% + -23.29vmax), calc(50% + -23.29vmax) calc(50% + -86.93vmax));--x:-58.0vmax;--y:-58.0vmax}
-.gajo:nth-of-type(5){clip-path:polygon(50% 50%, calc(50% + -23.29vmax) calc(50% + -86.93vmax), calc(50% + 63.64vmax) calc(50% + -63.64vmax));--x:21.2vmax;--y:-79.2vmax}
-.gajo:nth-of-type(6){clip-path:polygon(50% 50%, calc(50% + 63.64vmax) calc(50% + -63.64vmax), calc(50% + 86.93vmax) calc(50% + 23.29vmax));--x:79.2vmax;--y:-21.2vmax}
-.intro .corte{inset:calc(50% - 2px) auto auto calc(50% - 75vmax);width:150vmax;height:4px;background:var(--papel);clip-path:inset(0 100% 0 0)}
+.gajo{will-change:transform;animation:separa .66s both paused}
+.gajo::before{content:"";position:absolute;inset:0;background:var(--naranja) var(--foto) center/var(--p) var(--p) no-repeat}
+.gajo:nth-of-type(1){--x:0.707;--y:0.707;--g:14deg;animation-delay:0.640s}
+.gajo:nth-of-type(1)::before{clip-path:polygon(50% 50%, calc(50% + 86.9vmax) calc(50% + 23.3vmax), calc(50% + 23.3vmax) calc(50% + 86.9vmax))}
+.gajo:nth-of-type(2){--x:-0.259;--y:0.966;--g:-12deg;animation-delay:0.706s}
+.gajo:nth-of-type(2)::before{clip-path:polygon(50% 50%, calc(50% + 23.3vmax) calc(50% + 86.9vmax), calc(50% + -63.6vmax) calc(50% + 63.6vmax))}
+.gajo:nth-of-type(3){--x:-0.966;--y:0.259;--g:16deg;animation-delay:0.662s}
+.gajo:nth-of-type(3)::before{clip-path:polygon(50% 50%, calc(50% + -63.6vmax) calc(50% + 63.6vmax), calc(50% + -86.9vmax) calc(50% + -23.3vmax))}
+.gajo:nth-of-type(4){--x:-0.707;--y:-0.707;--g:-14deg;animation-delay:0.728s}
+.gajo:nth-of-type(4)::before{clip-path:polygon(50% 50%, calc(50% + -86.9vmax) calc(50% + -23.3vmax), calc(50% + -23.3vmax) calc(50% + -86.9vmax))}
+.gajo:nth-of-type(5){--x:0.259;--y:-0.966;--g:12deg;animation-delay:0.684s}
+.gajo:nth-of-type(5)::before{clip-path:polygon(50% 50%, calc(50% + -23.3vmax) calc(50% + -86.9vmax), calc(50% + 63.6vmax) calc(50% + -63.6vmax))}
+.gajo:nth-of-type(6){--x:0.966;--y:-0.259;--g:-16deg;animation-delay:0.750s}
+.gajo:nth-of-type(6)::before{clip-path:polygon(50% 50%, calc(50% + 63.6vmax) calc(50% + -63.6vmax), calc(50% + 86.9vmax) calc(50% + 23.3vmax))}
+.intro .corte{inset:calc(50% - 2.5px) auto auto calc(50% - 75vmax);width:150vmax;height:5px}
+.corte::before{content:"";display:block;height:100%;background:var(--carbon);transform:scaleX(0);transform-origin:0 50%}
 .corte:nth-of-type(1){rotate:15deg}
-.corte:nth-of-type(2){rotate:75deg}
+.corte:nth-of-type(2){rotate:255deg}
 .corte:nth-of-type(3){rotate:135deg}
-.intro.va{animation:fuera 0s 1.45s forwards}
-.va .entera{animation:fuera 0s .8s forwards}
-.va .entera img{animation:cae .42s var(--ease-out) forwards}
-.va .corte{animation:corta .17s cubic-bezier(.5,0,.6,1) .4s forwards, fuera 0s .8s forwards}
-.va .corte:nth-of-type(2){animation-delay:.5s,.8s}
-.va .corte:nth-of-type(3){animation-delay:.6s,.8s}
-.va .gajo{animation:separa .65s cubic-bezier(.6,0,.3,1) .8s forwards}
-@keyframes cae{from{transform:scale(1.35) rotate(-50deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
-@keyframes corta{to{clip-path:inset(0)}}
-@keyframes separa{from{visibility:visible}to{visibility:hidden;transform:translate(var(--x), var(--y)) rotate(10deg)}}
+.va .entera{animation:fuera 0s .64s forwards}
+.va .entera img{animation:cae .44s var(--ease-out) forwards, golpe .3s linear .3s}
+.va .corte{animation:borra .14s linear .7s forwards}
+.va .corte::before{animation:corta .16s var(--ease-in-out) .3s forwards}
+.va .corte:nth-of-type(2)::before{animation-delay:.39s}
+.va .corte:nth-of-type(3)::before{animation-delay:.48s}
+.va .gajo{animation-play-state:running}
+.tarde .intro{opacity:0;transition:opacity .25s ease}
+@keyframes cae{from{transform:scale(1.3) rotate(-75deg);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes golpe{16%,50%,84%{scale:.982}0%,33%,67%,100%{scale:1}}
+@keyframes corta{to{transform:none}}
+@keyframes borra{to{opacity:0}}
 @keyframes fuera{to{visibility:hidden}}
-html:not(.sin-intro) .hero .wrap > *{animation:sube .6s var(--ease-out) 1s backwards}
-html:not(.sin-intro) .hero .wrap > :nth-child(2){animation-delay:1.07s}
-html:not(.sin-intro) .hero .wrap > :nth-child(3){animation-delay:1.14s}
-html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
-@keyframes sube{from{transform:translateY(34px);opacity:0}}
-.sin-intro .intro{display:none}
+@keyframes separa{0%{transform:none;animation-timing-function:var(--ease-out)}
+  34%{transform:translate(calc(var(--x) * 12px), calc(var(--y) * 12px));animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  100%{transform:translate(calc(var(--x) * 88vmax), calc(var(--y) * 88vmax)) rotate(var(--g))}}
+.con-intro .hero .wrap > *{animation:sube .6s var(--ease-out) .86s backwards paused}
+.con-intro .hero .wrap > :nth-child(2){animation-delay:.92s}
+.con-intro .hero .wrap > :nth-child(3){animation-delay:.98s}
+.con-intro .hero h1 svg{animation-delay:1.25s;animation-play-state:paused}
+.con-intro .hero-fondo > *{animation:acerca 1.1s var(--ease-out) .66s backwards paused}
+.va .hero .wrap > *,.va .hero h1 svg,.va .hero-fondo > *,.tarde .hero .wrap > *,.tarde .hero h1 svg,.tarde .hero-fondo > *{animation-play-state:running}
+.tarde .hero .wrap > *,.tarde .hero-fondo > *{animation-delay:0s !important}
+@keyframes sube{from{transform:translateY(30px);opacity:0}}
+@keyframes acerca{from{transform:scale(1.14)}}
+@media (max-width:860px){.intro{--foto:url(img/intro-m.webp)}}
 
 /* ---------- pizzas: las seis a la vista ---------- */
 .pizzas{padding:64px 0 96px}
@@ -167,6 +189,7 @@ html:not(.sin-intro) .hero h1 svg{animation-delay:1.45s}
 .chipas-lista{display:grid;grid-template-columns:repeat(auto-fit, calc((100% - 60px) / 4));justify-content:center;gap:20px}
 .chipa{display:flex;flex-direction:column;border-radius:var(--r);background:var(--carbon);color:var(--papel);overflow:hidden}
 .chipa .foto{aspect-ratio:3/4;overflow:hidden;background:#f1efee}
+.chipa .foto picture{display:contents}
 .chipa .foto img{width:100%;height:100%;object-fit:cover}
 .chipa .cuerpo{flex:1;display:flex;flex-direction:column;padding:20px 20px 18px}
 .chipa .sabor{font-size:36px}
@@ -299,6 +322,9 @@ body.con-pedido .barra{transform:none;visibility:visible;transition:transform .5
 .campo input,.campo textarea{font:inherit;font-size:16px;color:var(--carbon);background:#fff;border:1.5px solid #c9d3d6;border-radius:12px;padding:12px 14px;min-height:50px;width:100%;
   transition:border-color .15s ease, box-shadow .15s ease}
 .campo textarea{min-height:84px;resize:vertical}
+/* el iPhone muestra la fecha vacía y sin ninguna pista */
+.campo input::-webkit-date-and-time-value{text-align:left}
+@supports (-webkit-touch-callout:none){.campo input[type="date"]:not(.puesta)::before{content:"Elegí el día";color:#7d756e}}
 .campo input::placeholder,.campo textarea::placeholder{color:#7d756e}
 .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--carbon);box-shadow:0 0 0 3px rgba(238,138,18,.35)}
 .campo.error input{border-color:#B3261E}
@@ -385,8 +411,8 @@ html.lenis,html.lenis body{height:auto}
   .precio.hay{font-size:21px}
   .chipas-lista{grid-template-columns:minmax(0,1fr);gap:14px}
   .chipa{display:grid;grid-template-columns:122px minmax(0,1fr)}
-  .chipa .foto{aspect-ratio:auto;height:100%}
-  .chipa .foto img{position:relative;object-fit:cover}
+  .chipa .foto{position:relative;aspect-ratio:auto;min-height:186px}
+  .chipa .foto img{position:absolute;inset:0}
   .chipa .cuerpo{padding:16px 14px 14px 16px}
   .chipa .sabor{font-size:31px}
   .ev-form .btn-grande{font-size:clamp(14px, 4.3vw, 17px)}
@@ -402,6 +428,13 @@ html.lenis,html.lenis body{height:auto}
   .pizza .contador button{width:37px}
 }
 @media (max-width:340px){
+  .chipa{grid-template-columns:104px minmax(0,1fr)}
+  .chipa .cuerpo{padding:14px 12px 12px 14px}
+  .tamanos{gap:5px}
+  .tamanos button{min-width:44px;padding:0 6px}
+  .horas{font-size:16px}
+  .horas li{grid-template-columns:8.6em minmax(0,1fr);gap:10px}
+  .panel-pie .btn{padding:0 10px;font-size:15px}
   .pizza .precio.hay{font-size:18px}
   .pizza .contador button{width:31px}
 }
