@@ -29,9 +29,53 @@
     }
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="estilos.css">
-<link rel="preload" as="font" type="font/woff2" href="letras/archivo-ancha.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="letras/archivo.woff2" crossorigin>
+<style>
+/* Entrada: la pizza cae apenas llega la foto y espera a que la web esté lista; ahí se corta en seis y las porciones se abren.
+   Va acá y no en estilos.css para que se vea antes que nada. No frena los toques y solo mueve transform y opacity.
+   Clases que pone el script de abajo: con-intro, cae (llegó la foto), va (se corta) y tarde (la foto no llegó: se saltea) */
+.intro{display:none;--p:min(84vw, 66vh, 600px);--foto:url(img/intro.webp);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
+.con-intro .intro{display:block}
+.intro > *{position:absolute;inset:0}
+.entera{display:grid;place-items:center;background:#EE8A12}
+.entera img{width:var(--p);height:var(--p);opacity:0}
+.gajo{will-change:transform;animation:separa .66s both paused}
+.gajo::before{content:"";position:absolute;inset:0;background:#EE8A12 var(--foto) center/var(--p) var(--p) no-repeat}
+.gajo:nth-of-type(1){--x:0.707;--y:0.707;--g:14deg;animation-delay:0.340s}
+.gajo:nth-of-type(1)::before{clip-path:polygon(50% 50%, calc(50% + 86.9vmax) calc(50% + 23.3vmax), calc(50% + 23.3vmax) calc(50% + 86.9vmax))}
+.gajo:nth-of-type(2){--x:-0.259;--y:0.966;--g:-12deg;animation-delay:0.406s}
+.gajo:nth-of-type(2)::before{clip-path:polygon(50% 50%, calc(50% + 23.3vmax) calc(50% + 86.9vmax), calc(50% + -63.6vmax) calc(50% + 63.6vmax))}
+.gajo:nth-of-type(3){--x:-0.966;--y:0.259;--g:16deg;animation-delay:0.362s}
+.gajo:nth-of-type(3)::before{clip-path:polygon(50% 50%, calc(50% + -63.6vmax) calc(50% + 63.6vmax), calc(50% + -86.9vmax) calc(50% + -23.3vmax))}
+.gajo:nth-of-type(4){--x:-0.707;--y:-0.707;--g:-14deg;animation-delay:0.428s}
+.gajo:nth-of-type(4)::before{clip-path:polygon(50% 50%, calc(50% + -86.9vmax) calc(50% + -23.3vmax), calc(50% + -23.3vmax) calc(50% + -86.9vmax))}
+.gajo:nth-of-type(5){--x:0.259;--y:-0.966;--g:12deg;animation-delay:0.384s}
+.gajo:nth-of-type(5)::before{clip-path:polygon(50% 50%, calc(50% + -23.3vmax) calc(50% + -86.9vmax), calc(50% + 63.6vmax) calc(50% + -63.6vmax))}
+.gajo:nth-of-type(6){--x:0.966;--y:-0.259;--g:-16deg;animation-delay:0.450s}
+.gajo:nth-of-type(6)::before{clip-path:polygon(50% 50%, calc(50% + 63.6vmax) calc(50% + -63.6vmax), calc(50% + 86.9vmax) calc(50% + 23.3vmax))}
+.intro .corte{inset:calc(50% - 2.5px) auto auto calc(50% - 75vmax);width:150vmax;height:5px}
+.corte::before{content:"";display:block;height:100%;background:#171411;transform:scaleX(0);transform-origin:0 50%}
+.corte:nth-of-type(1){rotate:15deg}
+.corte:nth-of-type(2){rotate:255deg}
+.corte:nth-of-type(3){rotate:135deg}
+.va .entera{animation:fuera 0s .34s forwards}
+.cae .entera img{animation:cae .44s cubic-bezier(.23,1,.32,1) forwards}
+.va .entera img{animation:cae .44s cubic-bezier(.23,1,.32,1) forwards, golpe .3s linear}
+.va .corte{animation:borra .14s linear .4s forwards}
+.va .corte::before{animation:corta .16s cubic-bezier(.77,0,.175,1) forwards}
+.va .corte:nth-of-type(2)::before{animation-delay:.09s}
+.va .corte:nth-of-type(3)::before{animation-delay:.18s}
+.va .gajo{animation-play-state:running}
+.tarde .intro{opacity:0;transition:opacity .25s ease}
+@keyframes cae{from{transform:scale(1.3) rotate(-75deg);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes golpe{16%,50%,84%{scale:.982}0%,33%,67%,100%{scale:1}}
+@keyframes corta{to{transform:none}}
+@keyframes borra{to{opacity:0}}
+@keyframes fuera{to{visibility:hidden}}
+@keyframes separa{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  34%{transform:translate(calc(var(--x) * 12px), calc(var(--y) * 12px));animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  100%{transform:translate(calc(var(--x) * 88vmax), calc(var(--y) * 88vmax)) rotate(var(--g))}}
+@media (max-width:860px){.intro{--foto:url(img/intro-m.webp)}}
+</style>
 <link rel="preload" as="image" href="video/portada-v.webp" media="(max-width:860px)">
 <link rel="preload" as="image" href="video/portada-h.webp" media="(min-width:860.1px)">
 <link rel="preconnect" href="https://hhvtyzgaldfpctvrjxwh.supabase.co" crossorigin>
@@ -44,19 +88,23 @@
 </div>
 <script>
   (function () {
-    var raiz = document.documentElement, intro = document.getElementById('intro');
+    var raiz = document.documentElement, intro = document.getElementById('intro'), cayo = 0, web = false, fin = false;
     if (!window.introFoto) { intro.remove(); return; }
     document.getElementById('entera').appendChild(introFoto);
     function abrir(como) {
-      if (raiz.classList.contains('va') || raiz.classList.contains('tarde')) return;
-      raiz.classList.add(como);
-      setTimeout(function () { intro.remove(); }, 2200); // libera la memoria del teléfono
+      if (fin) return;
+      fin = true; raiz.classList.add(como);
+      setTimeout(function () { intro.remove(); }, 1900); // libera la memoria del teléfono
     }
-    introFoto.decode().then(function () { abrir('va'); }, function () { abrir('tarde'); });
-    // con internet muy lento no se espera la foto: se muestra la web y listo
-    setTimeout(function () { abrir('tarde'); }, 900);
+    function seguir() { if (cayo && web) setTimeout(function () { abrir('va'); }, Math.max(0, 300 - (performance.now() - cayo))); }
+    introFoto.decode().then(function () { if (fin) return; cayo = performance.now(); raiz.classList.add('cae'); seguir(); }, function () {});
+    document.addEventListener('DOMContentLoaded', function () {
+      web = true; seguir();
+      setTimeout(function () { if (!cayo) abrir('tarde'); }, 350); // la web ya está y la foto no: no se espera
+    });
   })();
 </script>
+<link rel="stylesheet" href="estilos.css">
 <header class="cab" id="cab">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="El nieto de Rogelio, inicio"><img src="img/logo.webp" alt="" width="40" height="40">El nieto de Rogelio</a>
